@@ -15,6 +15,7 @@ on:
         default: false
 concurrency:
   group: release
+  queue: max
   cancel-in-progress: false
 permissions:
   contents: write
@@ -145,10 +146,7 @@ jobs:
           ref: ${{ needs.release.outputs.sha }}
           fetch-depth: 0
       - id: which
-        uses: ./.github/actions/clients
-        with:
-          version: ${{ needs.release.outputs.version }}
-          packages-token: ${{ secrets.PACKAGES_READ_TOKEN }}
+        run: scripts/clients.sh >> "$GITHUB_OUTPUT"
       - if: steps.which.outputs.clients != ''
         uses: pnpm/action-setup@v6
         with:
@@ -161,18 +159,28 @@ jobs:
           cache-dependency-path: clients/pnpm-lock.yaml
           registry-url: https://npm.pkg.github.com
           scope: "@cantilevr"
-      - name: Publish
-        if: steps.which.outputs.clients != ''
-        env:
-          NODE_AUTH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.release.outputs.version }}
-          CLIENTS: ${{ steps.which.outputs.clients }}
+      - if: steps.which.outputs.clients != ''
         run: |
           pnpm --dir clients install --frozen-lockfile
           pnpm --dir clients build
+      - name: Publish, if this is still the branch's head
+        if: steps.which.outputs.clients != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NODE_AUTH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.release.outputs.branch }}
+          CLIENTS: ${{ steps.which.outputs.clients }}
+        run: |
+          sha=$(git rev-parse HEAD)
+          head=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
+          if [[ $sha != "$head" ]]; then
+            echo "::notice::No client published: ${sha:0:7} is no longer the head of $BRANCH"
+            exit 0
+          fi
           failed=0
           for client in $CLIENTS; do
-            (cd "clients/$client" && npm pkg set version="$VERSION" && pnpm publish --no-git-checks) || failed=1
+            scripts/publish-client.sh "$client" || failed=1
           done
           exit "$failed"
   record:

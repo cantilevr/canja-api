@@ -25,13 +25,13 @@ const capitalized = (id: string) => id[0]!.toUpperCase() + id.slice(1);
 
 describe.each([
   {
-    name: "@cantilevr/lume-api-client",
+    name: "@cantilevr/canja-api-client",
     client: app as Record<string, unknown>,
     file: "../openapi.json",
     heldOutsideAccounts: true,
   },
   {
-    name: "@cantilevr/lume-api-admin-client",
+    name: "@cantilevr/canja-api-admin-client",
     client: admin as Record<string, unknown>,
     file: "../openapi-admin.json",
     heldOutsideAccounts: false,

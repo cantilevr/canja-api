@@ -1,11 +1,11 @@
 {
-  "name": "@cantilevr/lume-api-admin-client",
+  "name": "@cantilevr/canja-api-admin-client",
   "version": "0.0.0",
-  "description": "The typed client for lume's admin API",
+  "description": "The typed client for Canja's admin API",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cantilevr/lume-api.git",
+    "url": "git+https://github.com/cantilevr/canja-api.git",
     "directory": "clients/admin-client"
   },
   "files": [

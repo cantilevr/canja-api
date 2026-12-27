@@ -7,8 +7,8 @@ springdoc generates the spec from the controllers, and the typed clients are gen
 
   | Group | Paths | Committed as | Client |
   |---|---|---|---|
-  | `public` | Everything but `/admin/**` | `openapi.json` | `@cantilevr/lume-api-client` |
-  | `admin` | `/admin/**` | `openapi-admin.json` | `@cantilevr/lume-api-admin-client` |
+  | `public` | Everything but `/admin/**` | `openapi.json` | `@cantilevr/canja-api-client` |
+  | `admin` | `/admin/**` | `openapi-admin.json` | `@cantilevr/canja-api-admin-client` |
 
   springdoc serves them at `/v3/api-docs/public` and `/v3/api-docs/admin` only in the tests;
   production doesn't serve them. The customisers below are springdoc's global ones, so they run for
@@ -132,7 +132,7 @@ springdoc generates the spec from the controllers, and the typed clients are gen
 
 ## The clients
 
-`@cantilevr/lume-api-client` and `@cantilevr/lume-api-admin-client` are generated from the spec with
+`@cantilevr/canja-api-client` and `@cantilevr/canja-api-admin-client` are generated from the spec with
 Orval: the types, one function per endpoint, named after its operation id, such as
 `inviteOwner(body)`, and a Zod schema per request, from the spec's rules, so an app checks a field
 before sending it and shows the code the API would, worked out as above. The API stays the authority.
@@ -147,9 +147,9 @@ beside Orval's configuration and shared by both packages.
   generates, then bundles each package with tsdown into its `dist/` (`index.js` and `index.d.ts`),
   with the mutator inlined, so the mutator is never published. `pnpm --dir clients check` builds,
   then checks the format and types and runs the tests; CI runs it on every pull request.
-- `@cantilevr/lume-api-client` is generated in Orval's `react-query` mode, so beside the functions it
+- `@cantilevr/canja-api-client` is generated in Orval's `react-query` mode, so beside the functions it
   has the hooks, query options and query keys the apps read through (`@tanstack/react-query` is a peer
-  dependency). `@cantilevr/lume-api-admin-client` has the functions only, for `canja-cli`.
+  dependency). `@cantilevr/canja-api-admin-client` has the functions only, for `canja-cli`.
 - The Zod schemas are Orval's `zod` mode, exported as one namespace, `schemas`, and named by Orval
   after the operation and the part of the request: `schemas.InviteOwnerBody`, and, for an operation
   with them, `schemas.<Operation>Params` for its path and `schemas.<Operation>QueryParams` for its
@@ -267,32 +267,28 @@ beside Orval's configuration and shared by both packages.
 
 ### Publishing
 
-Each client is published to GitHub Packages (`npm.pkg.github.com`) when a pull request merges into
-the integration branch, by `release.yml`, at canja-api's version for that merge (doc-6, Versions). A
-release run by hand on an integration branch after it rebases (see `patterns/testing.md`, "The
-contract") picks and publishes them the same way.
-Each client is compared with its own latest version on GitHub Packages, not with canja-api's latest
-release, so a publish that failed is caught up by the next merge. A merge publishes a client when:
+Each client is published to GitHub Packages (`npm.pkg.github.com`) when a pull request merges into an
+integration branch, by `release.yml`, at its own next number: 0.0.1, 0.0.2, 0.0.3, one more than its
+highest there. Its commit is tagged `api-client-v<version>` or `admin-client-v<version>`. A number says
+which version is newer, never whether a change breaks. A release run by hand on an integration branch
+after it rebases (see `patterns/testing.md`, "The contract") picks and publishes them the same way.
+
+A merge publishes a client when:
 
 | When | Why |
 |---|---|
-| GitHub Packages has no version of it yet | Its first version, whatever the bump: canja-api's version at that merge, not 0.1.0 |
-| Its spec file changed since its latest version's release, as oasdiff sees it | `openapi.json` for `@cantilevr/lume-api-client`, `openapi-admin.json` for `@cantilevr/lume-api-admin-client`, compared with the file of the same name on that release. An admin-only change leaves the api client as it was |
-| Its spec's permissions held outside any account changed since its latest version's release | oasdiff doesn't read `x-held-outside-accounts`, so a permission moving between a role and a person's own, with the `Permission` enum unchanged, is compared on its own: `ownPermissions` would otherwise stay as it was |
-| Its code changed since its latest version's tag | Its own `package.json` or `src/`, or what both are built from: the mutator, `scripts/extras.ts`, the Orval or tsdown config, `clients/package.json`, `tsconfig.json`, `pnpm-workspace.yaml` or the lockfile. A change only to the tests doesn't count. So a mutator fix ships at the patch version, with no change to the spec |
+| It has no tag of its own yet | Its first version |
+| Its spec file differs from its newest tag's | `openapi.json` for `@cantilevr/canja-api-client`, `openapi-admin.json` for `@cantilevr/canja-api-admin-client`. An admin-only change leaves the api client as it was |
+| Its code differs from its newest tag's | Its own `package.json` or `src/`, or what both are built from: the mutator, `scripts/extras.ts`, the Orval or tsdown config, `clients/package.json`, `tsconfig.json`, `pnpm-workspace.yaml` or the lockfile. A change only to the tests doesn't count |
 
-Otherwise the merge doesn't publish it, so a client's versions skip the API's versions that didn't
-change it. A client already published at the merge's version is skipped, so a re-run of a publish
-that failed halfway publishes only what's missing.
-
-- `scripts/clients.sh` picks the clients, and `.github/actions/clients` runs it. It reads each
-  client's versions from GitHub Packages with `PACKAGES_READ_TOKEN`, a classic token with
-  `read:packages`, since GitHub promises that endpoint only to one; the workflow's own token reads
-  the releases and publishes. A 404 means none yet, and any other failure fails the job rather than
-  publishing. A latest version without its tag, or a release without its spec file,
-  fails the job too.
-- `release.yml` publishes each chosen client even when another fails, then fails if any did.
-- `version.yml`'s comment on the pull request names the clients merging would publish.
+- `scripts/clients.sh` picks the clients, from the repo's tags. A client is compared with its own newest
+  tag, so a publish that failed is caught up by the next merge.
+- `release.yml` publishes only when the commit is still the head of its integration branch, checked once
+  just before publishing; otherwise it says so and succeeds. When two merges come close together, the
+  first may publish nothing: the second's version holds both.
+- `scripts/publish-client.sh` publishes one client, then tags the commit. If tagging fails, running it
+  again publishes the next number; a skipped number is fine. `release.yml` runs it for each chosen
+  client even when another fails, then fails if any did.
 - Each package publishes `dist/` only. Its dependency is `uuid`, which the mutator uses; `zod`, and
   for the api client `@tanstack/react-query`, are peers. The mutator is a dev dependency, bundled in.
 - An app installs a new client version in its own pull request (doc-7). Reading from GitHub Packages
