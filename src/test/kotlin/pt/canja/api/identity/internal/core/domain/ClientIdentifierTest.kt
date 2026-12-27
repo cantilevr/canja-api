@@ -90,23 +90,6 @@ class ClientIdentifierTest {
     }
 
     @Nested
-    inner class Stored {
-        @Test
-        fun `reads a registered id with an earlier prefix, which parse refuses`() {
-            // given
-            val earlier = "earlier-client-01937a2c-5b1e-7c3d-8e4f-0a1b2c3d4e5f"
-
-            // when
-            val clientId = ClientIdentifier.stored(earlier)
-
-            // then
-            clientId.value shouldBe earlier
-            clientId.isDocument.shouldBeFalse()
-            shouldThrow<InvalidValue> { ClientIdentifier.parse(earlier) }
-        }
-    }
-
-    @Nested
     inner class Registered {
         @Test
         fun `makes a canja-client- id that parses back as a registered one`() {

@@ -163,7 +163,6 @@ classDiagram
     <<value class>>
     +String value
     +parse(raw)$ ClientIdentifier
-    +stored(value)$ ClientIdentifier
     +isDocument Boolean
     +registered(now)$ ClientIdentifier
   }
@@ -327,9 +326,7 @@ classDiagram
 
   `ClientIdentifier.parse` takes an https URL with a path and no fragment, at most 2,000 characters
   (`isDocument`), or a registered id's form; anything else is refused with
-  `identity.oauth_client.unknown`. The repositories read a saved id with `ClientIdentifier.stored`,
-  which takes any: a client registered under an earlier prefix is still listed and swept, though
-  `parse` refuses its id, so that agent registers again. Clients are public: none holds a secret.
+  `identity.oauth_client.unknown`. Clients are public: none holds a secret.
 - `ClientName` is 1 to 100 characters, trimmed, with control characters refused. A client that sends
   no name, or only spaces, takes the host of its first redirect URI, or of its metadata document's URL
   (`orHostOf`), cut to 100 characters. The name proves nothing, since anyone can register any name; Console shows the

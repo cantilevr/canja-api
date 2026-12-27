@@ -85,7 +85,6 @@ classDiagram
   class AgentBuilder {
     <<test fixture>>
     +aClient(kind, redirectUris, name) OAuthClient @OutsideAccount
-    +anEarlierClient(unusedFor) OAuthClient @OutsideAccount
     +aPendingAuthorization(client, redirectUri, verifier, state, fetched) PendingAuthorization
     +aConnection(@InAccount account, person TestPerson, client) TestAgent
     +connected(agent TestAgent) Consumer~HttpHeaders~
@@ -126,8 +125,7 @@ classDiagram
 
 - `aClient()` takes every argument with a default: a registered client named `Test agent`, redirecting
   to `https://agent.example/callback`. A `METADATA_DOCUMENT` one gets a random URL under
-  `https://agent.example/`. `anEarlierClient()` is a registered one whose id has a prefix no longer given
-  out, last used `unusedFor` ago, now unless given.
+  `https://agent.example/`.
 - `aPendingAuthorization(client)` starts one the real way, through `AuthorizationStore.start`, for a
   client already saved, such as `aClient()`, with no document, and no `state` unless given: the redirect URI is the
   client's first unless given, and the verifier a new one, `Pkce.aVerifier()`, unless given. With

@@ -15,12 +15,9 @@ import pt.canja.api.identity.internal.core.domain.OAuthClient
 import pt.canja.api.identity.internal.core.domain.OAuthClientKind
 import pt.canja.api.identity.internal.core.domain.RedirectUri
 import pt.canja.api.platform.command.OutsideAccount
-import pt.canja.api.platform.security.OAuthClientId
 import pt.canja.api.platform.testing.fixtures.InCommand
 import pt.canja.api.shared.AccountId
-import pt.canja.api.shared.UuidV7
 import java.time.Clock
-import java.time.Duration
 import java.util.UUID
 import java.util.function.Consumer
 
@@ -53,24 +50,6 @@ class AgentBuilder(
                 )
             }
         }.also(clients::insert)
-
-    /** A registered client whose id has a prefix from before the current one. */
-    @Transactional
-    @OutsideAccount
-    fun anEarlierClient(unusedFor: Duration = Duration.ZERO): OAuthClient {
-        val lastUsedAt = clock.instant() - unusedFor
-        return OAuthClient(
-            OAuthClientId(UuidV7.next(clock)),
-            ClientIdentifier.stored("earlier-client-${UUID.randomUUID()}"),
-            OAuthClientKind.REGISTERED,
-            ClientName.of("Earlier agent"),
-            listOf(RedirectUri.of("https://agent.example/callback")),
-            fetchedAt = null,
-            createdAt = lastUsedAt,
-            lastUsedAt = lastUsedAt,
-            version = 0,
-        ).also(clients::insert)
-    }
 
     fun aPendingAuthorization(
         client: OAuthClient,
