@@ -73,8 +73,8 @@ The exact versions are set when the repo is, and kept current by Renovate.
 `./gradlew check` runs the format check, detekt, the tests, Konsist and Spring Modulith's
 verification. CI runs `./gradlew test`, without the integration tests, as a step before it (see
 `patterns/testing.md`, "Kinds of tests"). Before both, CI builds the emails and runs
-`pnpm --dir emails check` (Prettier and `tsc`), as `modules/notification/emails.md` says. Commitlint and oasdiff run as the Engineering conventions and the Development lifecycle
-say.
+`pnpm --dir emails check` (Prettier and `tsc`), as `modules/notification/emails.md` says.
+Commitlint runs as the Engineering conventions say.
 
 `.githooks/pre-commit` checks every commit before it is made, on the whole repo as the commit would
 hold it: the staged content, copied to `build/pre-commit/`, which is kept so that only what changed is

@@ -271,7 +271,7 @@ Each client is published to GitHub Packages (`npm.pkg.github.com`) when a pull r
 integration branch, by `release.yml`, at its own next number: 0.0.1, 0.0.2, 0.0.3, one more than its
 highest there. Its commit is tagged `api-client-v<version>` or `admin-client-v<version>`. A number says
 which version is newer, never whether a change breaks. A release run by hand on an integration branch
-after it rebases (see `patterns/testing.md`, "The contract") picks and publishes them the same way.
+after it rebases (see `patterns/testing.md`, "Releasing") picks and publishes them the same way.
 
 A merge publishes a client when:
 
