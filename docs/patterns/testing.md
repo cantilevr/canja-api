@@ -119,7 +119,7 @@ Only the use case's own behaviour:
   generated classes over them.
 - CI compares each spec file, using `oasdiff`, with the file of the same name on the latest GitHub
   release, and comments the version merging would release, the larger of the two bumps (doc-6,
-  Versions; `scripts/version.sh`), and which clients it would publish (`scripts/clients.sh`; see
+  Versions; `scripts/version.sh`). The clients have their own versions (see
   `modules/platform/web/openapi.md`, "Publishing"). A file the latest release doesn't have yet counts
   as a change. Each release stores both files. It fails on a breaking change. A deliberate one, such as removing an endpoint no app version calls any more (see
   `requests.md`), goes through with the `breaking-change` label on the pull request, and is a major
@@ -137,7 +137,7 @@ Only the use case's own behaviour:
   tag. Each refusal comes before anything is built. Once the head is tagged, dispatching again is
   refused. Tagging is the release job's last step (`gh release create`), and the clients and record
   jobs, which run after it, hold no refusal: when either fails, "Re-run failed jobs" on that run
-  re-runs only the failed one, at the same version and commit. If `gh release create` itself fails
+  re-runs only the failed one, at the same commit. If `gh release create` itself fails
   after making the tag, delete that release and its tag, then dispatch again.
 
 ## Running

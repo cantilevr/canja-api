@@ -257,7 +257,7 @@ classDiagram
   canja-cellar sends back a value from `SellerResponse.filters`.
 - The endpoints that accept a file (the photo, the sheet, starting an import) list
   `server.unavailable` among their codes, since they call R2.
-- The public endpoints are in the `public` spec, so canja-cellar uses `@cantilevr/lume-api-client`,
+- The public endpoints are in the `public` spec, so canja-cellar uses `@cantilevr/canja-api-client`,
   like Console. canja-cellar renders its pages on its own server and calls the API from there, which
   also gives WhatsApp's link previews a page to read; browsers never call the API from
   `cellar.lumeserve.com`, so CORS stays as it is.
