@@ -1,4 +1,4 @@
-package com.lumeserve.api.account.internal.core.application.port
+package pt.canja.api.account.internal.core.application.port
 
 import java.util.UUID
 

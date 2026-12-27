@@ -1,8 +1,8 @@
-package com.lumeserve.api.shelf
+package pt.canja.api.shelf
 
 import org.junit.jupiter.api.Test
 import java.time.Instant
-import com.lumeserve.api.platform.command.Command as PlatformCommand
+import pt.canja.api.platform.command.Command as PlatformCommand
 
 // A comment may name java.time.Instant.
 

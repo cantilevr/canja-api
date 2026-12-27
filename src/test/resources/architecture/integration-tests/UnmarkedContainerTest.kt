@@ -1,4 +1,4 @@
-package com.lumeserve.api.shelf
+package pt.canja.api.shelf
 
 import org.junit.jupiter.api.Tag
 import org.testcontainers.containers.GenericContainer

@@ -1,3 +1,3 @@
-package com.lumeserve.api.shelf.jooq
+package pt.canja.api.shelf.jooq
 
 val generated = java.util.UUID.randomUUID()

@@ -1,6 +1,6 @@
-package com.lumeserve.api.cellar.internal.core.application.port
+package pt.canja.api.cellar.internal.core.application.port
 
-import com.lumeserve.api.shared.AccountId
+import pt.canja.api.shared.AccountId
 import java.util.UUID
 
 interface BottleRepository {

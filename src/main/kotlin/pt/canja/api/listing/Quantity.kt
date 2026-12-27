@@ -1,0 +1,25 @@
+package pt.canja.api.listing
+
+import pt.canja.api.listing.internal.core.domain.error.ListingErrors
+import pt.canja.api.shared.InvalidValue
+
+enum class QuantityUnit {
+    ML,
+    G,
+}
+
+@ConsistentCopyVisibility
+data class Quantity private constructor(
+    val amount: Int,
+    val unit: QuantityUnit,
+) {
+    companion object {
+        fun of(
+            amount: Int,
+            unit: QuantityUnit,
+        ): Quantity {
+            if (amount <= 0) throw InvalidValue(ListingErrors.QUANTITY_INVALID)
+            return Quantity(amount, unit)
+        }
+    }
+}

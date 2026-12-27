@@ -1,4 +1,4 @@
-package com.lumeserve.api.shelf
+package pt.canja.api.shelf
 
 import com.github.tomakehurst.wiremock.WireMockServer
 

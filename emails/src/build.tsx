@@ -8,7 +8,7 @@ import { SignIn, signInCopy } from "./SignIn.tsx";
 
 const out = join(
   import.meta.dirname,
-  "../../src/main/resources/com/lumeserve/api/notification/internal/adapter/templates",
+  "../../src/main/resources/pt/canja/api/notification/internal/adapter/templates",
 );
 
 const emails: {

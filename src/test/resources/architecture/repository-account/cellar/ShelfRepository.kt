@@ -1,4 +1,4 @@
-package com.lumeserve.api.cellar.internal.adapter.persistence
+package pt.canja.api.cellar.internal.adapter.persistence
 
 interface ShelfRepository {
     fun count(): Long

@@ -1,10 +1,10 @@
-package com.lumeserve.api.shelf
+package pt.canja.api.shelf
 
-import com.lumeserve.api.platform.web.Sends
 import io.swagger.v3.oas.annotations.Hidden
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RestController
+import pt.canja.api.platform.web.Sends
 
 @RestController
 class ShelfController {
