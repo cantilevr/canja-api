@@ -185,9 +185,9 @@ importers:
 
   .:
     dependencies:
-      '@cantilevr/lume-tokens':
-        specifier: 0.1.0
-        version: 0.1.0
+      '@cantilevr/canja-tokens':
+        specifier: 0.0.1
+        version: 0.0.1
       '@react-email/render':
         specifier: 2.3.1
         version: 2.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -264,9 +264,9 @@ packages:
     resolution: {integrity: sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==}
     engines: {node: '>=6.9.0'}
 
-  '@cantilevr/lume-tokens@0.1.0':
-    resolution: {integrity: sha512-RIm9YXGwDZfunv+P6hPNE6lAYuV+zjr/NvMi7R/7hwO5xwTVbFdTsIycaH4jNZsKrNaxHN/24Ig87RtHcyN3+w==, tarball: https://npm.pkg.github.com/download/@cantilevr/lume-tokens/0.1.0/0087aac94fdd8bb32880c1cc05c62c10db7970d0}
-    engines: {node: '>=24'}
+  '@cantilevr/canja-tokens@0.0.1':
+    resolution: {integrity: sha512-sWob1T2FJMj48uKxZ647iQbOMx1iw5PFID5/6PjjiiBV65uEvxEGomSnkxC3ZlwU+yn4QmwEZqudxMJHTQRamA==, tarball: https://npm.pkg.github.com/download/@cantilevr/canja-tokens/0.0.1/a46f9db0e2977a8d588115afc7f3e5a29d013fd9}
+    engines: {node: 26.x}
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -887,7 +887,7 @@ snapshots:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@cantilevr/lume-tokens@0.1.0': {}
+  '@cantilevr/canja-tokens@0.0.1': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true

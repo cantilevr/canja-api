@@ -1,4 +1,4 @@
-import { color, font, radius, size } from "@cantilevr/lume-tokens";
+import { color, font, radius, size } from "@cantilevr/canja-tokens";
 import {
   Body,
   Button,
@@ -28,6 +28,8 @@ export type Copy = {
 
 const link = "{{link}}";
 
+const inPx = (rem: string) => `${parseFloat(rem) * 16}px`;
+
 export function Layout({ language, copy }: { language: Language; copy: Copy }) {
   const lang = language === "pt" ? "pt-PT" : "en-GB";
   return (
@@ -48,7 +50,7 @@ export function Layout({ language, copy }: { language: Language; copy: Copy }) {
             backgroundColor: color.background,
             maxWidth: "480px",
             padding: "32px",
-            borderRadius: radius.base,
+            borderRadius: inPx(radius.base),
             border: `1px solid ${color.border}`,
           }}
         >
@@ -89,10 +91,10 @@ export function Layout({ language, copy }: { language: Language; copy: Copy }) {
               style={{
                 backgroundColor: color.primary,
                 color: color.primaryForeground,
-                borderRadius: radius.base,
+                borderRadius: inPx(radius.base),
                 fontSize: "15px",
                 fontWeight: 600,
-                lineHeight: size.controlTouch,
+                lineHeight: inPx(size.controlTouch),
                 padding: "0 20px",
                 display: "inline-block",
               }}

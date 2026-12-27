@@ -2,7 +2,7 @@ name: emails
 description: Builds the emails into notification's templates (docs/modules/notification/emails.md)
 inputs:
   packages-token:
-    description: A token that reads @cantilevr/lume-tokens
+    description: A token that reads @cantilevr/canja-tokens
     required: true
 runs:
   using: composite
