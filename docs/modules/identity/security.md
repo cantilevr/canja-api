@@ -118,7 +118,7 @@ classDiagram
   unless it's one origin: `http` or `https`, a lowercase host and an optional port, with no path, so
   not `*`, a bare host or a list.
 - `ApiKeyHash` comes from `lume.admin.api-key-hash`: the key's SHA-256, in lowercase hex, from the
-  environment, through `lume-infra`. The API doesn't start when it's missing or isn't 64 lowercase hex
+  environment, through `canja-infra`. The API doesn't start when it's missing or isn't 64 lowercase hex
   characters. A sent key matches when the SHA-256 of its UTF-8 bytes equals it, compared in constant
   time with `MessageDigest.isEqual`.
 
@@ -158,7 +158,7 @@ sequenceDiagram
   written by `BearerChallenge` from `OAuthIssuer.resourceMetadata`; a token that doesn't work,
   one `OAuthTokenReader.active` doesn't answer, adds `error="invalid_token"`
   (`Bearer error="invalid_token", resource_metadata="..."`). The body is the API's own problem, `auth.required`. That header is how an
-  agent finds lume's sign-in (RFC 9728, the MCP specification's authorization).
+  agent finds Canja's sign-in (RFC 9728, the MCP specification's authorization).
 - Whether the person may still use their agent, by role and membership, isn't the filter's question:
   the gate answers it on every call (see `application.md`), and the agent's next refresh ends the
   connection when they no longer may.

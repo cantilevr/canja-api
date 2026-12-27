@@ -2,8 +2,8 @@
 
 ## What it does
 
-lume invites a customer's owner. If the email owns no account yet, it creates the account with its
-name, the person with their name if they're new to lume, and their `OWNER` membership. It turns on the
+Canja invites a customer's owner. If the email owns no account yet, it creates the account with its
+name, the person with their name if they're new to Canja, and their `OWNER` membership. It turns on the
 products given, then sends the owner a link that signs them in. If the email already owns an account,
 it creates nothing new: it turns on any products given that aren't on yet, and sends a new link that
 cancels the previous one, which is how an invite is resent.

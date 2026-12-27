@@ -2,8 +2,8 @@
 
 ## What it does
 
-An agent revokes one of its tokens, as when its user removes lume from it (RFC 7009). Revoking a live
-token of either kind ends the whole connection (`REVOKED`), and both its tokens with it: lume never
+An agent revokes one of its tokens, as when its user removes Canja from it (RFC 7009). Revoking a live
+token of either kind ends the whole connection (`REVOKED`), and both its tokens with it: Canja never
 keeps a connection half alive. A token that's unknown, another client's, expired or rotated changes
 nothing, and the answer is the same, 200 (RFC 7009, 2.2).
 

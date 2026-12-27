@@ -1,7 +1,7 @@
 # Conventions
 
-How the API's code is written, and which tool enforces each rule. What every lume repo follows is in
-`lume-backlog`'s Engineering conventions.
+How the API's code is written, and which tool enforces each rule. What every Canja repo follows is in
+`canja-backlog`'s Engineering conventions.
 
 | Piece | Choice |
 |---|---|

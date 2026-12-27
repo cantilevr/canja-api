@@ -56,7 +56,7 @@ Grafana Cloud's free tier holds 10,000 series. To stay well under it:
 
 ## What each alert reads
 
-| Alert (see the System overview in `lume-backlog`) | Reads |
+| Alert (see the System overview in `canja-backlog`) | Reads |
 |---|---|
 | API unreachable | Grafana's uptime check on `/health` |
 | API keeps restarting | The pod's restarts, from the Kubernetes metrics |

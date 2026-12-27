@@ -251,14 +251,14 @@ classDiagram
 - **`GET /cellar/sellers`** answers `PageResponse<String>`, `StringPage` in the spec, named after
   its item type as every page is (see `platform/web/paging.md`): the addresses, from `?after=` and
   `?limit=`, up to 200 a page.
-- **`SellerResponse.languages`** are the seller's languages, the main one first: lume-cellar shows its
+- **`SellerResponse.languages`** are the seller's languages, the main one first: canja-cellar shows its
   language switch only when there are two, and writes the cart's message to the seller in the first.
 - **The public filters match a whole value, case and accents ignored,** in `cellar.primary`:
-  lume-cellar sends back a value from `SellerResponse.filters`.
+  canja-cellar sends back a value from `SellerResponse.filters`.
 - The endpoints that accept a file (the photo, the sheet, starting an import) list
   `server.unavailable` among their codes, since they call R2.
-- The public endpoints are in the `public` spec, so lume-cellar uses `@cantilevr/lume-api-client`,
-  like Console. lume-cellar renders its pages on its own server and calls the API from there, which
+- The public endpoints are in the `public` spec, so canja-cellar uses `@cantilevr/lume-api-client`,
+  like Console. canja-cellar renders its pages on its own server and calls the API from there, which
   also gives WhatsApp's link previews a page to read; browsers never call the API from
   `cellar.lumeserve.com`, so CORS stays as it is.
 - `CellarValueSchemas` declares the module's schemas from the domain's rules, with the sheet's and

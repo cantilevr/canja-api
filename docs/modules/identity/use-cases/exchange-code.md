@@ -3,7 +3,7 @@
 ## What it does
 
 The agent, back at its redirect URI with the code, exchanges it for its first tokens: an access
-token for an hour and a refresh token for 30 days. lume checks the code is the agent's own, unused,
+token for an hour and a refresh token for 30 days. Canja checks the code is the agent's own, unused,
 inside its minute, sent with the redirect URI it was started with, and that the verifier meets the
 challenge (PKCE). A code sent a second time means someone else may hold it: the connection it opened
 ends, and the exchange is refused (RFC 6749, 4.1.2).

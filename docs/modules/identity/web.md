@@ -262,7 +262,7 @@ with `Location`: the connect page with `authorization` or `error`, or the redire
 
 - The token endpoint takes `application/x-www-form-urlencoded` only: `grant_type`, and for a code
   `code`, `redirect_uri`, `client_id`, `code_verifier` and, if sent, `resource`; for a refresh
-  `refresh_token`, `client_id` and, if sent, `resource`. A `scope` is ignored: lume issues no scopes,
+  `refresh_token`, `client_id` and, if sent, `resource`. A `scope` is ignored: Canja issues no scopes,
   and an agent holds what its person's role grants among the permissions open to agents. Any
   parameter sent twice, an ignored one included, is `invalid_request` naming it (RFC 6749, 3.2), and
   one sent empty is as one not sent. A parameter in the URL's query is `invalid_request` too,
@@ -277,9 +277,9 @@ with `Location`: the connect page with `authorization` or `error`, or the redire
   other requests), and reads its text fields with `StrictText`, which refuses a number or a boolean
   where text belongs, as `request.malformed`, instead of Jackson's coercing it. A blank `client_name`
   is as none. It answers 201, `ClientRegistrationResponse`,
-  with no secret: `client_id_issued_at` in epoch seconds, `none`, and lume's two grant types and
+  with no secret: `client_id_issued_at` in epoch seconds, `none`, and Canja's two grant types and
   `code`, whatever the request sent. It reads the caller's address with `ClientAddress.of` for the
-  command. The values lume offers, `none`, the two grant types and `code`, are
+  command. The values Canja offers, `none`, the two grant types and `code`, are
   `ClientRegistrationResponse`'s, which `AuthorizationServerMetadata` also names, so the metadata and
   registration can't disagree.
 - Revocation takes `token` and `client_id`, form-encoded, and answers 200 with no body whatever the

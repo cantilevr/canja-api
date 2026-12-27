@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The next lume-api version (doc-6, Versions).
+# The next canja-api version (doc-6, Versions).
 # Usage: version.sh <latest tag> <latest specs dir> <spec>...
 # An empty tag means no earlier release. Each spec is compared with the file of the same name in the
 # latest specs dir; one missing there counts as a change. The larger bump wins.

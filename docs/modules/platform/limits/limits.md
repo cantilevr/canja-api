@@ -2,7 +2,7 @@
 
 How many calls each caller may make, so a loop in an agent, a script or a flood can't take the API
 from everyone else. This is the API's half; Cloudflare's edge limits every request by IP before it
-reaches the cluster, generously, as `lume-infra` sets it (`lume-backlog` doc-43, Rate limits).
+reaches the cluster, generously, as `canja-infra` sets it (`canja-backlog` doc-43, Rate limits).
 
 ```mermaid
 classDiagram
@@ -75,7 +75,7 @@ classDiagram
 - A person is counted by who they are, never by an account named in the path: a path's account is
   whatever the caller writes, so keying on it would let one caller spread over made-up ids, or fill
   another account's count. An agent's account is its token's, which the caller can't choose.
-- The `AdminActor` and the `SystemActor` aren't limited: the admin is lume itself, and the system
+- The `AdminActor` and the `SystemActor` aren't limited: the admin is Canja itself, and the system
   makes no requests.
 - The management port's health and metrics addresses aren't counted: `LimitFilter` is on the API's
   port only.
@@ -83,9 +83,9 @@ classDiagram
   overwriting whatever the client sent, and nothing outside the cluster reaches the API any other way,
   so it can't be forged from outside. An IPv4 address counts alone; an IPv6 address counts by its
   /64, since one household or server usually holds a whole /64 and could move through it.
-- A request without `CF-Connecting-IP` came from inside the cluster, which `lume-infra`'s network
-  policy narrows to `lume-cellar` (and the probes on the management port): it isn't limited by
-  address. `lume-cellar` calls as the anonymous actor for every buyer at once, so counting it by its
+- A request without `CF-Connecting-IP` came from inside the cluster, which `canja-infra`'s network
+  policy narrows to `canja-cellar` (and the probes on the management port): it isn't limited by
+  address. `canja-cellar` calls as the anonymous actor for every buyer at once, so counting it by its
   own address would throttle every seller's page together; buyers are limited at Cloudflare's edge
   on `cellar.lumeserve.com` instead.
 - An anonymous request with a header that isn't an address is limited under the header's text, so

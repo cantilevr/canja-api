@@ -34,10 +34,10 @@ jobs:
           context: .
           platforms: linux/arm64
           load: true
-          tags: lume-api:arm64
+          tags: canja-api:arm64
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - run: scripts/check-image.sh lume-api:arm64 arm64
+      - run: scripts/check-image.sh canja-api:arm64 arm64
   clients:
     runs-on: ubuntu-latest
     steps:

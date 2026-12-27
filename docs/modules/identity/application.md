@@ -436,7 +436,7 @@ from whoever calls `/oauth/authorize`, so it's fetched as if hostile:
 - Each fetch is one outside call, logged and timed by `OutsideCalls` as service `client-metadata`,
   operation `fetch`, except a fetch refused for its address, which made no call; a failure is
   answered as `identity.oauth_client.unreadable`, never `Unavailable`,
-  since it's the client's site, not a service lume needs.
+  since it's the client's site, not a service Canja needs.
 
 How it's built:
 

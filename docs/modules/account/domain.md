@@ -74,7 +74,7 @@ Each change answers whether anything changed, so the service saves only when it 
   `cellar.lumeserve.com/<address>`, and later Menu's. One per account, used by every product.
   `PublicAddress.of` trims and lowercases, then accepts 3 to 40 characters of lowercase letters,
   digits and single hyphens, not starting or ending with one: anything else, blank included, is
-  `account.address.invalid`. lume's own words are refused with `account.address.reserved`: every
+  `account.address.invalid`. Canja's own words are refused with `account.address.reserved`: every
   `Module`'s key, and `www`, `api`, `admin`, `app`, `console`, `files`, `help`, `status`, `mail`,
   `static`, `assets`, `health` and `fail`, in `PublicAddress.RESERVED`. `PublicAddress.parse(raw)`
   answers none instead of refusing, for finding an account by an address typed in a link.
@@ -84,4 +84,4 @@ Each change answers whether anything changed, so the service saves only when it 
   `removedLanguages` are the languages it had when loaded that it no longer has, which
   `LanguagesChanged` names.
 - `claimAddress(address)` sets the address, answering whether it changed. Claiming a new one ends the
-  old one. Being unique across lume is the database's to check, refused as `account.address.taken`.
+  old one. Being unique across Canja is the database's to check, refused as `account.address.taken`.

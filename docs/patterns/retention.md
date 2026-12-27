@@ -21,7 +21,7 @@ What is deleted, when, and how, without leaving copies behind.
 ## How long things are kept
 
 How long customer data is kept (the waiting list, PINs, staff, bookings, invoices) is set in
-`lume-backlog`'s Legal and compliance document. Each period is a job in the module that owns the data,
+`canja-backlog`'s Legal and compliance document. Each period is a job in the module that owns the data,
 written with that module. The API's own data:
 
 | What | Kept |
@@ -40,12 +40,12 @@ written with that module. The API's own data:
 
 ## Closing an account
 
-An account is closed by lume, through an admin endpoint, or by one of its owners.
+An account is closed by Canja, through an admin endpoint, or by one of its owners.
 
 ```mermaid
 stateDiagram-v2
   [*] --> Open: invited
-  Open --> Closed: closed by lume or an owner
+  Open --> Closed: closed by Canja or an owner
   Closed --> Open: reopened within 30 days
   Closed --> Purged: 30 days pass
   Purged --> [*]

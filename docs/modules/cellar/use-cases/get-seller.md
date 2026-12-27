@@ -45,7 +45,7 @@ classDiagram
 ```mermaid
 sequenceDiagram
   autonumber
-  participant L as lume-cellar
+  participant L as canja-cellar
   participant D as Dispatcher
   participant UC as GetSeller
   participant SR as SellerReader

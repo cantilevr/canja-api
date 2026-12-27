@@ -1,6 +1,6 @@
 # account
 
-The template module. An account is a lume customer: its details, and which products it has on. lume
+The template module. An account is a Canja customer: its details, and which products it has on. Canja
 invites customers and turns products on through the admin endpoints. Legal entities, venues, settings,
 the export and closing join it with their releases.
 

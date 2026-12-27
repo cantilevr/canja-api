@@ -130,7 +130,7 @@ Only the use case's own behaviour:
   that exists (`<a>/<b>`, not a task branch, a Renovate branch, a tag or a commit), resolves its head
   once, and releases that commit as a merge into the branch would: the version from the same
   comparison with the latest release, the image, the release with both spec files, the clients, and
-  the version recorded in `lume-infra` under the head commit's subject, the last merged pull request's
+  the version recorded in `canja-infra` under the head commit's subject, the last merged pull request's
   title. Its release notes
   read `Rebuild of <branch> at <short sha> (<bump>)`. A major needs the run's `major` input, as a
   merge needs the label, and it refuses without it. It refuses a head that already carries a release
@@ -159,7 +159,7 @@ Only the use case's own behaviour:
 - `pnpm --dir clients check` builds the clients and runs theirs (after `pnpm --dir clients install`;
   see `modules/platform/web/openapi.md`, "The clients"). CI then packs each client, as publishing
   would, without publishing it.
-- CI builds the arm64 image, the one production runs, and `scripts/check-image.sh lume-api:arm64
+- CI builds the arm64 image, the one production runs, and `scripts/check-image.sh canja-api:arm64
   arm64` starts it, on an arm64 runner, against a fresh Postgres and waits for its readiness to be
   `UP`. Releases build the same arm64 image, and no other.
 - Every pull request runs all of these on GitHub Actions, and merging needs every check green.

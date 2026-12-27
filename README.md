@@ -1,7 +1,7 @@
-# lume-api
+# canja-api
 
-lume's API: every product's business rules and data, in Kotlin and Spring Boot. What lume is and plans
-is in `lume-backlog`; this repo holds the API's code and its own docs, under `docs/`.
+Canja's API: every product's business rules and data, in Kotlin and Spring Boot. What Canja is and plans
+is in `canja-backlog`; this repo holds the API's code and its own docs, under `docs/`.
 
 After cloning, run `git config core.hooksPath .githooks` once, so every commit is checked before it is
 made (format, lint, compilation, the tests that aren't integration tests, `emails/` and `clients/`)

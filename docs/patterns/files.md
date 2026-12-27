@@ -29,14 +29,14 @@ sequenceDiagram
   (`account:logo:upload`): it only signs, and writes nothing. It's sent with `POST`, since each call
   returns a new URL that mustn't be cached.
 - The module sets each kind's rules: its types and its largest size.
-- A file enters lume only when a command accepts it. The command reads the file's size and first
+- A file enters Canja only when a command accepts it. The command reads the file's size and first
   bytes, refuses it with a field error (such as `account.logo.wrong_type`) if they don't match the
   rules, and copies it to its final key, with the type it really is. The type the app declared is
   never trusted. The copy is of the version it checked: a file replaced since is refused as not
   uploaded, since the presigned URL can be used again until it expires.
 - A pending key belongs to its account: `pending/accounts/<accountId>/<uuid>`. A command refuses a
   key from another account's prefix, or of any other shape, as not uploaded.
-- Anything under `pending/` isn't lume's data yet. R2 deletes it after a day, by a lifecycle rule.
+- Anything under `pending/` isn't Canja's data yet. R2 deletes it after a day, by a lifecycle rule.
 - A file no row points to any more (replaced, removed, or copied by a command that then failed) is
   deleted by its module's daily job, which lists the module's files and deletes those no row points to
   that were written a day or more ago. The day keeps a file a change in progress has just copied; a

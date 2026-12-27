@@ -186,7 +186,7 @@ classDiagram
   so no rule at the edge has to keep them hidden. `R2FileStore` sends every call for a key starting
   with `private/` to it, and every other to the public bucket, so a module names a file by its key
   alone; a copy never crosses buckets, since a private file is uploaded to a private pending key.
-  lume-infra makes the bucket, with the same credentials and the same CORS rule for Console's
+  canja-infra makes the bucket, with the same credentials and the same CORS rule for Console's
   uploads. Private files are read only by the API, through `read`, or through a short-lived signed
   link it hands out after checking permission.
 - **`read(key, maxSize)`** reads a whole file, up to `maxSize`, for the API's own use, such as an

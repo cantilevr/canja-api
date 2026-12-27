@@ -1,6 +1,6 @@
 # The MCP server
 
-How a customer's own agent calls lume: the MCP server at `/mcp`, and the tools each module adds to it.
+How a customer's own agent calls Canja: the MCP server at `/mcp`, and the tools each module adds to it.
 Who may call it, and how an agent connects, is `identity`'s (see `modules/identity/security.md`); how
 a module writes its tools is in `patterns/agents.md`.
 
@@ -141,7 +141,7 @@ classDiagram
   isn't narrowed by the agent's permissions: a tool the person's role doesn't grant is listed, and
   calling it is refused with `access.denied`. Each entry has the tool's name, title,
   description, input and output schemas, and its hints as MCP's annotations: `readOnlyHint`,
-  `destructiveHint`, `idempotentHint`, and `openWorldHint` false, since a tool touches only lume.
+  `destructiveHint`, `idempotentHint`, and `openWorldHint` false, since a tool touches only Canja.
 - A destructive tool, one that removes something, has `destructive` set, so the agent asks its person
   before calling it. A tool's description says what a repeat does (see `patterns/agents.md`).
 

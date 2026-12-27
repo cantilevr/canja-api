@@ -1,6 +1,6 @@
-# lume-api docs
+# canja-api docs
 
-What concerns only the API. What concerns more than one repo is in `lume-backlog`.
+What concerns only the API. What concerns more than one repo is in `canja-backlog`.
 
 | Doc | Holds |
 |---|---|

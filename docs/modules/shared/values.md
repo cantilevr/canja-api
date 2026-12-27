@@ -107,5 +107,5 @@ classDiagram
   `platform/error/errors.md`).
 - `Module.key` is the lowercase name, such as `restaurant-apps`. `isProduct` marks the products; the
   others (`account`, `identity`, `notification`, `listing`) always run. It lists every product in
-  `lume-backlog`'s Product lines: team, menu, cellar, floor, reservations, orders, kitchen, payments,
+  `canja-backlog`'s Product lines: team, menu, cellar, floor, reservations, orders, kitchen, payments,
   invoicing, stock, crm, delivery, analytics and restaurant-apps. In JSON a module is its key.

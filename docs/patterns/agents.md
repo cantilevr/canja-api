@@ -20,7 +20,7 @@ the server itself in `modules/platform/mcp/mcp.md`.
 
 - Open a permission only when an agent using it can't widen its own reach, act on the account's
   people, or take something no one could put back without a person. Each module's README lists what it
-  opens, and `lume-backlog`'s product document says the same in words.
+  opens, and `canja-backlog`'s product document says the same in words.
 
 ## A module's tools
 

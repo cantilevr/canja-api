@@ -2,10 +2,10 @@
 
 ## What it does
 
-An agent sends the person's browser to `/oauth/authorize`, to ask to connect. lume checks the
+An agent sends the person's browser to `/oauth/authorize`, to ask to connect. Canja checks the
 request, keeps it as a pending authorization for 10 minutes, and sends the browser to Console's
 connect page, where the person signs in if they must, picks the account and allows or cancels. A
-client named by its metadata document's URL is fetched first, unless lume keeps a copy fetched under a
+client named by its metadata document's URL is fetched first, unless Canja keeps a copy fetched under a
 day ago. Nothing about the client is saved here, since anyone may call this address: a fetched
 document travels on the authorization, and the client is saved only when a person connects it.
 
@@ -37,8 +37,8 @@ A parameter added to the redirect URI keeps any query it already has, joined wit
 
 A parameter sent more than once (RFC 6749, 3.1) is at fault as that parameter, and goes where its own
 refusal goes, as decided: a `client_id` sent twice is unknown, a `resource` sent twice is
-`invalid_target`. A `state` sent twice is `invalid_request`, and no `state` is sent back, since lume
-can't tell which is the agent's. A parameter lume ignores, such as `scope`, may come any number of
+`invalid_target`. A `state` sent twice is `invalid_request`, and no `state` is sent back, since Canja
+can't tell which is the agent's. A parameter Canja ignores, such as `scope`, may come any number of
 times.
 
 ## The command

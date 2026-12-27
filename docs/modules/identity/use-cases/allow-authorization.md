@@ -6,7 +6,7 @@ The person allows the agent, in the account they picked. The pending authorizati
 client is saved, inserted or refreshed from the metadata document the authorization carries, or read
 when it registered itself; a connection is opened for the person, the client and the account, with
 the authorization's redirect URI; and a one-use code, valid a minute, is made. The answer is the address Console sends the browser to: the agent's redirect URI with the
-code, its `state` and lume's issuer (RFC 9207), where the agent exchanges the code for its tokens.
+code, its `state` and Canja's issuer (RFC 9207), where the agent exchanges the code for its tokens.
 
 ## Who
 
@@ -97,6 +97,6 @@ sequenceDiagram
 - The stored result holds the code in plain text, so a retry with the same key gets the same
   address while the code is still good. It's the one place a code's plain value is kept, and it's
   kept there on purpose: the code is useless without the agent's PKCE verifier, which never reaches
-  lume before the exchange, works once, and dies after a minute.
+  Canja before the exchange, works once, and dies after a minute.
 - The connection's client is the authorization's. The person's other connections, with the same
   client or another, stay: each allowed request is a connection of its own.

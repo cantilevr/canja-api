@@ -2,7 +2,7 @@
 
 ## What it does
 
-lume turns a product off for an account. Turning off a product that's already off changes nothing, and
+Canja turns a product off for an account. Turning off a product that's already off changes nothing, and
 still succeeds. Turning a product off keeps its data, hidden; turning it back on brings it back (see `tenancy.md`).
 
 ## Who
