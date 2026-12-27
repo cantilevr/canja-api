@@ -14,7 +14,7 @@ on an open stream, costs almost nothing while it does.
 - Admin endpoints, called only by the admin client, are under `/admin/...`, in their own OpenAPI group.
 - What agents call is outside this pattern's paths: the MCP server at `/mcp` (see `agents.md`), and
   `identity`'s OAuth endpoints at `/oauth/...` and `/.well-known/...`, whose paths the standards set.
-- Paths carry no version. A change only adds; oasdiff fails CI on a change that would break a caller.
+- Paths carry no version. A change only adds; review keeps it, not CI.
   When something must change shape, the new form is added next to the old, the apps move to it, and
   the old one is removed once no app version in use calls it.
 

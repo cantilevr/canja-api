@@ -117,28 +117,8 @@ Only the use case's own behaviour:
   fails if what the migrations generate differs, so a schema change shows in the pull request as
   both its migration and its classes. `./gradlew integrationTest -PwriteJooq` writes the
   generated classes over them.
-- CI compares each spec file, using `oasdiff`, with the file of the same name on the latest GitHub
-  release, and comments the version merging would release, the larger of the two bumps (doc-6,
-  Versions; `scripts/version.sh`). The clients have their own versions (see
-  `modules/platform/web/openapi.md`, "Publishing"). A file the latest release doesn't have yet counts
-  as a change. Each release stores both files. It fails on a breaking change. A deliberate one, such as removing an endpoint no app version calls any more (see
-  `requests.md`), goes through with the `breaking-change` label on the pull request, and is a major
-  version.
-- When an integration branch rebases onto `main`, its head has no release, and nothing merges to make
-  one. `release.yml` is then run by hand (Actions, "release", "Run workflow"; or
-  `gh workflow run release.yml -f branch=<integration branch>`). It takes only an integration branch
-  that exists (`<a>/<b>`, not a task branch, a Renovate branch, a tag or a commit), resolves its head
-  once, and releases that commit as a merge into the branch would: the version from the same
-  comparison with the latest release, the image, the release with both spec files, the clients, and
-  the version recorded in `canja-infra` under the head commit's subject, the last merged pull request's
-  title. Its release notes
-  read `Rebuild of <branch> at <short sha> (<bump>)`. A major needs the run's `major` input, as a
-  merge needs the label, and it refuses without it. It refuses a head that already carries a release
-  tag. Each refusal comes before anything is built. Once the head is tagged, dispatching again is
-  refused. Tagging is the release job's last step (`gh release create`), and the clients and record
-  jobs, which run after it, hold no refusal: when either fails, "Re-run failed jobs" on that run
-  re-runs only the failed one, at the same commit. If `gh release create` itself fails
-  after making the tag, delete that release and its tag, then dispatch again.
+- A change to the contract shows in the spec files' diff; review keeps it to additions (see
+  `requests.md`).
 
 ## Running
 
@@ -164,3 +144,23 @@ Only the use case's own behaviour:
   `UP`. Releases build the same arm64 image, and no other.
 - Every pull request runs all of these on GitHub Actions, and merging needs every check green.
 - No retries. A flaky test is a bug, fixed or removed the same day.
+
+## Releasing
+
+`release.yml` runs when a pull request merges into an integration branch, or by hand on one after it
+rebases onto `main` (Actions, "release", "Run workflow"; or
+`gh workflow run release.yml -f branch=<integration branch>`). By hand it takes only an integration
+branch that exists (`<a>/<b>`, not a task branch, a Renovate branch, a tag or a commit) and releases its
+head as a merge would.
+
+1. It builds the image and pushes it to `ghcr.io/cantilevr/canja-api` under the commit's full SHA. An
+   image already there under the commit isn't built again.
+2. It points `latest` at that image. The apps' end-to-end tests run `latest`.
+3. It publishes the clients that changed (see `modules/platform/web/openapi.md`, "Publishing").
+4. It records the SHA as `image.tag` in `canja-infra`'s branch of the same name, made from its `main` if
+   missing, under the task in the pull request's title, or in the head commit's subject when run by hand.
+
+- Steps 2 to 4 each check first that the commit is still the head of its integration branch
+  (`scripts/still-head.sh`); otherwise they say so, change nothing and succeed. So running a release again
+  whose commit is no longer the head changes nothing.
+- Runs wait for each other, one at a time.
