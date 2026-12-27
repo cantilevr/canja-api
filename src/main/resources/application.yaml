@@ -1,6 +1,6 @@
 spring:
   application:
-    name: lume-api
+    name: canja-api
   autoconfigure:
     exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
   datasource:

@@ -2,7 +2,7 @@ package pt.canja.api.identity.internal.adapter.security
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 
-@ConfigurationProperties("lume.web")
+@ConfigurationProperties("canja.web")
 class AllowedOrigin(
     allowedOrigin: String?,
 ) {
@@ -10,7 +10,7 @@ class AllowedOrigin(
 
     init {
         require(allowedOrigin != null && ORIGIN.matches(allowedOrigin)) {
-            "lume.web.allowed-origin must be Console's one origin, such as https://console.lumeserve.com"
+            "canja.web.allowed-origin must be Console's one origin, such as https://console.lumeserve.com"
         }
         value = allowedOrigin
     }

@@ -41,7 +41,7 @@ class UseCaseObservations(
     }
 
     companion object {
-        const val NAME = "lume.use_case"
+        const val NAME = "canja.use_case"
         private const val USE_CASE_TAG = "use_case"
         private const val OUTCOME_TAG = "outcome"
         private const val DONE = "done"

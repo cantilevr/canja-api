@@ -14,11 +14,12 @@ import java.util.UUID
 value class ClientIdentifier private constructor(
     val value: String,
 ) {
-    val isDocument: Boolean get() = !value.startsWith(REGISTERED_PREFIX)
+    val isDocument: Boolean get() = value.startsWith(DOCUMENT_PREFIX)
 
     companion object {
         const val MAX = 2_000
-        private const val REGISTERED_PREFIX = "lume-client-"
+        private const val DOCUMENT_PREFIX = "https://"
+        private const val REGISTERED_PREFIX = "canja-client-"
 
         fun parse(raw: String?): ClientIdentifier {
             val value = raw.orEmpty()
@@ -27,6 +28,9 @@ value class ClientIdentifier private constructor(
             }
             return ClientIdentifier(value)
         }
+
+        /** An id already saved, which may have a prefix no longer given out. */
+        fun stored(value: String) = ClientIdentifier(value)
 
         fun registered(now: Instant) =
             ClientIdentifier(

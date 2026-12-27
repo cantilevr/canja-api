@@ -8,7 +8,7 @@ import pt.canja.api.notification.internal.adapter.EmailSettings
 import pt.canja.api.platform.observability.OutsideCalls
 
 @Configuration(proxyBeanMethods = false)
-@ConditionalOnProperty(prefix = "lume.email", name = ["sender"], havingValue = "smtp")
+@ConditionalOnProperty(prefix = "canja.email", name = ["sender"], havingValue = "smtp")
 class SmtpConfig {
     @Bean
     fun smtpEmailSender(

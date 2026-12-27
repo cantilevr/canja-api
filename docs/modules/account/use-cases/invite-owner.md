@@ -104,11 +104,11 @@ sequenceDiagram
   participant UC as InviteOwner
   participant Rd as AccountReader
   participant St as AccountStore
-  participant TM as LumeTransactionManager
+  participant TM as CanjaTransactionManager
   participant Id as IdentityApi
   participant Repo as AccountRepository
   participant DB as Postgres
-  C->>Ctl: POST /admin/invites, with Lume-Api-Key
+  C->>Ctl: POST /admin/invites, with Canja-Api-Key
   Ctl->>Ctl: Fields builds the value types, collecting refusals
   Ctl->>D: send(InviteOwner.Command)
   D->>G: allows(AdminActor, no account, account:owners:invite)

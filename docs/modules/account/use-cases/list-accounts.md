@@ -57,7 +57,7 @@ sequenceDiagram
   participant G as PermissionGate
   participant UC as ListAccounts
   participant Rd as AccountReader
-  participant TM as LumeTransactionManager
+  participant TM as CanjaTransactionManager
   participant Repo as AccountRepository
   participant Id as IdentityApi
   participant DB as Postgres

@@ -20,7 +20,7 @@ classDiagram
   class R2FileStore
   R2FileStore ..|> FileStore
   class FilesSettings {
-    <<lume.files>>
+    <<canja.files>>
     +String bucket
     +String privateBucket
     +URI endpoint
@@ -121,10 +121,10 @@ classDiagram
   `xlsx`, `csv`). A private file's key starts with `private/`, pending ones too:
   `private/pending/accounts/<accountId>/<uuid>`, then `private/accounts/<accountId>/<module>/<uuid>.<ext>`.
   `pendingPrefix` and `prefix` give the two prefixes, for checking a key's owner and for `list`.
-- `publicUrl(key)` is the configured base address, `lume.files.public-base-url`, plus the key. The base
+- `publicUrl(key)` is the configured base address, `canja.files.public-base-url`, plus the key. The base
   is `https://files.lumeserve.com`, the public bucket's custom domain in Cloudflare.
   Moving the files changes this one setting; stored keys never change.
-- `R2FileStore` talks to R2 through the AWS SDK v2, at R2's S3 address (`lume.files.endpoint`), with
+- `R2FileStore` talks to R2 through the AWS SDK v2, at R2's S3 address (`canja.files.endpoint`), with
   region `auto`, path-style addresses, and checksums only where an operation requires one. Its
   clients are made by `FilesConfig` and make no call at startup.
   - The client connects within 2 seconds (the SDK's default), gives each attempt 3 seconds and each
@@ -146,7 +146,7 @@ classDiagram
   - `list` reads every page of the prefix. Each file's `modifiedAt` is R2's `LastModified`; a
     `copy` writes a new object, so a copied file's is the time of the copy.
   - `signUpload`, `signDownload` and `publicUrl` are made in memory, with no call to R2.
-- Each call to R2 goes through `OutsideCalls`: one line and one `lume.outside.call` timing, service
+- Each call to R2 goes through `OutsideCalls`: one line and one `canja.outside.call` timing, service
   `r2`, operation `head_object`, `get_object`, `copy_object`, `delete_object` or `list_objects`. A
   404 or 412 (the file is gone, or changed) is an answer, `done`; any other refusal or error is
   `failed`, and is thrown.
@@ -182,7 +182,7 @@ classDiagram
   `LogoFiles` in this release; moving it is a task of its own.
 - **`UploadResponse`**, in `platform`'s web adapter, is what every endpoint that prepares an upload
   answers: `url`, `key` and `expiresAt`, from an `Upload`, so the spec has one schema for them all.
-- **Private files are in a bucket of their own,** `lume.files.private-bucket`, with no public address,
+- **Private files are in a bucket of their own,** `canja.files.private-bucket`, with no public address,
   so no rule at the edge has to keep them hidden. `R2FileStore` sends every call for a key starting
   with `private/` to it, and every other to the public bucket, so a module names a file by its key
   alone; a copy never crosses buckets, since a private file is uploaded to a private pending key.

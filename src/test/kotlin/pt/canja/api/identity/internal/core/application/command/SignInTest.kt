@@ -70,7 +70,7 @@ class SignInTest(
             // when
             val opened =
                 send(
-                    SignIn.Command(link.token, "lume-test", signedIn.sessionOf(before).id),
+                    SignIn.Command(link.token, "canja-test", signedIn.sessionOf(before).id),
                     by = AnonymousActor,
                 )
 
@@ -211,7 +211,7 @@ class SignInTest(
 
     private fun signIn(
         token: Token,
-        userAgent: String = "lume-test",
+        userAgent: String = "canja-test",
     ): SignIn.OpenedSession = send(SignIn.Command(token, userAgent), by = AnonymousActor)
 
     private fun refusedWith(token: Token) {

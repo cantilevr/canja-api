@@ -19,7 +19,7 @@ class OAuthClientTest {
     @Nested
     inner class Register {
         @Test
-        fun `makes a registered client, with a lume-client- id, used now`() {
+        fun `makes a registered client, with a canja-client- id, used now`() {
             // when
             val client = OAuthClient.register(name, listOf(callback), now)
 

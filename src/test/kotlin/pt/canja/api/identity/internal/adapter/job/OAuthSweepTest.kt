@@ -21,6 +21,7 @@ import pt.canja.api.identity.internal.core.domain.Connection
 import pt.canja.api.identity.internal.core.domain.ConnectionEndReason
 import pt.canja.api.identity.internal.core.domain.OAuthClient
 import pt.canja.api.identity.internal.core.domain.RedirectUri
+import pt.canja.api.identity.testing.AgentBuilder
 import pt.canja.api.identity.testing.ConnectionRows
 import pt.canja.api.identity.testing.IdentityFixtures
 import pt.canja.api.identity.testing.PersonBuilder
@@ -40,6 +41,7 @@ class OAuthSweepTest(
     private val clock: TestClock,
     private val accounts: AccountBuilder,
     private val people: PersonBuilder,
+    private val agents: AgentBuilder,
     private val connections: ConnectionRows,
     private val commands: CommandRows,
     private val rows: SweptRows,
@@ -57,6 +59,7 @@ class OAuthSweepTest(
                 clock.now() - OAuthClient.KEPT_UNUSED,
             )
         rows.insert(unused)
+        val earlier = agents.anEarlierClient(unusedFor = OAuthClient.KEPT_UNUSED)
         val first = accounts.anAccount().id
         val second = accounts.anAccount().id
         val ended = listOf(anEnded(first, unused), anEnded(second, unused))
@@ -66,6 +69,7 @@ class OAuthSweepTest(
 
         // then
         rows.authorizationsLeftOf(listOf(dead.id)).shouldBeEmpty()
+        rows.clientsLeftOf(listOf(earlier.id)).shouldBeEmpty()
         ended.forEach { connections.find(it.account, it.id).shouldBeNull() }
         rows.clientsLeftOf(listOf(unused.id)) shouldContainExactly listOf(unused.id)
         listOf(first, second).forEach { account ->
@@ -74,7 +78,7 @@ class OAuthSweepTest(
                 .mapNotNull { commands.logged(account, CommandId(it)) }
                 .filter { it.name == "identity:connections:delete-ended" } shouldHaveSize 1
         }
-        count.shouldNotBeNull() shouldBeGreaterThanOrEqual 1 + ended.size
+        count.shouldNotBeNull() shouldBeGreaterThanOrEqual 2 + ended.size
     }
 
     private fun anEnded(

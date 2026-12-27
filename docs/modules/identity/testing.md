@@ -61,7 +61,7 @@ classDiagram
   tests import it beside `IdentityFixtures`; other tests see only what the modules declare.
 - `SessionBuilder.signedIn(person)` signs in the real way (a requested link, issued through
   `IdentityApi.issueLink`, then `SessionStore.signIn`) and answers a `Consumer<HttpHeaders>` that sets
-  the `lume_session` cookie, for `RestTestClient`: `.headers(signedIn.signedIn(owner))`. `signIn(person)`
+  the `canja_session` cookie, for `RestTestClient`: `.headers(signedIn.signedIn(owner))`. `signIn(person)`
   answers the session's token instead, for a test that sends it itself, as the cookie (`withCookie`) or
   as `Authorization: Bearer`. `aLiveLink(person, purpose)` is an issued link and its token, for signing
   in through the use case; `issueAgain(link)` issues it again, leaving the old token with no link;
@@ -70,8 +70,8 @@ classDiagram
   sign-ins with one token; `signingOutHeld` and `touchingHeld` hold a sign-out's or a touch's, for
   the tests of a touch and a sign-out, or two touches, waiting on each other; `changingLanguageHeld`
   holds a language change's, for the test of two changes waiting on each other.
-- `AdminKey` holds the fixed test admin key, `lume-test-admin-key`, its header, and its hash, which
-  the test configuration sets as `lume.admin.api-key-hash`. `AdminCallController` answers the call it sees
+- `AdminKey` holds the fixed test admin key, `canja-test-admin-key`, its header, and its hash, which
+  the test configuration sets as `canja.admin.api-key-hash`. `AdminCallController` answers the call it sees
   at `/admin/fixture/call`, for the admin chain's tests. `AgentCallController` answers it at
   `/oauth/fixture/call` and `/.well-known/fixture/call`, for the agents' chain's tests
   (`AgentChainTest`, `AgentCorsTest`, `SecurityHeadersTest`). No fixture answers `/mcp`: the chain's
@@ -85,6 +85,7 @@ classDiagram
   class AgentBuilder {
     <<test fixture>>
     +aClient(kind, redirectUris, name) OAuthClient @OutsideAccount
+    +anEarlierClient(unusedFor) OAuthClient @OutsideAccount
     +aPendingAuthorization(client, redirectUri, verifier, state, fetched) PendingAuthorization
     +aConnection(@InAccount account, person TestPerson, client) TestAgent
     +connected(agent TestAgent) Consumer~HttpHeaders~
@@ -125,7 +126,8 @@ classDiagram
 
 - `aClient()` takes every argument with a default: a registered client named `Test agent`, redirecting
   to `https://agent.example/callback`. A `METADATA_DOCUMENT` one gets a random URL under
-  `https://agent.example/`.
+  `https://agent.example/`. `anEarlierClient()` is a registered one whose id has a prefix no longer given
+  out, last used `unusedFor` ago, now unless given.
 - `aPendingAuthorization(client)` starts one the real way, through `AuthorizationStore.start`, for a
   client already saved, such as `aClient()`, with no document, and no `state` unless given: the redirect URI is the
   client's first unless given, and the verifier a new one, `Pkce.aVerifier()`, unless given. With
@@ -170,8 +172,8 @@ classDiagram
   while the command's own log entry stays. `OAuthSweepTest` checks the order: a client named only by
   an ended connection outlives the run, since the dead data goes before the connections.
 - The OAuth endpoints' tests are written from the RFCs' rules, one test each: a code used twice ends
-  its connection; a refresh token used twice ends it; a refresh token's secret sent with `lume_at_`,
-  and an access token's with `lume_rt_`, are each refused; revoking an expired, rotated or unknown
+  its connection; a refresh token used twice ends it; a refresh token's secret sent with `canja_at_`,
+  and an access token's with `canja_rt_`, are each refused; revoking an expired, rotated or unknown
   token answers 200 and leaves the connection, and revoking a live one ends it; an unknown
   `client_id` at the token endpoint is `invalid_client`, and another known client's is
   `invalid_grant`; a registration over the limit is 429 `temporarily_unavailable` with

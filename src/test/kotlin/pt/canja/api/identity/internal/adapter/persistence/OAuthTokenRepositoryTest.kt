@@ -87,12 +87,12 @@ class OAuthTokenRepositoryTest(
             val accessAsRefresh =
                 OAuthTokenValue
                     .parse(
-                        "lume_rt_" + pair.accessValue.token.value,
+                        "canja_rt_" + pair.accessValue.token.value,
                     ).shouldNotBeNull()
             val refreshAsAccess =
                 OAuthTokenValue
                     .parse(
-                        "lume_at_" + pair.refreshValue.token.value,
+                        "canja_at_" + pair.refreshValue.token.value,
                     ).shouldNotBeNull()
 
             // then

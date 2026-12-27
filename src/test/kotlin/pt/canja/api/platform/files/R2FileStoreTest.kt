@@ -427,7 +427,7 @@ class R2FileStoreTest {
 }
 
 private object S3Stand {
-    const val BUCKET = "lume-files"
+    const val BUCKET = "canja-files"
     private const val PORT = 9090
 
     private val container: GenericContainer<*> by lazy {

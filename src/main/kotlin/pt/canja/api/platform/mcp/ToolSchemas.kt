@@ -11,7 +11,7 @@ import tools.jackson.databind.json.JsonMapper
 class ToolSchemas(
     json: JsonMapper,
     definitions: ObjectProvider<ToolDefinition<*>>,
-    @Value("\${lume.tools.write:false}") writing: Boolean,
+    @Value("\${canja.tools.write:false}") writing: Boolean,
 ) {
     private val schemas: Map<String, Schemas> =
         PathMatchingResourcePatternResolver()

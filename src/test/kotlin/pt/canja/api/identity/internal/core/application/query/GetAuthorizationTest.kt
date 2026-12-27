@@ -75,6 +75,20 @@ class GetAuthorizationTest(
     }
 
     @Test
+    fun `answers one of an agent registered under an earlier prefix, as registered`() {
+        // given
+        val client = agents.anEarlierClient()
+        val authorization = agents.aPendingAuthorization(client).authorization
+
+        // when
+        val view = get(authorization.id)
+
+        // then
+        view.clientId shouldBe client.clientId.value
+        view.clientKind shouldBe OAuthClientKind.REGISTERED
+    }
+
+    @Test
     fun `refuses an unknown authorization as not found`() {
         // when
         val refused =

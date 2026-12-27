@@ -79,7 +79,7 @@ class ExchangeCodeTest(
     }
 
     @Test
-    fun `takes a resource naming lume's MCP server`() {
+    fun `takes a resource naming Canja's MCP server`() {
         // given
         val allowed = allow()
 
@@ -115,7 +115,7 @@ class ExchangeCodeTest(
 
         // when
         val unregistered =
-            refusal { exchange(allowed, clientId = "lume-client-${UUID.randomUUID()}") }
+            refusal { exchange(allowed, clientId = "canja-client-${UUID.randomUUID()}") }
         val notAnId = refusal { exchange(allowed, clientId = "not a client") }
 
         // then

@@ -60,7 +60,7 @@ sequenceDiagram
   participant G as PermissionGate
   participant UC as RequestSignInLink
   participant St as PersonStore
-  participant TM as LumeTransactionManager
+  participant TM as CanjaTransactionManager
   participant Repo as Repositories
   participant E as EventPublisher
   C->>Ctl: POST /identity/sign-in-links

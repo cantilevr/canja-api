@@ -23,7 +23,7 @@ import tools.jackson.databind.KeyDeserializer as JacksonKeyDeserializer
 @Configuration
 class JsonConfig {
     @Bean
-    fun lumeJson(): JsonMapperBuilderCustomizer =
+    fun canjaJson(): JsonMapperBuilderCustomizer =
         JsonMapperBuilderCustomizer { builder ->
             builder
                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
@@ -35,12 +35,12 @@ class JsonConfig {
         }
 
     private fun changes(): SimpleModule =
-        SimpleModule("lume-changes")
+        SimpleModule("canja-changes")
             .addDeserializer(Change::class.java, ChangeDeserializer())
             .addSerializer(Change::class.java, ChangeSerializer())
 
     private fun keys(): SimpleModule =
-        SimpleModule("lume-keys")
+        SimpleModule("canja-keys")
             .addSerializer(Module::class.java, KeySerializer { it.key })
             .addDeserializer(
                 Module::class.java,

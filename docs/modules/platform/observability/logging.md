@@ -92,7 +92,7 @@ classDiagram
   breadcrumbs; it drops its request, user and transaction name, and the `http` breadcrumbs Sentry's
   servlet filter adds, since each can carry the path.
 - `OutsideCalls.record` writes the outside-call line, so every adapter's line has the same fields,
-  and times the call as `lume.outside.call`. The adapter decides the `outcome`: `done` when the
+  and times the call as `canja.outside.call`. The adapter decides the `outcome`: `done` when the
   service answered as expected, a 404 it asked about included; `failed` otherwise. A `done` line is
   INFO and a `failed` one WARN; the failure is thrown on, and whoever ran the work writes its ERROR.
   The Resend, SMTP and R2 adapters call it.

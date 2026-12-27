@@ -110,17 +110,17 @@ classDiagram
 - `EventRetryJob` resubmits, through Modulith, the `FAILED` deliveries that are due: 1, 2, 4, 8...
   minutes after the start of the last attempt, capped hourly. Modulith marks each
   `RESUBMITTED` and counts the attempt, and only one pod can resubmit a delivery. Its schedule is
-  `lume.events.retry-cron`, every minute unless set.
+  `canja.events.retry-cron`, every minute unless set.
 - A delivery cut off partway, as when a pod stops, stays `PUBLISHED`, `PROCESSING` or `RESUBMITTED`.
   Modulith's staleness check, every minute on every pod, marks one that has stayed so for 5 minutes
-  `FAILED`, for Retry events to pick up. The check isn't a job, so it has no `lume.job` metrics.
+  `FAILED`, for Retry events to pick up. The check isn't a job, so it has no `canja.job` metrics.
 - `DeleteDeliveredEvents` deletes `COMPLETED` deliveries completed over 90 days ago, returning how
-  many. Its schedule is `lume.events.delete-delivered-cron`, daily at 03:30 UTC unless set.
+  many. Its schedule is `canja.events.delete-delivered-cron`, daily at 03:30 UTC unless set.
 
 ## Known limits
 
 - Retry events reads only the 100 oldest failed deliveries before keeping the due ones, so 100 stuck
-  deliveries hold back every newer retry until they clear. `lume.event.stuck` alerts on them.
+  deliveries hold back every newer retry until they clear. `canja.event.stuck` alerts on them.
 - The stale check measures from publication or resubmission, so a delivery still queued or running
   after 5 minutes is delivered again. Its command's claim, then over a minute old, is taken over
   and runs again; a plain `Event`'s command has no claim. Outside calls must time out well under 5

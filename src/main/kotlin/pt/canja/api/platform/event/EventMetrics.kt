@@ -26,7 +26,7 @@ class EventMetrics(
         }
         names.forEach { listener ->
             Gauge
-                .builder("lume.event.stuck") { stuck(listener) }
+                .builder("canja.event.stuck") { stuck(listener) }
                 .tag("listener", listener)
                 .register(meters)
         }

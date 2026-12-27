@@ -55,7 +55,7 @@ sequenceDiagram
   participant UC as RemoveLogo
   participant Ac as AccountAccess
   participant St as AccountStore
-  participant TM as LumeTransactionManager
+  participant TM as CanjaTransactionManager
   participant Repo as AccountRepository
   participant DB as Postgres
   C->>Ctl: DELETE /accounts/[accountId]/logo?version=7, with Idempotency-Key

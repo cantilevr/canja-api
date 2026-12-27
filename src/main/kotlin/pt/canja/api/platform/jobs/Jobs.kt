@@ -59,7 +59,7 @@ class Jobs(
             methods.mapNotNull { it.lock?.name }.toSet().associateWith { AtomicLong(startedAt) }
         lastSuccess.forEach { (job, at) ->
             Gauge
-                .builder("lume.job.last_success", at) { it.get().toDouble() }
+                .builder("canja.job.last_success", at) { it.get().toDouble() }
                 .tag("job", job)
                 .baseUnit("seconds")
                 .register(meters)
@@ -76,7 +76,7 @@ class Jobs(
                 interval.of(schedules.flatten(), now)?.let { job to it }
             }.forEach { (job, every) ->
                 Gauge
-                    .builder("lume.job.interval") { every.toMillis() / MILLIS_PER_SECOND }
+                    .builder("canja.job.interval") { every.toMillis() / MILLIS_PER_SECOND }
                     .tag("job", job)
                     .baseUnit("seconds")
                     .register(meters)
@@ -128,7 +128,7 @@ class Jobs(
             } finally {
                 sample.stop(
                     Timer
-                        .builder("lume.job.run")
+                        .builder("canja.job.run")
                         .tag("job", job)
                         .tag("outcome", outcome)
                         .register(meters),

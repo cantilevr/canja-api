@@ -32,7 +32,7 @@ class RateLimits(
         return wait
     }
 
-    @Scheduled(cron = "\${lume.limits.sweep-cron:0 * * * * *}")
+    @Scheduled(cron = "\${canja.limits.sweep-cron:0 * * * * *}")
     @SchedulerLock(name = "sweep-limits", lockAtLeastFor = "PT30S")
     fun sweep(): Int? {
         val now = clock.instant()

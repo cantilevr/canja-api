@@ -92,7 +92,7 @@ class JooqOAuthClientRepository(
     private fun clientOf(row: OauthClientRecord) =
         OAuthClient(
             OAuthClientId(row.id),
-            ClientIdentifier.parse(row.clientId),
+            ClientIdentifier.stored(row.clientId),
             kindOf(row.kind),
             ClientName.of(row.name),
             row.redirectUris.map { RedirectUri.of(it) },

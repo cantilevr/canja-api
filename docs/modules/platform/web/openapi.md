@@ -97,8 +97,8 @@ springdoc generates the spec from the controllers, and the typed clients are gen
   the customiser asks the dispatcher for the permission of the use case that takes it. A test fails
   on an endpoint without `@Sends`, unless it, or its controller, is `@Hidden`: such an endpoint isn't
   in the spec, so it has no security to write, and some, such as `identity`'s OAuth metadata, send no
-  command or query at all. The scheme is `session`, the `lume_session` cookie, or
-  `adminKey`, the `Lume-Api-Key` header, for a path under `/admin/`. Each spec declares only the schemes
+  command or query at all. The scheme is `session`, the `canja_session` cookie, or
+  `adminKey`, the `Canja-Api-Key` header, for a path under `/admin/`. Each spec declares only the schemes
   its operations use. An operation whose permission the `AnonymousActor` holds needs no credentials,
   so an empty requirement comes before its scheme's: `security: [{}, {session: ["identity:sign-in-links:request"]}]`.
   It carries no scope, so each operation still names exactly one permission.
@@ -120,7 +120,7 @@ springdoc generates the spec from the controllers, and the typed clients are gen
 - The MCP tools' schemas are generated from the same types and the same converters as the spec, by
   springdoc in a test, and committed as `mcp-tools.json`, so a tool's rules and codes are the
   endpoint's (see `mcp/mcp.md`, Schemas). No tool is in the spec.
-- `AdminCalls`, in `platform/security/`, holds the admin path (`/admin/**`) and header (`Lume-Api-Key`):
+- `AdminCalls`, in `platform/security/`, holds the admin path (`/admin/**`) and header (`Canja-Api-Key`):
   the spec's groups and scheme, and `identity`'s admin chain and key filter, all read them there. A
   path is an admin one when the controller's mapping and the method's, joined, start with `/admin`.
 - Each controller method lists the codes it can refuse with, `@Refuses(NAME_TOO_LONG, NAME_REQUIRED,
@@ -170,7 +170,7 @@ beside Orval's configuration and shared by both packages.
 | Credentials | Every request is sent with `credentials: 'include'`, so the session cookie crosses to the API's origin |
 | `Idempotency-Key` | Made, a UUIDv7, for every request that changes something (any method but `GET` and `HEAD`), and reused on that request's retries |
 | Retries | As below; an app can change the retries and both timeouts |
-| Failures | Throws `LumeApiError`, which the hooks also type their errors as (Orval's `ErrorType`): `status`, `code`, `params`, `fields` (each with its field, code and params) and `traceId`, from the problem response and `Lume-Trace-Id` |
+| Failures | Throws `LumeApiError`, which the hooks also type their errors as (Orval's `ErrorType`): `status`, `code`, `params`, `fields` (each with its field, code and params) and `traceId`, from the problem response and `Canja-Trace-Id` |
 | No answer | After the retries, or once the call is out of time, a network error, a timeout, or a 502, 503 or 504 throws `LumeApiError` too, with the code `client.api.unreachable`, the status when there was one, and the original error as its `cause` |
 | An answer that isn't a problem | Any other failure that isn't `application/problem+json`, or a 2xx whose body isn't JSON, throws `LumeApiError` with the code `client.api.unexpected` and its status, without retrying. A body the client doesn't read is cancelled, so it doesn't hold the connection |
 | Cancelled | A call its caller cancels, through its `signal`, even while its answer is still being read, stops at once, and the cancellation is rethrown as it is, so TanStack Query sees a cancellation |

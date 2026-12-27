@@ -80,19 +80,19 @@ class MetricsTest(
     @Test
     fun `each job's interval is scraped from its cron's default, a day for the daily ones`() {
         // given
-        val jobs = jobsIn("lume_job_last_success_seconds") - EVERY_MINUTE
+        val jobs = jobsIn("canja_job_last_success_seconds") - EVERY_MINUTE
 
         // when
         val intervals =
             scrapeFromDefaults()
                 .lines()
-                .filter { it.startsWith("lume_job_interval_seconds{") }
+                .filter { it.startsWith("canja_job_interval_seconds{") }
 
         // then
         jobs shouldBe DAILY_JOBS
         intervals shouldContainExactlyInAnyOrder
-            jobs.map { """lume_job_interval_seconds{job="$it"} 86400.0""" } +
-            EVERY_MINUTE.map { """lume_job_interval_seconds{job="$it"} 60.0""" }
+            jobs.map { """canja_job_interval_seconds{job="$it"} 86400.0""" } +
+            EVERY_MINUTE.map { """canja_job_interval_seconds{job="$it"} 60.0""" }
     }
 
     @Test
@@ -112,14 +112,14 @@ class MetricsTest(
         val series =
             scrape()
                 .lines()
-                .filter { it.startsWith("lume_use_case_seconds_count{") }
+                .filter { it.startsWith("canja_use_case_seconds_count{") }
                 .map { it.substringBefore("}") + "}" }
         series shouldContain
-            """lume_use_case_seconds_count{outcome="done",use_case="account:widgets:read"}"""
+            """canja_use_case_seconds_count{outcome="done",use_case="account:widgets:read"}"""
         series shouldContain
-            """lume_use_case_seconds_count{outcome="refused",use_case="account:widgets:read"}"""
+            """canja_use_case_seconds_count{outcome="refused",use_case="account:widgets:read"}"""
         series shouldContain
-            """lume_use_case_seconds_count{outcome="failed",use_case="account:widgets:break"}"""
+            """canja_use_case_seconds_count{outcome="failed",use_case="account:widgets:break"}"""
     }
 
     @Test
@@ -131,7 +131,7 @@ class MetricsTest(
         runCatching { ask(TestQuery(account), by = aPerson()) }
 
         // then
-        scrape().lines().filter { it.startsWith("lume_use_case_seconds") }.forEach {
+        scrape().lines().filter { it.startsWith("canja_use_case_seconds") }.forEach {
             it shouldNotContain "error="
         }
     }

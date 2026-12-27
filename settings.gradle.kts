@@ -9,4 +9,4 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "lume-api"
+rootProject.name = "canja-api"

@@ -163,6 +163,7 @@ classDiagram
     <<value class>>
     +String value
     +parse(raw)$ ClientIdentifier
+    +stored(value)$ ClientIdentifier
     +isDocument Boolean
     +registered(now)$ ClientIdentifier
   }
@@ -322,11 +323,13 @@ classDiagram
     `fromDocument` does; `refresh` takes a `METADATA_DOCUMENT` client only, and fails loudly
     otherwise.
   - `REGISTERED`: registered through dynamic client registration; its `clientId` is
-    `lume-client-` and a UUIDv7, made by `ClientIdentifier.registered(now)`.
+    `canja-client-` and a UUIDv7, made by `ClientIdentifier.registered(now)`.
 
   `ClientIdentifier.parse` takes an https URL with a path and no fragment, at most 2,000 characters
   (`isDocument`), or a registered id's form; anything else is refused with
-  `identity.oauth_client.unknown`. Clients are public: none holds a secret.
+  `identity.oauth_client.unknown`. The repositories read a saved id with `ClientIdentifier.stored`,
+  which takes any: a client registered under an earlier prefix is still listed and swept, though
+  `parse` refuses its id, so that agent registers again. Clients are public: none holds a secret.
 - `ClientName` is 1 to 100 characters, trimmed, with control characters refused. A client that sends
   no name, or only spaces, takes the host of its first redirect URI, or of its metadata document's URL
   (`orHostOf`), cut to 100 characters. The name proves nothing, since anyone can register any name; Console shows the
@@ -412,7 +415,7 @@ classDiagram
   `createdAt`, an access token, which lives an hour, would never be recorded, and from its first use
   it expires before a second is due, so each is recorded once;
   `lastUse` is `lastUsedAt`, or `rotatedAt` for a refresh token, or else `createdAt`.
-- `OAuthTokenValue` is the token the agent holds: its kind's prefix, `lume_at_` or `lume_rt_`, then a
+- `OAuthTokenValue` is the token the agent holds: its kind's prefix, `canja_at_` or `canja_rt_`, then a
   `Token`, 43 base64url characters. The prefix tells an agent's token from a session's at a glance,
   for the filters and for secret scanners. Its hash is the `Token`'s, the SHA-256 of its 32 bytes, and
   only the hash is stored. It prints `OAuthTokenValue(***)`. `parse` answers one only for text of that

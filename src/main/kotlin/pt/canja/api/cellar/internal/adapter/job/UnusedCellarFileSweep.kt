@@ -12,7 +12,7 @@ class UnusedCellarFileSweep(
     private val dispatcher: Dispatcher,
     private val accounts: AccountDirectory,
 ) {
-    @Scheduled(cron = "\${lume.cellar-files.sweep-unused-cron:0 45 4 * * *}", zone = "UTC")
+    @Scheduled(cron = "\${canja.cellar-files.sweep-unused-cron:0 45 4 * * *}", zone = "UTC")
     @SchedulerLock(name = "sweep-unused-cellar-files")
     fun run() {
         accounts.openAccounts().forEach { dispatcher.send(SweepUnusedFiles.Command(it)) }

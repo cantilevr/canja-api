@@ -41,9 +41,9 @@ import java.util.concurrent.atomic.AtomicInteger
     webEnvironment = RANDOM_PORT,
     properties = [
         "management.server.port=0",
-        "lume.limits.people-per-minute=3",
-        "lume.limits.agents-per-minute=3",
-        "lume.limits.anonymous-per-minute=2",
+        "canja.limits.people-per-minute=3",
+        "canja.limits.agents-per-minute=3",
+        "canja.limits.anonymous-per-minute=2",
     ],
 )
 @Import(TestDatabase::class, TestClock::class, WebFixtures::class)
@@ -211,7 +211,7 @@ class LimitFilterTest(
     }
 
     @Test
-    fun `each refusal counts in lume limit refused, tagged with its rule`() {
+    fun `each refusal counts in canja limit refused, tagged with its rule`() {
         // given
         val people = refusedCount("people")
         val anonymous = refusedCount("anonymous")
@@ -226,7 +226,7 @@ class LimitFilterTest(
         refusedCount("people") shouldBe people + 1
         refusedCount("anonymous") shouldBe anonymous + 2
         management.get("/actuator/prometheus").body() shouldContain
-            """lume_limit_refused_total{rule="anonymous"}"""
+            """canja_limit_refused_total{rule="anonymous"}"""
     }
 
     @Test
@@ -265,7 +265,7 @@ class LimitFilterTest(
 
     private fun refusedCount(rule: String): Double =
         meters
-            .find("lume.limit.refused")
+            .find("canja.limit.refused")
             .tag("rule", rule)
             .counter()
             ?.count() ?: 0.0

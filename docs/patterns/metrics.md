@@ -14,7 +14,7 @@ What the API measures, and how Grafana Cloud gets it: Alloy reads the API's Prom
 ## Names and tags
 
 - Names are Micrometer's: lowercase, dot-separated, with underscores inside a word. Ours start with
-  `lume.`, such as `lume.use_case`. Prometheus shows them with underscores: `lume_use_case_seconds`.
+  `canja.`, such as `canja.use_case`. Prometheus shows them with underscores: `canja_use_case_seconds`.
 - Tags are snake_case, named as the log fields are (see `logging.md`), so a metric's tag finds its
   lines: `use_case="identity:invites:issue"`.
 
@@ -35,14 +35,14 @@ Our own:
 
 | Metric | Kind | Tags | Made by |
 |---|---|---|---|
-| `lume.use_case` | Timer | `use_case`, `outcome`: done, refused, failed | The dispatcher's observation (see `tracing.md`) |
-| `lume.event.delivery` | Timer | `listener`, `event`, `outcome`: handled, skipped, failed | `Listening` |
-| `lume.event.stuck` | Gauge | `listener` | Events that have failed 10 times or more, counted from the registry |
-| `lume.job.run` | Timer | `job`, `outcome`: done, failed | `Jobs` |
-| `lume.job.last_success` | Gauge | `job` | `Jobs`: when each job last succeeded |
-| `lume.job.interval` | Gauge | `job` | `Jobs`: the longest gap between a job's runs, from its schedule |
-| `lume.outside.call` | Timer | `service`, `operation`, `outcome`: done, failed | `OutsideCalls`, beside its line |
-| `lume.limit.refused` | Counter | `rule`: people, agents, anonymous, client-registrations, agent-refreshes | `LimitFilter`, and Register a client and Refresh tokens for their own rules: each call refused over a limit. Never the key, which would make a series per person, account or address |
+| `canja.use_case` | Timer | `use_case`, `outcome`: done, refused, failed | The dispatcher's observation (see `tracing.md`) |
+| `canja.event.delivery` | Timer | `listener`, `event`, `outcome`: handled, skipped, failed | `Listening` |
+| `canja.event.stuck` | Gauge | `listener` | Events that have failed 10 times or more, counted from the registry |
+| `canja.job.run` | Timer | `job`, `outcome`: done, failed | `Jobs` |
+| `canja.job.last_success` | Gauge | `job` | `Jobs`: when each job last succeeded |
+| `canja.job.interval` | Gauge | `job` | `Jobs`: the longest gap between a job's runs, from its schedule |
+| `canja.outside.call` | Timer | `service`, `operation`, `outcome`: done, failed | `OutsideCalls`, beside its line |
+| `canja.limit.refused` | Counter | `rule`: people, agents, anonymous, client-registrations, agent-refreshes | `LimitFilter`, and Register a client and Refresh tokens for their own rules: each call refused over a limit. Never the key, which would make a series per person, account or address |
 
 Not measured: business figures, such as sign-ins or accounts created.
 
@@ -63,8 +63,8 @@ Grafana Cloud's free tier holds 10,000 series. To stay well under it:
 | Node out of memory, out of disk | The node's metrics |
 | A new error | Sentry |
 | Errors rising | `http.server.requests`, status 5xx |
-| An event can't be delivered | `lume.event.stuck` |
-| A job failed | `lume.job.run`, outcome failed |
-| A job stopped running | `lume.job.last_success`, the latest across pods (only the pod holding the lock moves it), older than twice `lume.job.interval` |
+| An event can't be delivered | `canja.event.stuck` |
+| A job failed | `canja.job.run`, outcome failed |
+| A job stopped running | `canja.job.last_success`, the latest across pods (only the pod holding the lock moves it), older than twice `canja.job.interval` |
 | Database getting full or busy | The database's metrics |
 | A free tier running out | Grafana's and Sentry's own usage figures |

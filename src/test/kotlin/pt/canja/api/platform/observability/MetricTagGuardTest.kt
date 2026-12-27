@@ -63,7 +63,8 @@ class MetricTagGuardTest {
             val meters = context.getBean(MeterRegistry::class.java)
 
             // when
-            val refused = shouldThrow<IllegalStateException> { meters.timer("lume.test", tag, "a") }
+            val refused =
+                shouldThrow<IllegalStateException> { meters.timer("canja.test", tag, "a") }
 
             // then
             refused.message shouldContain tag
@@ -78,7 +79,7 @@ class MetricTagGuardTest {
             val meters = context.getBean(MeterRegistry::class.java)
 
             // when
-            val timer = meters.timer("lume.test", tag, "a")
+            val timer = meters.timer("canja.test", tag, "a")
 
             // then
             timer.id.getTag(tag).shouldNotBeNull()
@@ -88,12 +89,12 @@ class MetricTagGuardTest {
     @Configuration(proxyBeanMethods = false)
     class CountsByAccount {
         @Bean
-        fun counted(meters: MeterRegistry) = meters.counter("lume.test", "account_id", "a")
+        fun counted(meters: MeterRegistry) = meters.counter("canja.test", "account_id", "a")
     }
 
     @Configuration(proxyBeanMethods = false)
     class CountsByOutcome {
         @Bean
-        fun counted(meters: MeterRegistry) = meters.counter("lume.test", "outcome", "done")
+        fun counted(meters: MeterRegistry) = meters.counter("canja.test", "outcome", "done")
     }
 }

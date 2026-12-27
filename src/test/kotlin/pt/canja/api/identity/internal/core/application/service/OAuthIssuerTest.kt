@@ -90,8 +90,8 @@ class OAuthIssuerTest {
     class Settings
 
     companion object {
-        const val ISSUER = "lume.oauth.issuer"
-        const val CONNECT_URL_SETTING = "lume.oauth.connect-url"
+        const val ISSUER = "canja.oauth.issuer"
+        const val CONNECT_URL_SETTING = "canja.oauth.connect-url"
         const val CONNECT_URL = "https://console.lumeserve.com/connect"
 
         @JvmStatic

@@ -16,7 +16,7 @@ class JsonConfigTest {
         JsonMapper
             .builder()
             .findAndAddModules()
-            .also { JsonConfig().lumeJson().customize(it) }
+            .also { JsonConfig().canjaJson().customize(it) }
             .build()
 
     @Test

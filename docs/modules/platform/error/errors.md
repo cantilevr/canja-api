@@ -84,7 +84,7 @@ classDiagram
 - Refusals are exceptions, so a refused command's transaction rolls back by itself.
 - `Unavailable` keeps the failure it was raised from as its cause, which the request's trace records.
   The call that failed is already logged and timed, `failed`, by `OutsideCalls`. Being a refusal, it
-  counts as `refused` in `lume.use_case`, not `failed`: an outage shows in `lume.outside.call`.
+  counts as `refused` in `canja.use_case`, not `failed`: an outage shows in `canja.outside.call`.
 - A code is a `const val` string, such as `const val NAME_TOO_LONG = "account.name.too_long"`, so a
   controller can name it in `@Refuses` (see `web/openapi.md`). Each module declares its codes in one
   place, `<Module>Errors`, and they start with the module's key. A refusal takes the string, and
@@ -134,7 +134,7 @@ calls an outside service answers.
 | 400 | `request.malformed` | The body isn't valid JSON, or a value isn't of its type |
 | 400 | `request.idempotency_key.missing` | A change without its key |
 | 400 | `request.idempotency_key.invalid` | A key that isn't a UUID |
-| 400 | `command.occurred_at.invalid` | A `Lume-Occurred-At` that can't be read, is in the future, or is more than 7 days old |
+| 400 | `command.occurred_at.invalid` | A `Canja-Occurred-At` that can't be read, is in the future, or is more than 7 days old |
 | 401 | `auth.required` | No credentials, or a session that ended or doesn't exist |
 | 403 | `access.denied` | The actor doesn't hold the permission |
 | 403 | `product.off` | The account doesn't have that product on |

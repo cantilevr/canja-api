@@ -168,7 +168,7 @@ class ToolSchemasTest(
     ) {
         val text = json.writeValueAsString(generated) + "\n"
 
-        if (System.getProperty("lume.tools.write") == "true") committed.writeText(text)
+        if (System.getProperty("canja.tools.write") == "true") committed.writeText(text)
 
         withClue(
             "${committed.path} is out of date: run ./gradlew integrationTest -PwriteMcpTools",

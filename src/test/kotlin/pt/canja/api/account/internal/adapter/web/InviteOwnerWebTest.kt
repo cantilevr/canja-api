@@ -127,11 +127,11 @@ class InviteOwnerWebTest(
         @Test
         fun `an email over 254 characters is too long, and a blank one is required`() {
             // given
-            val long = "a".repeat(250) + "@lume.pt"
+            val long = "a".repeat(250) + "@canja.pt"
 
             // when
-            val tooLong = invite(newOwner(Email.of("x@lume.pt"), rawEmail = long))
-            val blank = invite(newOwner(Email.of("x@lume.pt"), rawEmail = "  "))
+            val tooLong = invite(newOwner(Email.of("x@canja.pt"), rawEmail = long))
+            val blank = invite(newOwner(Email.of("x@canja.pt"), rawEmail = "  "))
 
             // then
             tooLong.refusedWith("person.email" to "email.too_long")

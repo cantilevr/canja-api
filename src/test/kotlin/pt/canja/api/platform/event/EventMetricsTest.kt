@@ -48,7 +48,7 @@ class EventMetricsTest(
     }
 
     @Test
-    fun `lume event stuck counts the listener's events that failed 10 times or more`() {
+    fun `canja event stuck counts the listener's events that failed 10 times or more`() {
         // given
         val stuck = failedOnce()
         val failing = failedOnce()
@@ -63,9 +63,9 @@ class EventMetricsTest(
     }
 
     @Test
-    fun `lume event stuck is registered for every listener`() {
+    fun `canja event stuck is registered for every listener`() {
         // when
-        val gauge = meters.find("lume.event.stuck").tag("listener", WidgetListener.NAME).gauge()
+        val gauge = meters.find("canja.event.stuck").tag("listener", WidgetListener.NAME).gauge()
 
         // then
         gauge?.value() shouldBe metrics.stuck(WidgetListener.NAME)
@@ -81,7 +81,7 @@ class EventMetricsTest(
 
     private fun timed(outcome: String): Long =
         meters
-            .find("lume.event.delivery")
+            .find("canja.event.delivery")
             .tags("listener", WidgetListener.NAME, "event", "WidgetAdded", "outcome", outcome)
             .timer()
             ?.count() ?: 0

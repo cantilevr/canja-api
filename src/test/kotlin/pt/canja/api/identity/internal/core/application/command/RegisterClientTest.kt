@@ -36,7 +36,7 @@ class RegisterClientTest(
         val client = register(ClientName.of("My agent"), redirects)
 
         // then
-        client.clientId.value shouldStartWith "lume-client-"
+        client.clientId.value shouldStartWith "canja-client-"
         val saved = clients.find(client.id).shouldNotBeNull()
         saved.clientId shouldBe client.clientId
         saved.kind shouldBe OAuthClientKind.REGISTERED
@@ -70,7 +70,7 @@ class RegisterClientTest(
         registered.map { it.clientId }.distinct().size shouldBe LIMIT + 1
     }
 
-    // The only test that goes over the limit, so lume.limit.refused moves for it alone.
+    // The only test that goes over the limit, so canja.limit.refused moves for it alone.
     @Test
     fun `over 100 in the hour from one address is refused and counted, another passes`() {
         // given
@@ -97,7 +97,7 @@ class RegisterClientTest(
 
     private fun refusedCount(): Double =
         meters
-            .find("lume.limit.refused")
+            .find("canja.limit.refused")
             .tag("rule", "client-registrations")
             .counter()
             ?.count() ?: 0.0

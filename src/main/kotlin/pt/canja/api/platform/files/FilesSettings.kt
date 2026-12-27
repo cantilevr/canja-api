@@ -3,7 +3,7 @@ package pt.canja.api.platform.files
 import org.springframework.boot.context.properties.ConfigurationProperties
 import java.net.URI
 
-@ConfigurationProperties("lume.files")
+@ConfigurationProperties("canja.files")
 data class FilesSettings(
     val bucket: String,
     val endpoint: URI,

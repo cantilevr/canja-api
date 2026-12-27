@@ -307,7 +307,7 @@ class HttpClientMetadataFetcherTest {
     @Test
     fun `a registered client's id isn't fetched`() {
         // given
-        val registered = ClientIdentifier.parse("lume-client-0193b0a8-0000-7000-8000-000000000000")
+        val registered = ClientIdentifier.parse("canja-client-0193b0a8-0000-7000-8000-000000000000")
 
         // then
         shouldBeUnreadable { fetcher().fetch(registered) }
@@ -456,6 +456,6 @@ class HttpClientMetadataFetcherTest {
 
     private companion object {
         const val KEYSTORE = "tls/agent-test.p12"
-        const val PASSWORD = "lume-test"
+        const val PASSWORD = "canja-test"
     }
 }

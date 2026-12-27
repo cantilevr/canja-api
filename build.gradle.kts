@@ -106,9 +106,9 @@ testing {
             }
             targets.configureEach {
                 testTask.configure {
-                    systemProperty("lume.projectDir", rootDir.absolutePath)
-                    systemProperty("lume.gradleHome", gradle.gradleHomeDir?.absolutePath.orEmpty())
-                    systemProperty("lume.gradleUserHome", gradle.gradleUserHomeDir.absolutePath)
+                    systemProperty("canja.projectDir", rootDir.absolutePath)
+                    systemProperty("canja.gradleHome", gradle.gradleHomeDir?.absolutePath.orEmpty())
+                    systemProperty("canja.gradleUserHome", gradle.gradleUserHomeDir.absolutePath)
                     inputs.files(
                         "settings.gradle.kts",
                         "build.gradle.kts",
@@ -134,19 +134,19 @@ val integrationTest =
         val write = providers.gradleProperty("writeOpenApi").isPresent
         val writeJooq = providers.gradleProperty("writeJooq").isPresent
         val writeTools = providers.gradleProperty("writeMcpTools").isPresent
-        systemProperty("lume.openapi.write", write)
-        systemProperty("lume.jooq.write", writeJooq)
-        systemProperty("lume.tools.write", writeTools)
+        systemProperty("canja.openapi.write", write)
+        systemProperty("canja.jooq.write", writeJooq)
+        systemProperty("canja.tools.write", writeTools)
         useJUnitPlatform { includeTags("integration") }
         maxHeapSize = "1g"
         jvmArgs("-Duser.timezone=Europe/Lisbon")
         systemProperty("logging.structured.format.console", "logstash")
         systemProperty("spring.datasource.hikari.minimum-idle", "2")
-        systemProperty("lume.files.bucket", "lume-files")
-        systemProperty("lume.files.endpoint", "http://localhost:9000")
-        systemProperty("lume.files.access-key-id", "test")
-        systemProperty("lume.files.secret-access-key", "test")
-        systemProperty("lume.files.public-base-url", "https://files.test")
+        systemProperty("canja.files.bucket", "canja-files")
+        systemProperty("canja.files.endpoint", "http://localhost:9000")
+        systemProperty("canja.files.access-key-id", "test")
+        systemProperty("canja.files.secret-access-key", "test")
+        systemProperty("canja.files.public-base-url", "https://files.test")
         inputs.files("openapi.json", "openapi-admin.json")
         inputs.files(fileTree("src") { include("**/jooq/**") }).withPropertyName("jooq")
         if (write || writeJooq || writeTools) outputs.upToDateWhen { false }

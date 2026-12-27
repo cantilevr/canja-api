@@ -5,7 +5,7 @@ import org.springframework.transaction.TransactionDefinition
 import java.sql.Connection
 import javax.sql.DataSource
 
-class LumeTransactionManager(
+class CanjaTransactionManager(
     dataSource: DataSource,
 ) : JdbcTransactionManager(dataSource) {
     override fun doBegin(

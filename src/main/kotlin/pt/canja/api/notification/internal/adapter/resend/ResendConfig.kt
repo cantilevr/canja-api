@@ -13,7 +13,7 @@ import java.net.http.HttpClient
 import java.time.Duration
 
 @Configuration(proxyBeanMethods = false)
-@ConditionalOnProperty(prefix = "lume.email", name = ["sender"], havingValue = "resend")
+@ConditionalOnProperty(prefix = "canja.email", name = ["sender"], havingValue = "resend")
 class ResendConfig {
     @Bean
     fun resendEmailSender(
@@ -33,7 +33,7 @@ class ResendConfig {
 
     private fun apiKeyOf(settings: EmailSettings): String =
         checkNotNull(settings.resendApiKey) {
-            "lume.email.resend-api-key is needed when lume.email.sender is resend"
+            "canja.email.resend-api-key is needed when canja.email.sender is resend"
         }
 
     companion object {

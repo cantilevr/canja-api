@@ -20,5 +20,5 @@ classDiagram
 - `failNextTo(email)` makes the next send to that address throw, as Resend failing would.
 - It's in every Spring test: `FakeEmailSenderConfiguration`, a test-only auto-configuration listed in
   `src/test/resources/META-INF/spring/`'s `AutoConfiguration.imports`, imports it, and it stands only
-  when `lume.email.sender` is `fake`, as the test configuration sets it (see
+  when `canja.email.sender` is `fake`, as the test configuration sets it (see
   `platform/testing/testing.md`).

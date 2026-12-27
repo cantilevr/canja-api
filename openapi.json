@@ -985,7 +985,7 @@
     "securitySchemes" : {
       "session" : {
         "in" : "cookie",
-        "name" : "lume_session",
+        "name" : "canja_session",
         "type" : "apiKey"
       }
     }

@@ -402,7 +402,7 @@ sequenceDiagram
   threads, not the 4 every other event's listener shares, since a run waits minutes on the model. A
   pod runs two imports at once; more wait their turn.
 - **`RunImport` asks the model itself, up to three times,** each call timing out after
-  `lume.agent.timeout`, 60 seconds, with no wait between tries, so a run takes about 3 minutes at
+  `canja.agent.timeout`, 60 seconds, with no wait between tries, so a run takes about 3 minutes at
   most, under the 5 minutes after which a delivery still running is taken over. Should one be taken
   over anyway, as when it waited its turn, the second delivery finds the command claimed and is
   retried later (`command.in_progress`), then finds the import finished and leaves it. Only the
@@ -446,8 +446,8 @@ sequenceDiagram
 ## The model
 
 - **`OpenRouterWineAgent`**, in `adapter/agent/`, implements `WineAgent` through OpenRouter's
-  OpenAI-compatible chat completions API, at `lume.agent.base-url`, with `lume.agent.api-key`, and the
-  model `lume.agent.model`, a free vision model for now, such as NVIDIA's Nemotron Nano VL. Changing
+  OpenAI-compatible chat completions API, at `canja.agent.base-url`, with `canja.agent.api-key`, and the
+  model `canja.agent.model`, a free vision model for now, such as NVIDIA's Nemotron Nano VL. Changing
   the model is one setting in `canja-infra`.
 - It reads each file with `FileStore.read`, then sends:
   - a spreadsheet as text, read with Apache POI, and a CSV as it is;
@@ -455,11 +455,11 @@ sequenceDiagram
   - a photo as an image.
 - It counts the text before sending it: over 200,000 characters, every file's together, it throws
   `TooMuchText` without calling the model, and `RunImport` fails the import as `TOO_MUCH`. A free
-  model's context holds about that; the setting `lume.agent.max-characters` changes it with the model.
+  model's context holds about that; the setting `canja.agent.max-characters` changes it with the model.
 - It asks for JSON in `WineDraft`'s shape, and reads the answer as such; an answer that doesn't read
   is a failure of the model's.
 - Each call goes through `OutsideCalls`, service `openrouter`, operation `chat`. Its timeout is
-  `lume.agent.timeout`.
+  `canja.agent.timeout`.
 - Free models' terms may let the provider log or train on what's sent. That's recorded in
   `canja-backlog`'s Legal and compliance document, as the choice for the testing period.
 

@@ -68,14 +68,14 @@ class ExchangeCodeWebTest(
         val answer = json.readTree(body)
         answer.propertyNames().toSet() shouldBe
             setOf("access_token", "token_type", "expires_in", "refresh_token")
-        answer["access_token"].asString() shouldMatch Regex("lume_at_[A-Za-z0-9_-]{43}")
-        answer["refresh_token"].asString() shouldMatch Regex("lume_rt_[A-Za-z0-9_-]{43}")
+        answer["access_token"].asString() shouldMatch Regex("canja_at_[A-Za-z0-9_-]{43}")
+        answer["refresh_token"].asString() shouldMatch Regex("canja_rt_[A-Za-z0-9_-]{43}")
         answer["token_type"].asString() shouldBe "Bearer"
         answer["expires_in"].asLong() shouldBe 3600
     }
 
     @Test
-    fun `takes a resource naming lume's MCP server`() {
+    fun `takes a resource naming Canja's MCP server`() {
         token(paramsOf(allow()) + ("resource" to "$ISSUER/mcp")).expectStatus().isOk
     }
 
@@ -96,7 +96,7 @@ class ExchangeCodeWebTest(
 
     @Test
     fun `an unknown client_id is 401 invalid_client`() {
-        token(paramsOf(allow()) + ("client_id" to "lume-client-${UUID.randomUUID()}"))
+        token(paramsOf(allow()) + ("client_id" to "canja-client-${UUID.randomUUID()}"))
             .isOAuthError(401, "invalid_client")
     }
 

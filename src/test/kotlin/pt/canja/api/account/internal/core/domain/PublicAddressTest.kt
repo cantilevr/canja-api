@@ -96,7 +96,7 @@ class PublicAddressTest {
                     "FAIL",
                 ],
         )
-        fun `refuses one of lume's own words`(raw: String) {
+        fun `refuses one of Canja's own words`(raw: String) {
             // when
             val refused = shouldThrow<InvalidValue> { PublicAddress.of(raw) }
 
@@ -108,7 +108,7 @@ class PublicAddressTest {
     @Nested
     inner class Reserved {
         @Test
-        fun `holds every module's key and lume's own words`() {
+        fun `holds every module's key and Canja's own words`() {
             // then
             PublicAddress.RESERVED shouldContainAll
                 Module.entries.map { it.key } +

@@ -35,8 +35,8 @@ class EmailSenderChoiceTest {
             .withBean(ObservationRegistry::class.java, { ObservationRegistry.NOOP })
             .withInitializer(ConfigDataApplicationContextInitializer())
             .withPropertyValues(
-                "lume.email.from=lume <no-reply@lumeserve.com>",
-                "lume.web.sign-in-url=https://console.lumeserve.test/sign-in",
+                "canja.email.from=lume <no-reply@lumeserve.com>",
+                "canja.web.sign-in-url=https://console.lumeserve.test/sign-in",
             )
 
     @Test
@@ -44,7 +44,7 @@ class EmailSenderChoiceTest {
         // given
         val smtp =
             app.withPropertyValues(
-                "lume.email.sender=smtp",
+                "canja.email.sender=smtp",
                 "spring.mail.host=mailpit.test",
                 "spring.mail.port=1025",
             )
@@ -70,8 +70,8 @@ class EmailSenderChoiceTest {
         // given
         val resend =
             app.withPropertyValues(
-                "lume.email.sender=resend",
-                "lume.email.resend-api-key=re_test_key",
+                "canja.email.sender=resend",
+                "canja.email.resend-api-key=re_test_key",
             )
 
         // when
@@ -84,7 +84,7 @@ class EmailSenderChoiceTest {
     @Test
     fun `the API doesn't start with the smtp sender and no SMTP server`() {
         // given
-        val smtp = app.withPropertyValues("lume.email.sender=smtp")
+        val smtp = app.withPropertyValues("canja.email.sender=smtp")
 
         // when
         smtp.run { context ->

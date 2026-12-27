@@ -55,13 +55,13 @@ classDiagram
     <<annotation>>
   }
   class InAccountAspect
-  class LumeTransactionManager {
+  class CanjaTransactionManager {
     +prepareTransactionalConnection(connection, definition)
   }
   InAccountAspect ..> InAccount : reads the annotated argument
   InAccountAspect ..> OutsideAccount : opens the transaction outside any account
   InAccountAspect ..> EveryAccount : opens it across every account
-  InAccountAspect ..> LumeTransactionManager : hands it the account
+  InAccountAspect ..> CanjaTransactionManager : hands it the account
   CommandWrites ..> RunningCommand
   CommandWrites ..> CommandLog : marks written
   DeleteOldCommands ..> CommandLog
@@ -174,7 +174,7 @@ three steps, each committed on its own:
 - A row is kept 90 days from its `received_at`, which every row has, then deleted whole, with its
   result. Seven days is the longest a command can
   wait offline before it's sent (see `patterns/offline.md`), so every retry finds its row.
-- `DeleteOldCommands`, `platform`'s daily job (`lume.commands.delete-old-cron`, 03:15 UTC unless
+- `DeleteOldCommands`, `platform`'s daily job (`canja.commands.delete-old-cron`, 03:15 UTC unless
   set), goes account by account through
   `AccountDirectory.openAccounts()`, and calls `deleteOld` for each, in its own transaction in that
   account. It's the log's own upkeep, so it sends no command; a command that deleted the log would

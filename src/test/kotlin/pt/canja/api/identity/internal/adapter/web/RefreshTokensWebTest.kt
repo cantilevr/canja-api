@@ -58,15 +58,15 @@ class RefreshTokensWebTest(
         val answer = json.readTree(response.body())
         answer.propertyNames().toSet() shouldBe
             setOf("access_token", "token_type", "expires_in", "refresh_token")
-        answer["access_token"].asString() shouldMatch Regex("lume_at_[A-Za-z0-9_-]{43}")
-        answer["refresh_token"].asString() shouldMatch Regex("lume_rt_[A-Za-z0-9_-]{43}")
+        answer["access_token"].asString() shouldMatch Regex("canja_at_[A-Za-z0-9_-]{43}")
+        answer["refresh_token"].asString() shouldMatch Regex("canja_rt_[A-Za-z0-9_-]{43}")
         answer["refresh_token"].asString() shouldNotBe agent.refresh.value
         answer["token_type"].asString() shouldBe "Bearer"
         answer["expires_in"].asLong() shouldBe 3600
     }
 
     @Test
-    fun `takes a resource naming lume's MCP server`() {
+    fun `takes a resource naming Canja's MCP server`() {
         val agent = agents.aConnection(account, owner)
         token(paramsOf(agent) + ("resource" to "$ISSUER/mcp")).statusCode() shouldBe 200
     }
@@ -116,7 +116,7 @@ class RefreshTokensWebTest(
     @Test
     fun `an unknown client_id is 401 invalid_client`() {
         val agent = agents.aConnection(account, owner)
-        token(paramsOf(agent) + ("client_id" to "lume-client-${UUID.randomUUID()}"))
+        token(paramsOf(agent) + ("client_id" to "canja-client-${UUID.randomUUID()}"))
             .isOAuthError(401, "invalid_client")
     }
 

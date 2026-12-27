@@ -2,7 +2,7 @@ package pt.canja.api.notification.internal.adapter
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 
-@ConfigurationProperties("lume.email")
+@ConfigurationProperties("canja.email")
 data class EmailSettings(
     val sender: String,
     val from: String,

@@ -80,6 +80,20 @@ class ListAgentsTest(
     }
 
     @Test
+    fun `lists an agent registered under an earlier prefix`() {
+        // given
+        val connected = clock.now() - Duration.ofDays(3)
+        val connection = aConnection(connected, agents.anEarlierClient())
+        rows.insert(aRefresh(connection, created = connected))
+
+        // when
+        val listed = list()
+
+        // then
+        listed.map { it.id } shouldContainExactly listOf(connection.id)
+    }
+
+    @Test
     fun `lists them newest first`() {
         // given
         val oldest = anExchanged(clock.now() - Duration.ofDays(9))

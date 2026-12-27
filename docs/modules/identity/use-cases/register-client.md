@@ -7,7 +7,7 @@ client registration): its name and redirect URIs. Canja answers a new `client_id
 then sends to `/oauth/authorize`. Registration is open, with no initial access token, since any MCP
 client may connect; what limits it is the client registrations' limit, 100 an hour from one IP, which
 the use case takes itself through `platform`'s `RateLimits.take(CLIENT_REGISTRATIONS, ...)`, keyed by
-the caller's address; a refusal over it counts in `lume.limit.refused`, `rule=client-registrations`.
+the caller's address; a refusal over it counts in `canja.limit.refused`, `rule=client-registrations`.
 A caller with no address, from inside the cluster, isn't limited, as with `ANONYMOUS`. The client
 holds no secret.
 
@@ -85,12 +85,12 @@ sequenceDiagram
     UC->>RL: take(CLIENT_REGISTRATIONS, the caller's address)
   end
   alt over 100 in the hour
-    UC->>UC: counts lume.limit.refused, rule client-registrations
+    UC->>UC: counts canja.limit.refused, rule client-registrations
     UC-->>Ctl: TryLater, request.too_many
     Ctl-->>A: 429 temporarily_unavailable, with Retry-After
   end
   UC->>St: register(name, redirectUris)
-  St->>St: OAuthClient.register, its client_id lume-client- and a UUIDv7, its name or its first redirect host
+  St->>St: OAuthClient.register, its client_id canja-client- and a UUIDv7, its name or its first redirect host
   St->>Repo: insert(client), outside any account
   St-->>UC: the client
   UC-->>Ctl: the client

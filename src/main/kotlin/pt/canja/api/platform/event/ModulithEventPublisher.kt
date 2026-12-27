@@ -4,7 +4,7 @@ import io.micrometer.tracing.Tracer
 import org.springframework.context.ApplicationEventPublisher
 import org.springframework.stereotype.Component
 import org.springframework.transaction.support.TransactionSynchronizationManager
-import pt.canja.api.platform.command.LumeTransactionManager
+import pt.canja.api.platform.command.CanjaTransactionManager
 import pt.canja.api.platform.command.TransactionAccount
 import pt.canja.api.platform.security.CurrentCall
 import java.time.Clock
@@ -21,7 +21,7 @@ class ModulithEventPublisher(
             eventId = EventId.new(clock),
             actor = call.causedBy ?: call.actor,
             occurredAt = call.occurredAt,
-            accountId = (LumeTransactionManager.openAccount() as? TransactionAccount.In)?.account,
+            accountId = (CanjaTransactionManager.openAccount() as? TransactionAccount.In)?.account,
             commandId = call.commandId,
             traceparent = tracer.currentSpan()?.context()?.let(Traceparent::of),
         )

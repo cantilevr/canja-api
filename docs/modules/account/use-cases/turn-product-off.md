@@ -52,7 +52,7 @@ sequenceDiagram
   participant G as PermissionGate
   participant UC as TurnProductOff
   participant St as AccountStore
-  participant TM as LumeTransactionManager
+  participant TM as CanjaTransactionManager
   participant Repo as AccountRepository
   participant DB as Postgres
   C->>Ctl: DELETE /admin/accounts/[accountId]/products/[product]

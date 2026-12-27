@@ -113,7 +113,7 @@ class JooqAuthorizationRepository(
         Authorization(
             AuthorizationId(row.id),
             AuthorizationRequest(
-                ClientIdentifier.parse(row.clientId),
+                ClientIdentifier.stored(row.clientId),
                 ClientName.of(row.clientName),
                 row.documentRedirectUris?.let { uris ->
                     ClientDocument(

@@ -110,7 +110,7 @@ class CallFilter(
 
     private companion object {
         const val IDEMPOTENCY_KEY = "Idempotency-Key"
-        const val OCCURRED_AT = "Lume-Occurred-At"
+        const val OCCURRED_AT = "Canja-Occurred-At"
         val OLDEST: Duration = Duration.ofDays(7)
         val UUID_FORM =
             Regex("""\p{XDigit}{8}-\p{XDigit}{4}-\p{XDigit}{4}-\p{XDigit}{4}-\p{XDigit}{12}""")

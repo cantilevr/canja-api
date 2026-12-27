@@ -53,7 +53,7 @@ class CallFilterTest(
     }
 
     @Test
-    fun `Lume-Occurred-At becomes the moment`() {
+    fun `Canja-Occurred-At becomes the moment`() {
         // given
         val sent = clock.instant().minus(Duration.ofHours(3)).truncatedTo(ChronoUnit.SECONDS)
 
@@ -133,6 +133,6 @@ class CallFilterTest(
 
     private companion object {
         const val IDEMPOTENCY_KEY = "Idempotency-Key"
-        const val OCCURRED_AT = "Lume-Occurred-At"
+        const val OCCURRED_AT = "Canja-Occurred-At"
     }
 }

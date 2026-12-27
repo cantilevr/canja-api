@@ -7,7 +7,7 @@ import pt.canja.api.identity.internal.core.domain.Session
 import pt.canja.api.identity.internal.core.domain.Token
 import java.time.Duration
 
-@ConfigurationProperties("lume.web")
+@ConfigurationProperties("canja.web")
 class SessionCookie(
     private val cookieDomain: String?,
 ) {
@@ -34,6 +34,6 @@ class SessionCookie(
             .toString()
 
     companion object {
-        const val NAME = "lume_session"
+        const val NAME = "canja_session"
     }
 }

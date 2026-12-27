@@ -17,22 +17,22 @@ class OAuthTokenValueTest {
     @Nested
     inner class Generate {
         @Test
-        fun `an access token is lume_at_ and 43 base64url characters`() {
+        fun `an access token is canja_at_ and 43 base64url characters`() {
             // when
             val value = OAuthTokenValue.generate(OAuthTokenKind.ACCESS)
 
             // then
-            value.value shouldMatch Regex("lume_at_[A-Za-z0-9_-]{43}")
+            value.value shouldMatch Regex("canja_at_[A-Za-z0-9_-]{43}")
             value.kind shouldBe OAuthTokenKind.ACCESS
         }
 
         @Test
-        fun `a refresh token is lume_rt_ and 43 base64url characters`() {
+        fun `a refresh token is canja_rt_ and 43 base64url characters`() {
             // when
             val value = OAuthTokenValue.generate(OAuthTokenKind.REFRESH)
 
             // then
-            value.value shouldMatch Regex("lume_rt_[A-Za-z0-9_-]{43}")
+            value.value shouldMatch Regex("canja_rt_[A-Za-z0-9_-]{43}")
             value.kind shouldBe OAuthTokenKind.REFRESH
         }
 
@@ -67,15 +67,15 @@ class OAuthTokenValueTest {
         @ValueSource(
             strings = [
                 "",
-                "lume_at_",
-                "lume_xt_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "canja_at_",
+                "canja_xt_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "lume_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "lume_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "lume_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+",
-                "lume_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
-                "LUME_AT_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                " lume_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "canja_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "canja_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "canja_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+",
+                "canja_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                "CANJA_AT_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                " canja_at_AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
             ],
         )
         fun `reads none from any other text`(raw: String) {
@@ -101,7 +101,7 @@ class OAuthTokenValueTest {
             val hash = value.hash()
 
             // then
-            value.token.value shouldBe value.value.removePrefix("lume_rt_")
+            value.token.value shouldBe value.value.removePrefix("canja_rt_")
             hash.value.toList() shouldContainExactly
                 value.token
                     .hash()
@@ -115,7 +115,11 @@ class OAuthTokenValueTest {
             val access = OAuthTokenValue.generate(OAuthTokenKind.ACCESS)
 
             // when
-            val asRefresh = OAuthTokenValue.parse("lume_rt_" + access.token.value).shouldNotBeNull()
+            val asRefresh =
+                OAuthTokenValue
+                    .parse(
+                        "canja_rt_" + access.token.value,
+                    ).shouldNotBeNull()
 
             // then
             asRefresh.kind shouldBe OAuthTokenKind.REFRESH

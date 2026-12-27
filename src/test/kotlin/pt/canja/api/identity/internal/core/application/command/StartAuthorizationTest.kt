@@ -117,7 +117,7 @@ class StartAuthorizationTest(
         }
 
         @Test
-        fun `a resource naming lume's MCP server is taken`() {
+        fun `a resource naming Canja's MCP server is taken`() {
             // when
             val start = start(agents.aClient().clientId.value, resource = "$ISSUER/mcp")
 
@@ -160,7 +160,7 @@ class StartAuthorizationTest(
 
         @Test
         fun `a registered id no client has is unknown`() {
-            start(clientId = "lume-client-${UUID.randomUUID()}") shouldBe ToConsole(UNKNOWN)
+            start(clientId = "canja-client-${UUID.randomUUID()}") shouldBe ToConsole(UNKNOWN)
         }
 
         @Test
@@ -290,7 +290,7 @@ class StartAuthorizationTest(
         }
 
         @Test
-        fun `a resource other than lume's MCP server is invalid_target`() {
+        fun `a resource other than Canja's MCP server is invalid_target`() {
             backToClient(resource = "https://elsewhere.example/mcp").error shouldBe "invalid_target"
         }
 
