@@ -1,2 +1,4 @@
+minimumReleaseAgeExclude:
+  - "@cantilevr/*"
 allowBuilds:
   esbuild: false

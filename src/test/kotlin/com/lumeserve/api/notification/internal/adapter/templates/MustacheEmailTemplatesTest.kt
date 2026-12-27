@@ -78,6 +78,18 @@ class MustacheEmailTemplatesTest {
             en.text shouldContain "Hi Ana, use this button to sign in."
         }
 
+        @ParameterizedTest
+        @EnumSource(EmailKind::class)
+        fun `writes the tokens' sizes in px, not in rem`(kind: EmailKind) {
+            // when
+            val html = templates.render(kind, Language.EN, values).html
+
+            // then
+            html shouldContain "border-radius:10px"
+            html shouldContain "line-height:44px"
+            html shouldNotContain Regex("""\drem""")
+        }
+
         @Test
         fun `escapes values in the html only`() {
             // given

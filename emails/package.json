@@ -14,7 +14,7 @@
     "node": "26.x"
   },
   "dependencies": {
-    "@cantilevr/lume-tokens": "0.1.0",
+    "@cantilevr/canja-tokens": "0.0.1",
     "@react-email/render": "2.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

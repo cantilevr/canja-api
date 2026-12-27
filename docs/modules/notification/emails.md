@@ -8,8 +8,9 @@ and built into templates the API fills.
 | Sign-in | `name`, `link` |
 | Invite | `name`, `accountName`, `link` |
 
-- Each component takes its colours and sizes from `@cantilevr/lume-tokens`' TypeScript values, in hex
-  and px, which every email client reads.
+- Each component takes its colours and sizes from `@cantilevr/canja-tokens`' TypeScript values. Colours
+  are in hex, which every email client reads. Sizes are in rem, which not every one does, so `Layout.tsx`
+  converts them to px, at 16px to the rem.
 - Each component holds its copy in Portuguese and English, and placeholders for its values, such as
   `{{name}}` and `{{link}}`.
 - `pnpm --dir emails build` runs `src/build.tsx`, which renders each email, per language, with React
@@ -18,12 +19,12 @@ and built into templates the API fills.
   resources: `templates/sign-in.pt.html`, `templates/sign-in.pt.txt`, `templates/sign-in.pt.subject`,
   and so on. React Email's `export` can't render one component per language or write a subject.
 - CI builds them with `.github/actions/emails`, with the `read:packages` token for
-  `@cantilevr/lume-tokens`, before `./gradlew check` and before each image is built; the check job
+  `@cantilevr/canja-tokens`, before `./gradlew check` and before each image is built; the check job
   also runs `pnpm --dir emails check` (Prettier and `tsc`).
 - The built files aren't committed; the image's Gradle stage copies them in, so the image needs
   neither Node nor the token. They build on Node 26 (`emails`'s `engines`, `26.x`, which the action
   reads). Locally, `pnpm --dir emails install` (with a `read:packages` token in `~/.npmrc` for
-  `@cantilevr/lume-tokens`), then `pnpm --dir emails build`, makes them before `./gradlew check`.
+  `@cantilevr/canja-tokens`), then `pnpm --dir emails build`, makes them before `./gradlew check`.
   Without them the API doesn't start: `MustacheEmailTemplates` loads every template when it starts.
 - The API never runs JavaScript: `MustacheEmailTemplates` fills the built files. It escapes values
   in the HTML only; the plain text and the subject take them as they are.
