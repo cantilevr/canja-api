@@ -143,7 +143,7 @@ beside Orval's configuration and shared by both packages.
   release read): `orval.config.ts` and `scripts/extras.ts` at its root, a directory per package,
   `api-client/` and `admin-client/`, and the mutator's, `mutator/`. What's generated goes in each
   package's `src/generated/`, which isn't committed; `src/index.ts` exports it all, with the
-  mutator's `configure`, `LumeApiError`, `isRefusal` and `codeOf`. `pnpm --dir clients build`
+  mutator's `configure`, `CanjaApiError`, `isRefusal` and `codeOf`. `pnpm --dir clients build`
   generates, then bundles each package with tsdown into its `dist/` (`index.js` and `index.d.ts`),
   with the mutator inlined, so the mutator is never published. `pnpm --dir clients check` builds,
   then checks the format and types and runs the tests; CI runs it on every pull request.
@@ -170,9 +170,9 @@ beside Orval's configuration and shared by both packages.
 | Credentials | Every request is sent with `credentials: 'include'`, so the session cookie crosses to the API's origin |
 | `Idempotency-Key` | Made, a UUIDv7, for every request that changes something (any method but `GET` and `HEAD`), and reused on that request's retries |
 | Retries | As below; an app can change the retries and both timeouts |
-| Failures | Throws `LumeApiError`, which the hooks also type their errors as (Orval's `ErrorType`): `status`, `code`, `params`, `fields` (each with its field, code and params) and `traceId`, from the problem response and `Lume-Trace-Id` |
-| No answer | After the retries, or once the call is out of time, a network error, a timeout, or a 502, 503 or 504 throws `LumeApiError` too, with the code `client.api.unreachable`, the status when there was one, and the original error as its `cause` |
-| An answer that isn't a problem | Any other failure that isn't `application/problem+json`, or a 2xx whose body isn't JSON, throws `LumeApiError` with the code `client.api.unexpected` and its status, without retrying. A body the client doesn't read is cancelled, so it doesn't hold the connection |
+| Failures | Throws `CanjaApiError`, which the hooks also type their errors as (Orval's `ErrorType`): `status`, `code`, `params`, `fields` (each with its field, code and params) and `traceId`, from the problem response and `Canja-Trace-Id` |
+| No answer | After the retries, or once the call is out of time, a network error, a timeout, or a 502, 503 or 504 throws `CanjaApiError` too, with the code `client.api.unreachable`, the status when there was one, and the original error as its `cause` |
+| An answer that isn't a problem | Any other failure that isn't `application/problem+json`, or a 2xx whose body isn't JSON, throws `CanjaApiError` with the code `client.api.unexpected` and its status, without retrying. A body the client doesn't read is cancelled, so it doesn't hold the connection |
 | Cancelled | A call its caller cancels, through its `signal`, even while its answer is still being read, stops at once, and the cancellation is rethrown as it is, so TanStack Query sees a cancellation |
 
 | The API answers | The client |
