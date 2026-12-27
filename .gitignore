@@ -5,4 +5,4 @@ build/
 *.iml
 .DS_Store
 /emails/node_modules/
-/src/main/resources/com/lumeserve/api/notification/internal/adapter/templates/
+/src/main/resources/pt/canja/api/notification/internal/adapter/templates/

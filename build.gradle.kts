@@ -7,7 +7,7 @@ plugins {
     alias(libs.plugins.detekt)
 }
 
-group = "com.lumeserve"
+group = "pt.canja"
 
 kotlin {
     jvmToolchain(25)

@@ -1,2 +1,2 @@
 org.springframework.boot.sql.init.dependency.DatabaseInitializerDetector=\
-com.lumeserve.api.platform.persistence.MigrationsDetector
+pt.canja.api.platform.persistence.MigrationsDetector

@@ -1,3 +1,3 @@
-package com.lumeserve.api.shelf
+package pt.canja.api.shelf
 
 class ShelfTest

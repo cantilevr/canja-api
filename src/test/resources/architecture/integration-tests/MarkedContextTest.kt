@@ -1,7 +1,7 @@
-package com.lumeserve.api.shelf
+package pt.canja.api.shelf
 
-import com.lumeserve.api.platform.testing.IntegrationTest
 import org.springframework.boot.test.context.SpringBootTest
+import pt.canja.api.platform.testing.IntegrationTest
 
 @IntegrationTest
 @SpringBootTest

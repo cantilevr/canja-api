@@ -41,7 +41,7 @@ logging:
   structured:
     json:
       exclude: "@version, level_value"
-      customizer: com.lumeserve.api.platform.observability.LogMasking
+      customizer: pt.canja.api.platform.observability.LogMasking
 
 jdbc:
   includes: QUERY
