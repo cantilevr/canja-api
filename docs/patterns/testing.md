@@ -117,8 +117,8 @@ Only the use case's own behaviour:
   fails if what the migrations generate differs, so a schema change shows in the pull request as
   both its migration and its classes. `./gradlew integrationTest -PwriteJooq` writes the
   generated classes over them.
-- No check compares the contract with an earlier one, and a change to it needs no label: it shows in the
-  spec files' diff, and review keeps it to additions (see `requests.md`).
+- A change to the contract shows in the spec files' diff; review keeps it to additions (see
+  `requests.md`).
 
 ## Running
 
@@ -161,6 +161,6 @@ head as a merge would.
    missing, under the task in the pull request's title, or in the head commit's subject when run by hand.
 
 - Steps 2 to 4 each check first that the commit is still the head of its integration branch
-  (`scripts/still-head.sh`); otherwise they say so, change nothing and succeed. So running a release again,
-  even an old one, is always safe.
+  (`scripts/still-head.sh`); otherwise they say so, change nothing and succeed. So running a release again
+  whose commit is no longer the head changes nothing.
 - Runs wait for each other, one at a time.
