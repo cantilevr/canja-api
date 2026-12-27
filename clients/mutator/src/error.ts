@@ -17,7 +17,7 @@ type Details = {
   cause?: unknown;
 };
 
-export class LumeApiError extends Error {
+export class CanjaApiError extends Error {
   readonly status: number | null;
   readonly code: string;
   readonly params: Record<string, unknown>;
@@ -26,7 +26,7 @@ export class LumeApiError extends Error {
 
   constructor({ status, code, params = {}, fields = [], traceId, cause }: Details) {
     super(code, { cause });
-    this.name = "LumeApiError";
+    this.name = "CanjaApiError";
     this.status = status;
     this.code = code;
     this.params = params;
@@ -40,8 +40,8 @@ export function refusalCheck<Code extends string>(codes: readonly Code[]) {
   return <Known extends Code | ClientCode>(
     error: unknown,
     code: Known,
-  ): error is LumeApiError & { code: Known } => {
+  ): error is CanjaApiError & { code: Known } => {
     if (!known.has(code)) throw new Error(`${code} is not a code this client knows`);
-    return error instanceof LumeApiError && error.code === code;
+    return error instanceof CanjaApiError && error.code === code;
   };
 }

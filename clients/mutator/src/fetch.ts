@@ -1,5 +1,5 @@
 import { v7 } from "uuid";
-import { LumeApiError, type FieldRefusal } from "./error.ts";
+import { CanjaApiError, type FieldRefusal } from "./error.ts";
 
 export type Settings = {
   baseUrl: string;
@@ -9,7 +9,7 @@ export type Settings = {
   callTimeoutMs: number;
 };
 
-export type LumeRequestInit = RequestInit & { retry?: boolean };
+export type CanjaRequestInit = RequestInit & { retry?: boolean };
 
 const defaults: Settings = {
   baseUrl: "",
@@ -28,7 +28,7 @@ export function configure(changes: Partial<Settings>): void {
   settings = { ...defaults, ...given };
 }
 
-export type ErrorType<_Problem> = LumeApiError;
+export type ErrorType<_Problem> = CanjaApiError;
 
 const unchanging = new Set(["GET", "HEAD"]);
 const gatewayFailures = new Set([502, 503, 504]);
@@ -42,7 +42,7 @@ type Problem = {
   traceId?: string;
 };
 
-type Attempt = { retry: boolean; error: LumeApiError };
+type Attempt = { retry: boolean; error: CanjaApiError };
 
 type Call = {
   url: string;
@@ -51,7 +51,7 @@ type Call = {
   cancel: AbortSignal;
 };
 
-export async function lumeFetch<T>(url: string, init: LumeRequestInit = {}): Promise<T> {
+export async function canjaFetch<T>(url: string, init: CanjaRequestInit = {}): Promise<T> {
   const { retry = true, signal, ...request } = init;
   const deadline = timeout(settings.callTimeoutMs);
   const call: Call = {
@@ -103,7 +103,7 @@ async function send<T>(call: Call): Promise<{ data: T } | Attempt> {
   }
 }
 
-async function waitToRetry(call: Call, retry: number, last: LumeApiError): Promise<void> {
+async function waitToRetry(call: Call, retry: number, last: CanjaApiError): Promise<void> {
   try {
     await wait(jittered(waitBefore(retry)), call.cancel);
   } catch (reason) {
@@ -142,13 +142,13 @@ function dataOf<T>(response: Response, body: string): { data: T } | Attempt {
 
 function refusalOf(response: Response, body: string): Attempt {
   const { status } = response;
-  const traceId = response.headers.get("Lume-Trace-Id");
+  const traceId = response.headers.get("Canja-Trace-Id");
   if (gatewayFailures.has(status)) return unreachable(status, traceId);
   const problem = problemIn(body);
   if (!problem?.code) return unexpected(response);
   return {
     retry: status === 409 && retriedConflicts.has(problem.code),
-    error: new LumeApiError({
+    error: new CanjaApiError({
       status,
       code: problem.code,
       params: problem.params ?? {},
@@ -169,17 +169,17 @@ function problemIn(body: string): Problem | undefined {
 function unreachable(status: number | null, traceId: string | null, cause?: unknown): Attempt {
   return {
     retry: true,
-    error: new LumeApiError({ status, code: "client.api.unreachable", traceId, cause }),
+    error: new CanjaApiError({ status, code: "client.api.unreachable", traceId, cause }),
   };
 }
 
 function unexpected(response: Response): Attempt {
   return {
     retry: false,
-    error: new LumeApiError({
+    error: new CanjaApiError({
       status: response.status,
       code: "client.api.unexpected",
-      traceId: response.headers.get("Lume-Trace-Id"),
+      traceId: response.headers.get("Canja-Trace-Id"),
     }),
   };
 }

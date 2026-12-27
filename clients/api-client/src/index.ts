@@ -1,4 +1,4 @@
-import { codeLookup, refusalCheck } from "@cantilevr/lume-api-mutator";
+import { codeLookup, refusalCheck } from "@cantilevr/canja-api-mutator";
 import * as schemas from "./generated/api.zod.ts";
 import { codesOf, fieldsOf, refusalCodes, refusalsOf } from "./generated/extras.ts";
 
@@ -7,13 +7,13 @@ export * from "./generated/extras.ts";
 export { schemas };
 export {
   configure,
-  LumeApiError,
+  CanjaApiError,
   clientCodes,
   type ClientCode,
   type FieldRefusal,
-  type LumeRequestInit,
+  type CanjaRequestInit,
   type Settings,
-} from "@cantilevr/lume-api-mutator";
+} from "@cantilevr/canja-api-mutator";
 
 export const codeOf = codeLookup(schemas, fieldsOf, codesOf, refusalsOf);
 

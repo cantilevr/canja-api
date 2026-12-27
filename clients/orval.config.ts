@@ -18,7 +18,7 @@ export default defineConfig(
             httpClient: "fetch",
             clean: true,
             override: {
-              mutator: { path: "./mutator/src/fetch.ts", name: "lumeFetch" },
+              mutator: { path: "./mutator/src/fetch.ts", name: "canjaFetch" },
               fetch: { includeHttpResponseReturnType: false },
             },
           },

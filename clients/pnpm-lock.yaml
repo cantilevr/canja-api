@@ -231,7 +231,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@cantilevr/lume-api-mutator':
+      '@cantilevr/canja-api-mutator':
         specifier: workspace:*
         version: link:../mutator
 
@@ -247,7 +247,7 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@cantilevr/lume-api-mutator':
+      '@cantilevr/canja-api-mutator':
         specifier: workspace:*
         version: link:../mutator
 

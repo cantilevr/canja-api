@@ -8,6 +8,6 @@ export default defineConfig(
     format: "esm",
     platform: "neutral",
     dts: { tsc: { eager: true } },
-    deps: { alwaysBundle: ["@cantilevr/lume-api-mutator"] },
+    deps: { alwaysBundle: ["@cantilevr/canja-api-mutator"] },
   })),
 );

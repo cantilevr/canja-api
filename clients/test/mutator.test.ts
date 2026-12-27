@@ -4,7 +4,7 @@ import { z } from "zod";
 import * as admin from "../admin-client/src/index.ts";
 import * as app from "../api-client/src/index.ts";
 import { codeLookup } from "../mutator/src/code-of.ts";
-import { lumeFetch } from "../mutator/src/fetch.ts";
+import { canjaFetch } from "../mutator/src/fetch.ts";
 
 const invite = { person: { email: "ana@casa.pt" } };
 const invited = { account: "a-1", created: true, products: [] };
@@ -41,8 +41,11 @@ const watched = (status: number) => {
   return { response: new Response(body, { status }), cancel };
 };
 
-const html = (status: number) =>
-  new Response("<html>Bad gateway</html>", { status, headers: { "Content-Type": "text/html" } });
+const html = (status: number, headers = {}) =>
+  new Response("<html>Bad gateway</html>", {
+    status,
+    headers: { "Content-Type": "text/html", ...headers },
+  });
 
 let answers: Answer[];
 let fetchMock: ReturnType<typeof vi.fn>;
@@ -97,14 +100,14 @@ afterEach(() => {
 
 describe("Every request", () => {
   it("goes to the configured address, with the configured headers and credentials included", async () => {
-    admin.configure({ baseUrl: "https://api.test", headers: { "Lume-Api-Key": "k" } });
+    admin.configure({ baseUrl: "https://api.test", headers: { "Canja-Api-Key": "k" } });
     answering(json(201, invited));
 
     await settle(admin.inviteOwner(invite));
 
     expect(sent(0).url).toBe("https://api.test/admin/invites");
     expect(sent(0).init.credentials).toBe("include");
-    expect(sent(0).headers.get("Lume-Api-Key")).toBe("k");
+    expect(sent(0).headers.get("Canja-Api-Key")).toBe("k");
   });
 
   it("answers the data itself", async () => {
@@ -118,7 +121,7 @@ describe("Every request", () => {
   it("answers nothing for a 204", async () => {
     answering(new Response(null, { status: 204 }));
 
-    const { value } = await settle(lumeFetch("/nothing", { method: "DELETE" }));
+    const { value } = await settle(canjaFetch("/nothing", { method: "DELETE" }));
 
     expect(value).toBeUndefined();
   });
@@ -144,7 +147,7 @@ describe("Every request", () => {
   it.each(["GET", "HEAD"])("sent with %s has no Idempotency-Key", async (method) => {
     answering(json(200, {}));
 
-    await settle(lumeFetch("/things", { method }));
+    await settle(canjaFetch("/things", { method }));
 
     expect(sent(0).headers.has("Idempotency-Key")).toBe(false);
   });
@@ -249,7 +252,7 @@ describe("Retries", () => {
 
   it.each([
     ["a write", () => admin.inviteOwner(invite)],
-    ["a read", () => lumeFetch("/slow")],
+    ["a read", () => canjaFetch("/slow")],
   ])("give %s with no answer up after 10 seconds", async (_, request) => {
     const call = outcomeOf(request());
     let done = false;
@@ -316,7 +319,7 @@ describe("Retries", () => {
   it("wait for a configured attempt timeout", async () => {
     admin.configure({ baseUrl: "https://api.test", attemptTimeoutMs: 1000 });
     answering();
-    const call = outcomeOf(lumeFetch("/slow", { retry: false }));
+    const call = outcomeOf(canjaFetch("/slow", { retry: false }));
     let done = false;
     void call.then(() => (done = true));
 
@@ -363,7 +366,7 @@ describe("Retries", () => {
 });
 
 describe("Failures", () => {
-  it("a refusal throws LumeApiError with its status, code, params, fields and trace id", async () => {
+  it("a refusal throws CanjaApiError with its status, code, params, fields and trace id", async () => {
     answering(
       problem(
         422,
@@ -374,13 +377,13 @@ describe("Failures", () => {
             { field: "person.name", code: "identity.person.name.too_long", params: { max: 80 } },
           ],
         },
-        { "Lume-Trace-Id": "trace-1" },
+        { "Canja-Trace-Id": "trace-1" },
       ),
     );
 
     const { error } = await settle(admin.inviteOwner(invite));
 
-    expect(error).toBeInstanceOf(admin.LumeApiError);
+    expect(error).toBeInstanceOf(admin.CanjaApiError);
     expect(error).toMatchObject({
       status: 422,
       code: "request.invalid",
@@ -421,6 +424,14 @@ describe("Failures", () => {
 
     expect(error).toMatchObject({ status: 500, code: "client.api.unexpected" });
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([502, 500])("a %d that isn't a problem keeps the header's trace id", async (status) => {
+    answering(html(status, { "Canja-Trace-Id": "trace-3" }));
+
+    const { error } = await settle(admin.inviteOwner(invite, { retry: false }));
+
+    expect(error).toMatchObject({ status, traceId: "trace-3" });
   });
 
   it("a 2xx that isn't JSON throws client.api.unexpected, with its status, without retrying", async () => {
@@ -488,8 +499,8 @@ describe("isRefusal", () => {
     expect(admin.isRefusal(new Error("conflict.stale"), "conflict.stale")).toBe(false);
   });
 
-  it("leaves an error that isn't that refusal typed as LumeApiError", () => {
-    const error = new admin.LumeApiError({
+  it("leaves an error that isn't that refusal typed as CanjaApiError", () => {
+    const error = new admin.CanjaApiError({
       status: 409,
       code: "command.in_progress",
       traceId: null,
@@ -539,7 +550,7 @@ describe("codeOf", () => {
       "request.field.malformed",
     ],
     ["a missing person", {}, "request.field.malformed"],
-  ])("gives %s its lume code", (_, request, code) => {
+  ])("gives %s its Canja code", (_, request, code) => {
     expect(codesOf(request)).toEqual([code]);
   });
 

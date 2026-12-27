@@ -1,12 +1,12 @@
 export {
   configure,
-  lumeFetch,
+  canjaFetch,
   type ErrorType,
-  type LumeRequestInit,
+  type CanjaRequestInit,
   type Settings,
 } from "./fetch.ts";
 export {
-  LumeApiError,
+  CanjaApiError,
   clientCodes,
   refusalCheck,
   type ClientCode,
