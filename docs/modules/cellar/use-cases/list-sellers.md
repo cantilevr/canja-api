@@ -2,7 +2,7 @@
 
 ## What it does
 
-lume-cellar's sitemap index, `cellar.lumeserve.com/sitemap.xml`, points search engines at every
+canja-cellar's sitemap index, `cellar.lumeserve.com/sitemap.xml`, points search engines at every
 seller's own sitemap. This answers what it needs: the public address of every account with Cellar on
 and at least one published wine. Those sellers' pages are public already; an account still filling
 in its catalogue, with nothing published, isn't listed.
@@ -80,7 +80,7 @@ classDiagram
 ```mermaid
 sequenceDiagram
   autonumber
-  participant L as lume-cellar
+  participant L as canja-cellar
   participant D as Dispatcher
   participant UC as ListSellers
   participant A as AccountApi

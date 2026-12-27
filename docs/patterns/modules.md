@@ -5,13 +5,13 @@ What a module is, how modules use each other, and how one is laid out inside.
 The API is one Spring Modulith application, made of modules:
 
 - One module per product (`cellar`, `menu`, `team` and the rest), named after its document in
-  `lume-backlog`.
+  `canja-backlog`.
 - Four base modules the products need: `identity` (who signs in), `account` (the customer and its
   products), `notification` (the messages sent to people) and `listing` (what an account sells,
   beneath both Cellar and Menu).
 - `Module`, an enum in `shared`, lists every module by its lowercase name (`account`, `cellar`,
   `restaurant-apps`) and marks which are products. Products are those modules, not a second list. It
-  lists every product in `lume-backlog`'s Product lines from the start, so an account can have a
+  lists every product in `canja-backlog`'s Product lines from the start, so an account can have a
   product on before its module is built. A test fails if a module has no entry, or a base module's
   entry has no module; a product's entry may have none yet.
 - `shared`: the values the modules share to talk about the business: the ids (`AccountId`,

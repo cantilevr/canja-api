@@ -175,7 +175,7 @@ classDiagram
 
 ## The jOOQ classes
 
-Every statement against lume's tables goes through the classes jOOQ generates from them. Plain SQL is
+Every statement against Canja's tables goes through the classes jOOQ generates from them. Plain SQL is
 left only where no table of ours is involved: transaction settings (`set_config`,
 `current_setting`), advisory locks, and the catalog queries of the tenancy tests.
 

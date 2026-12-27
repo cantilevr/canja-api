@@ -2,7 +2,7 @@
 
 ## What it does
 
-lume lists every account, with its owners' emails, its products and when it was opened, a page at a
+Canja lists every account, with its owners' emails, its products and when it was opened, a page at a
 time (see `paging.md`).
 
 ## Who

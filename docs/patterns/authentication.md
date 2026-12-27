@@ -11,10 +11,10 @@ permission check, the command log and the use cases only ever ask which actor it
 | Person | Someone signed in with their own session. Holds what their roles grant, a short list of their own, and the open permissions | Foundation |
 | Agent | A customer's own AI agent, connected by a person to one account through OAuth, calling `/mcp` with its access token. Holds what the person's role grants there, among the permissions open to agents, while the role still grants `identity:agents:connect` | Cellar release, Agents |
 | Device | A shared device signed in for a venue, and the person whose PIN is entered on it, if any | Floor release |
-| Admin | lume, through the admin client's API key. Holds the admin permissions, and nothing else | Foundation |
+| Admin | Canja, through the admin client's API key. Holds the admin permissions, and nothing else | Foundation |
 | Anonymous | Anyone with no credentials: a guest ordering at a table, a wine buyer, someone signing in. Holds the open permissions | Foundation |
 | Guest | A guest signed in with a guest session. Holds the open permissions, and their own | Restaurant apps release |
-| System | lume itself, running a job on schedule. Holds only the permissions jobs need | Foundation |
+| System | Canja itself, running a job on schedule. Holds only the permissions jobs need | Foundation |
 
 Spring Security's filter chain turns credentials into the actor, and handles CORS, the security
 headers and the split between `/admin/...`, the agents' paths, and everything else. Its own permission features are not
@@ -118,14 +118,14 @@ sequenceDiagram
 ## Agents
 
 An agent connects the way OAuth 2.1 has any client connect, as the MCP specification's authorization
-asks: lume is both the authorization server and the protected resource, `/mcp`. The details are in
+asks: Canja is both the authorization server and the protected resource, `/mcp`. The details are in
 `modules/identity/`.
 
 ```mermaid
 sequenceDiagram
   autonumber
   participant A as Agent
-  participant API as lume-api
+  participant API as canja-api
   participant C as Console
   actor P as Person
   A->>API: POST /mcp, no token
@@ -144,7 +144,7 @@ sequenceDiagram
 ```
 
 - Clients are public: they hold no secret, and prove each exchange with PKCE (S256 only). A client is
-  named by its client ID metadata document's URL, which lume fetches, or registers itself (dynamic
+  named by its client ID metadata document's URL, which Canja fetches, or registers itself (dynamic
   client registration). Redirect URIs are `https`, or `http` on a loopback host, matched exactly
   except for a loopback's port.
 - A person connects an agent in one account, through Console, when their role there grants
@@ -178,6 +178,6 @@ read from it: an access token, or a rotated refresh token, is deleted a day afte
 ## The admin key
 
 - The admin client sends one API key, in `Lume-Api-Key`. The API holds only its hash, as a secret in the
-  cluster, given through `lume-infra`.
+  cluster, given through `canja-infra`.
 - `/admin/...` accepts only the key, and the key opens nothing else.
 - A leaked key is replaced by generating a new one, changing the secret and redeploying.

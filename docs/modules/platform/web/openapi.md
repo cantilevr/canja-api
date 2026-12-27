@@ -149,7 +149,7 @@ beside Orval's configuration and shared by both packages.
   then checks the format and types and runs the tests; CI runs it on every pull request.
 - `@cantilevr/lume-api-client` is generated in Orval's `react-query` mode, so beside the functions it
   has the hooks, query options and query keys the apps read through (`@tanstack/react-query` is a peer
-  dependency). `@cantilevr/lume-api-admin-client` has the functions only, for `lume-cli`.
+  dependency). `@cantilevr/lume-api-admin-client` has the functions only, for `canja-cli`.
 - The Zod schemas are Orval's `zod` mode, exported as one namespace, `schemas`, and named by Orval
   after the operation and the part of the request: `schemas.InviteOwnerBody`, and, for an operation
   with them, `schemas.<Operation>Params` for its path and `schemas.<Operation>QueryParams` for its
@@ -166,7 +166,7 @@ beside Orval's configuration and shared by both packages.
 
 | The mutator | Does |
 |---|---|
-| Setup | An app calls `configure({ baseUrl, headers, retries, attemptTimeoutMs, callTimeoutMs })` once, at startup: Console with `VITE_API_URL`, `lume-cli` with its address and its API key header. A setting left out, or given as `undefined`, keeps its default |
+| Setup | An app calls `configure({ baseUrl, headers, retries, attemptTimeoutMs, callTimeoutMs })` once, at startup: Console with `VITE_API_URL`, `canja-cli` with its address and its API key header. A setting left out, or given as `undefined`, keeps its default |
 | Credentials | Every request is sent with `credentials: 'include'`, so the session cookie crosses to the API's origin |
 | `Idempotency-Key` | Made, a UUIDv7, for every request that changes something (any method but `GET` and `HEAD`), and reused on that request's retries |
 | Retries | As below; an app can change the retries and both timeouts |
@@ -192,7 +192,7 @@ beside Orval's configuration and shared by both packages.
   running then throws 409 `command.in_progress`, and may still land: a logo change whose R2 calls
   are slow can take about 24 seconds ([Files](../files/files.md)).
 - A call can turn the retries off for itself, `retry: false`, when it must see a failure at once.
-- `codeOf(issue, schema)` turns a Zod schema's failure into its lume code, by the table above, so an
+- `codeOf(issue, schema)` turns a Zod schema's failure into its Canja code, by the table above, so an
   app shows the same sentence before sending as after. A Zod issue names the field but not its value
   type, so `codeOf` looks the field up in `fieldsOf`, by the schema: `codeOf(issue,
   schemas.InviteOwnerBody)` for `person.name` gives `identity.person.name.too_long`. A required field
@@ -268,15 +268,15 @@ beside Orval's configuration and shared by both packages.
 ### Publishing
 
 Each client is published to GitHub Packages (`npm.pkg.github.com`) when a pull request merges into
-the integration branch, by `release.yml`, at lume-api's version for that merge (doc-6, Versions). A
+the integration branch, by `release.yml`, at canja-api's version for that merge (doc-6, Versions). A
 release run by hand on an integration branch after it rebases (see `patterns/testing.md`, "The
 contract") picks and publishes them the same way.
-Each client is compared with its own latest version on GitHub Packages, not with lume-api's latest
+Each client is compared with its own latest version on GitHub Packages, not with canja-api's latest
 release, so a publish that failed is caught up by the next merge. A merge publishes a client when:
 
 | When | Why |
 |---|---|
-| GitHub Packages has no version of it yet | Its first version, whatever the bump: lume-api's version at that merge, not 0.1.0 |
+| GitHub Packages has no version of it yet | Its first version, whatever the bump: canja-api's version at that merge, not 0.1.0 |
 | Its spec file changed since its latest version's release, as oasdiff sees it | `openapi.json` for `@cantilevr/lume-api-client`, `openapi-admin.json` for `@cantilevr/lume-api-admin-client`, compared with the file of the same name on that release. An admin-only change leaves the api client as it was |
 | Its spec's permissions held outside any account changed since its latest version's release | oasdiff doesn't read `x-held-outside-accounts`, so a permission moving between a role and a person's own, with the `Permission` enum unchanged, is compared on its own: `ownPermissions` would otherwise stay as it was |
 | Its code changed since its latest version's tag | Its own `package.json` or `src/`, or what both are built from: the mutator, `scripts/extras.ts`, the Orval or tsdown config, `clients/package.json`, `tsconfig.json`, `pnpm-workspace.yaml` or the lockfile. A change only to the tests doesn't count. So a mutator fix ships at the patch version, with no change to the spec |

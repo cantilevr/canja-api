@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts a built lume-api image against a fresh Postgres and waits for it to be ready.
+# Starts a built canja-api image against a fresh Postgres and waits for it to be ready.
 # Usage: check-image.sh <image> <architecture>
 # Fails if the image isn't for that architecture, or isn't ready within 5 minutes; then prints both
 # containers' logs. The settings are placeholders: nothing reaches mail or files at startup.

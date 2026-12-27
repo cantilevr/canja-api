@@ -4,7 +4,7 @@
 
 The person cancels on Console's connect page. The pending authorization is marked denied, and the
 answer is the address Console sends the browser to: the agent's redirect URI with
-`error=access_denied`, its `state` and lume's issuer.
+`error=access_denied`, its `state` and Canja's issuer.
 
 ## Who
 

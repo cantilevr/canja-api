@@ -9,7 +9,7 @@ holds every query to it.
   belongs to a venue also carries `venue_id`.
 - Foreign keys between them include `account_id`, so a row can never point to another account's row.
 - Indexes start with `account_id`.
-- Unique constraints include `account_id`, unless something is deliberately unique across lume, such
+- Unique constraints include `account_id`, unless something is deliberately unique across Canja, such
   as an account's public address, a command's id, the client's key (see
   `modules/platform/command/command-log.md`), or an agent's connection's id, which the token lookup
   reads outside any account.
@@ -57,7 +57,7 @@ holds every query to it.
   accounts go account by account, each in its own transaction.
 - The one exception is reading across every account what a public index or the admin needs: the
   admin's list of every account, the account directory jobs go through, and List the sellers, which
-  answers the addresses of the accounts with a published wine for lume-cellar's sitemap. Only an
+  answers the addresses of the accounts with a published wine for canja-cellar's sitemap. Only an
   `@EveryAccount` transaction sets `app.admin`, and only four tables' read policies read it:
   `account`, `account_product`, the products each account has on, which the admin's list shows, and
   `account_language`, the account's languages, which every account read holds, letting every row
@@ -120,7 +120,7 @@ holds every query to it.
 - `connection`, an agent's connection, is read across accounts the same way, with its own
   `across_accounts`: the filter and the token endpoint read it by id before the actor is known,
   through `findAcrossAccounts` only, and every other read filters by its account itself. Its id is
-  unique across lume, as above.
+  unique across Canja, as above.
 - Views are created with `security_invoker`, and functions never use `SECURITY DEFINER`, so neither
   runs past the policies: a function run as the owner sees every account's rows, and resolves any
   name it leaves unqualified through a path the caller can put temporary tables in front of. The

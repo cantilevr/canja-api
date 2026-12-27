@@ -16,7 +16,7 @@ one stop working.
 
 | Request field | Type | Rule |
 |---|---|---|
-| `address` | Text | Trimmed and lowercased; 3 to 40 lowercase letters, digits and single hyphens, not starting or ending with one; not one of lume's own words (see `domain.md`) |
+| `address` | Text | Trimmed and lowercased; 3 to 40 lowercase letters, digits and single hyphens, not starting or ending with one; not one of Canja's own words (see `domain.md`) |
 
 No `version`: claiming states a fact, whatever the account looked like. It answers 200 with the
 account, the same view as getting it, with `address`.
@@ -48,7 +48,7 @@ classDiagram
 | Status | Code | When |
 |---|---|---|
 | 422 | `request.invalid`, field `address`: `account.address.invalid` | Not 3 to 40 of the allowed characters, or starting or ending with a hyphen |
-| 422 | `request.invalid`, field `address`: `account.address.reserved` | One of lume's own words |
+| 422 | `request.invalid`, field `address`: `account.address.reserved` | One of Canja's own words |
 | 422 | `request.invalid`, field `address`: `account.address.taken` | Another account has it |
 | 404 | `account.account.not_found` | Only reachable by an actor who passes the check without a membership |
 

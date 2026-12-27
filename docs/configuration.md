@@ -1,7 +1,7 @@
 # Configuration
 
 Every setting the API reads from its environment, as Spring properties. A setting is added here in the
-task that adds it, and its production value in `lume-infra` (its `docs/README.md` says where each comes
+task that adds it, and its production value in `canja-infra` (its `docs/README.md` says where each comes
 from).
 
 | Setting | Holds | Production |
@@ -31,7 +31,7 @@ from).
 | `lume.files.public-base-url` | Where public files are read | `https://files.lumeserve.com` |
 | `sentry.dsn`, `sentry.environment` | Where errors go, and the environment's name | Terraform's Secret; `production` |
 | `sentry.release` | The image's git commit | `SENTRY_RELEASE`, set in the image |
-| `management.opentelemetry.tracing.export.otlp.endpoint` | Where traces go; unset, they go nowhere | Alloy, in the cluster, from LUME-77 |
+| `management.opentelemetry.tracing.export.otlp.endpoint` | Where traces go; unset, they go nowhere | Alloy, in the cluster, from CANJA-77 |
 | `lume.events.retry-cron` | Retry events' schedule; unset, every minute. The tests set `-`, which turns it off, and run the job themselves | Not set |
 | `lume.commands.delete-old-cron` | Delete old commands' schedule; unset, daily at 03:15 UTC. The tests set `-` | Not set |
 | `lume.events.delete-delivered-cron` | Delete delivered events' schedule; unset, daily at 03:30 UTC. The tests set `-` | Not set |
@@ -45,7 +45,7 @@ from).
 | `lume.streams.timeout`, `lume.streams.heartbeat` | How long a stream lives, and how often it's pinged; unset, 30 minutes and 30 seconds. Tests set a short timeout | Not set |
 | `lume.agent.base-url` | The AI model's OpenAI-compatible API, for imports (see `modules/cellar/application.md`) | `https://openrouter.ai/api/v1` |
 | `lume.agent.api-key` | OpenRouter's API key | SOPS |
-| `lume.agent.model` | The model imports use. It must read images, for label photos | A free vision model on OpenRouter, such as NVIDIA's Nemotron Nano VL, its exact id set in `lume-infra` |
+| `lume.agent.model` | The model imports use. It must read images, for label photos | A free vision model on OpenRouter, such as NVIDIA's Nemotron Nano VL, its exact id set in `canja-infra` |
 | `lume.agent.timeout` | How long one call to the model may take; unset, 60 seconds | Not set |
 | `lume.agent.max-characters` | The most text one import sends the model, every file's together; unset, 200,000 | Not set |
 | `logging.structured.format.console` | `logstash` for JSON lines; unset, Spring's readable text | `logstash`, set in the image |

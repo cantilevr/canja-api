@@ -6,7 +6,7 @@ the trace id every log line carries (see `logging.md`).
 
 - Every request is traced (sampling 1.0), through Micrometer Tracing and OpenTelemetry. Spans go to
   Alloy, which sends them to Grafana Cloud. Health checks and metrics collection aren't traced.
-  Until Alloy runs (LUME-77), no endpoint is set and spans go nowhere.
+  Until Alloy runs (CANJA-77), no endpoint is set and spans go nowhere.
 - The spans: the request; each use case, made by the dispatcher through Micrometer's Observation
   API and named after its use case; each SQL statement, without its parameters' values; each
   outgoing HTTP call. Spring Security's and the scheduler's own observations are off, so neither

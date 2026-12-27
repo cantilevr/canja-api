@@ -57,5 +57,5 @@ classDiagram
 | `lume.web.sign-in-url` | The web client's sign-in page, `https://console.lumeserve.com/sign-in`. The token goes after it, in the fragment |
 | `lume.email.sender` | `resend` in production, `smtp` in the end-to-end tests: which `EmailSender` is the bean |
 | `lume.email.from` | `lume <no-reply@lumeserve.com>`. No reply-to |
-| `lume.email.resend-api-key` | From the environment, through `lume-infra`, when the sender is `resend` |
+| `lume.email.resend-api-key` | From the environment, through `canja-infra`, when the sender is `resend` |
 | `spring.mail.host`, `spring.mail.port` | Mailpit's address, when the sender is `smtp` |

@@ -448,7 +448,7 @@ sequenceDiagram
 - **`OpenRouterWineAgent`**, in `adapter/agent/`, implements `WineAgent` through OpenRouter's
   OpenAI-compatible chat completions API, at `lume.agent.base-url`, with `lume.agent.api-key`, and the
   model `lume.agent.model`, a free vision model for now, such as NVIDIA's Nemotron Nano VL. Changing
-  the model is one setting in `lume-infra`.
+  the model is one setting in `canja-infra`.
 - It reads each file with `FileStore.read`, then sends:
   - a spreadsheet as text, read with Apache POI, and a CSV as it is;
   - a PDF as its text, read with PDFBox;
@@ -461,7 +461,7 @@ sequenceDiagram
 - Each call goes through `OutsideCalls`, service `openrouter`, operation `chat`. Its timeout is
   `lume.agent.timeout`.
 - Free models' terms may let the provider log or train on what's sent. That's recorded in
-  `lume-backlog`'s Legal and compliance document, as the choice for the testing period.
+  `canja-backlog`'s Legal and compliance document, as the choice for the testing period.
 
 ## Views
 
@@ -596,7 +596,7 @@ sequenceDiagram
 sequenceDiagram
   autonumber
   actor Buyer
-  participant L as lume-cellar
+  participant L as canja-cellar
   participant Q as GetSellerWine
   participant SR as SellerReader
   participant A as AccountApi
