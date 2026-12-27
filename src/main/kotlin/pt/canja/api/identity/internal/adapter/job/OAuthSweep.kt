@@ -13,7 +13,7 @@ class OAuthSweep(
     private val dispatcher: Dispatcher,
     private val accounts: AccountDirectory,
 ) {
-    @Scheduled(cron = "\${lume.oauth.sweep-cron:0 0 5 * * *}", zone = "UTC")
+    @Scheduled(cron = "\${canja.oauth.sweep-cron:0 0 5 * * *}", zone = "UTC")
     @SchedulerLock(name = "sweep-oauth")
     fun run(): Int? {
         val dead = dispatcher.send(DeleteDeadOAuthData.Command)

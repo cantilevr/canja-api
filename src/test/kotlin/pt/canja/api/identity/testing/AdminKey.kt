@@ -9,8 +9,8 @@ import pt.canja.api.platform.testing.fixtures.CallSeen
 
 object AdminKey {
     const val HEADER = ApiKeyFilter.HEADER
-    const val VALUE = "lume-test-admin-key"
-    const val HASH = "3cfd82b572d4a0782a4cd5ddca2cd035107762a3859fdf82e66125e14a01f628"
+    const val VALUE = "canja-test-admin-key"
+    const val HASH = "682e484a4b17a182e7cabab7e9d05cf19fcfedbb25780b3144dbd4ccb825e49f"
 }
 
 @RestController

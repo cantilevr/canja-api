@@ -13,7 +13,7 @@ import java.nio.file.Path
 class CheckTest(
     @param:TempDir private val dir: Path,
 ) {
-    private val project = File(System.getProperty("lume.projectDir"))
+    private val project = File(System.getProperty("canja.projectDir"))
 
     @Test
     fun `a formatting violation fails the check`() {
@@ -37,8 +37,8 @@ class CheckTest(
         return GradleRunner
             .create()
             .withProjectDir(dir.toFile())
-            .withGradleInstallation(File(System.getProperty("lume.gradleHome")))
-            .withTestKitDir(File(System.getProperty("lume.gradleUserHome")))
+            .withGradleInstallation(File(System.getProperty("canja.gradleHome")))
+            .withTestKitDir(File(System.getProperty("canja.gradleUserHome")))
             .withArguments("check", "--continue", "-x", "test", "-x", "integrationTest")
             .buildAndFail()
     }

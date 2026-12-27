@@ -47,7 +47,7 @@ class ClientIdentifierTest {
             // when
             val clientId =
                 ClientIdentifier.parse(
-                    "lume-client-01937a2c-5b1e-7c3d-8e4f-0a1b2c3d4e5f",
+                    "canja-client-01937a2c-5b1e-7c3d-8e4f-0a1b2c3d4e5f",
                 )
 
             // then
@@ -65,9 +65,9 @@ class ClientIdentifierTest {
                 "https:client.json",
                 "agent.example/client.json",
                 "https://agent .example/client.json",
-                "lume-client-",
-                "lume-client-not-a-uuid",
-                "lume-client-01937A2C-5B1E-7C3D-8E4F-0A1B2C3D4E5F",
+                "canja-client-",
+                "canja-client-not-a-uuid",
+                "canja-client-01937A2C-5B1E-7C3D-8E4F-0A1B2C3D4E5F",
                 "client-01937a2c-5b1e-7c3d-8e4f-0a1b2c3d4e5f",
             ],
         )
@@ -92,12 +92,12 @@ class ClientIdentifierTest {
     @Nested
     inner class Registered {
         @Test
-        fun `makes a lume-client- id that parses back as a registered one`() {
+        fun `makes a canja-client- id that parses back as a registered one`() {
             // when
             val clientId = ClientIdentifier.registered(Instant.parse("2026-12-19T10:00:00Z"))
 
             // then
-            clientId.value shouldMatch Regex("lume-client-[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-.+")
+            clientId.value shouldMatch Regex("canja-client-[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-.+")
             ClientIdentifier.parse(clientId.value) shouldBe clientId
             clientId.isDocument.shouldBeFalse()
         }

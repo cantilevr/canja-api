@@ -31,7 +31,7 @@ class JobsIntervalTest {
     }
 
     @Test
-    fun `retry-events shows a minute, from lume events retry-cron's default`() {
+    fun `retry-events shows a minute, from canja events retry-cron's default`() {
         // given
         val beans = beansOf(EventRetryJob::class.java)
 
@@ -46,7 +46,7 @@ class JobsIntervalTest {
     fun `a cron read from a setting shows the setting's interval`() {
         // given
         val beans = beansOf(EventRetryJob::class.java)
-        val environment = MockEnvironment().withProperty("lume.events.retry-cron", "0 */5 * * * *")
+        val environment = MockEnvironment().withProperty("canja.events.retry-cron", "0 */5 * * * *")
 
         // when
         val interval = intervalOf(beans, "retry-events", environment)
@@ -179,7 +179,7 @@ class JobsIntervalTest {
         val meters = SimpleMeterRegistry()
         Jobs(clock, meters, beans, Tracer.NOOP, environment).afterSingletonsInstantiated()
         return meters
-            .find("lume.job.interval")
+            .find("canja.job.interval")
             .tag("job", job)
             .gauge()
             ?.value()

@@ -56,7 +56,7 @@ class StartAuthorizationWebTest(
         // when
         val response =
             authorize(
-                goodParams(agents.aClient()) + ("client_id" to "lume-client-${UUID.randomUUID()}"),
+                goodParams(agents.aClient()) + ("client_id" to "canja-client-${UUID.randomUUID()}"),
             )
 
         // then
@@ -95,7 +95,7 @@ class StartAuthorizationWebTest(
     }
 
     @Test
-    fun `a resource other than lume's MCP server goes back as invalid_target`() {
+    fun `a resource other than Canja's MCP server goes back as invalid_target`() {
         // when
         val response =
             authorize(

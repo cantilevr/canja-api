@@ -45,7 +45,7 @@ class OpenApiTest(
         val generated =
             json.writeValueAsString(json.readTree(http.get("/v3/api-docs/$group").body())) + "\n"
 
-        if (System.getProperty("lume.openapi.write") == "true") committed.writeText(generated)
+        if (System.getProperty("canja.openapi.write") == "true") committed.writeText(generated)
 
         withClue("${committed.name} is out of date: run ./gradlew integrationTest -PwriteOpenApi") {
             committed.takeIf { it.exists() }?.readText() shouldBe generated

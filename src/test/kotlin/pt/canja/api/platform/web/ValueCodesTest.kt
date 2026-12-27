@@ -55,7 +55,7 @@ class ValueCodesTest {
             val shared = ValueSchemas()
             return listOf(
                 TextValueType(shared.emailSchema(), Email::of, "not-an-address") { max ->
-                    "a".repeat(max) + "@lume.pt"
+                    "a".repeat(max) + "@canja.pt"
                 },
                 TextValueType(shared.languageSchema(), Language::of, "fr"),
             )

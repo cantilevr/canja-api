@@ -12,7 +12,7 @@ the trace id every log line carries (see `logging.md`).
   outgoing HTTP call. Spring Security's and the scheduler's own observations are off, so neither
   adds spans of its own.
 - An incoming `traceparent` is ignored: the API starts its own trace. The response returns the
-  trace id in `Lume-Trace-Id`, which clients show when something goes wrong. A 5xx's problem body
+  trace id in `Canja-Trace-Id`, which clients show when something goes wrong. A 5xx's problem body
   carries it too, as `traceId`, the reference Console shows.
 - An event's header carries the publishing span's `traceparent`, so a listener's span continues
   the request's trace, even on a retry. A job run starts its own trace.

@@ -73,7 +73,7 @@ class LinkRows(
         release: CountDownLatch,
         holder: AtomicInteger,
     ) {
-        sessions.signIn(token, "lume-test")
+        sessions.signIn(token, "canja-test")
         holder.set(db.fetchSingle("select pg_backend_pid()").get(0, Int::class.java))
         held.countDown()
         check(

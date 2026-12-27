@@ -35,14 +35,14 @@ class LimitSettingsTest {
 
         // then
         people.exceptionOrNull()?.message shouldBe
-            "lume.limits.people-per-minute must be at least 1"
+            "canja.limits.people-per-minute must be at least 1"
         agents.exceptionOrNull()?.message shouldBe
-            "lume.limits.agents-per-minute must be at least 1"
+            "canja.limits.agents-per-minute must be at least 1"
         anonymous.exceptionOrNull()?.message shouldBe
-            "lume.limits.anonymous-per-minute must be at least 1"
+            "canja.limits.anonymous-per-minute must be at least 1"
         registrations.exceptionOrNull()?.message shouldBe
-            "lume.limits.client-registrations-per-hour must be at least 1"
+            "canja.limits.client-registrations-per-hour must be at least 1"
         refreshes.exceptionOrNull()?.message shouldBe
-            "lume.limits.agent-refreshes-per-hour must be at least 1"
+            "canja.limits.agent-refreshes-per-hour must be at least 1"
     }
 }

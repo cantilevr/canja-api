@@ -67,7 +67,7 @@ class JobLockTest(
         testJobs.dailyRuns.get() shouldBe 1
         meters
             .find(
-                "lume.job.run",
+                "canja.job.run",
             ).tag("job", TestJobs.DAILY)
             .timers()
             .sumOf { it.count() } shouldBe

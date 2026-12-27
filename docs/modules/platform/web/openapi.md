@@ -97,8 +97,8 @@ springdoc generates the spec from the controllers, and the typed clients are gen
   the customiser asks the dispatcher for the permission of the use case that takes it. A test fails
   on an endpoint without `@Sends`, unless it, or its controller, is `@Hidden`: such an endpoint isn't
   in the spec, so it has no security to write, and some, such as `identity`'s OAuth metadata, send no
-  command or query at all. The scheme is `session`, the `lume_session` cookie, or
-  `adminKey`, the `Lume-Api-Key` header, for a path under `/admin/`. Each spec declares only the schemes
+  command or query at all. The scheme is `session`, the `canja_session` cookie, or
+  `adminKey`, the `Canja-Api-Key` header, for a path under `/admin/`. Each spec declares only the schemes
   its operations use. An operation whose permission the `AnonymousActor` holds needs no credentials,
   so an empty requirement comes before its scheme's: `security: [{}, {session: ["identity:sign-in-links:request"]}]`.
   It carries no scope, so each operation still names exactly one permission.
@@ -120,7 +120,7 @@ springdoc generates the spec from the controllers, and the typed clients are gen
 - The MCP tools' schemas are generated from the same types and the same converters as the spec, by
   springdoc in a test, and committed as `mcp-tools.json`, so a tool's rules and codes are the
   endpoint's (see `mcp/mcp.md`, Schemas). No tool is in the spec.
-- `AdminCalls`, in `platform/security/`, holds the admin path (`/admin/**`) and header (`Lume-Api-Key`):
+- `AdminCalls`, in `platform/security/`, holds the admin path (`/admin/**`) and header (`Canja-Api-Key`):
   the spec's groups and scheme, and `identity`'s admin chain and key filter, all read them there. A
   path is an admin one when the controller's mapping and the method's, joined, start with `/admin`.
 - Each controller method lists the codes it can refuse with, `@Refuses(NAME_TOO_LONG, NAME_REQUIRED,

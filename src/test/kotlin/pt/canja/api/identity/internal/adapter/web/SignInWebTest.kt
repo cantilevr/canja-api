@@ -49,7 +49,7 @@ class SignInWebTest(
                 .responseHeaders
                 .getFirst(HttpHeaders.SET_COOKIE)
                 .shouldNotBeNull()
-        cookie shouldContain Regex("^lume_session=[A-Za-z0-9_-]{43}; ")
+        cookie shouldContain Regex("^canja_session=[A-Za-z0-9_-]{43}; ")
         cookie shouldContain "Path=/"
         cookie shouldContain "Max-Age=2592000"
         cookie shouldContain "Secure"

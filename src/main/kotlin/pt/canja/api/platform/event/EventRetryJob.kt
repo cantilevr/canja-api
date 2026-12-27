@@ -16,7 +16,7 @@ class EventRetryJob(
     private val failed: FailedEventPublications,
     private val clock: Clock,
 ) {
-    @Scheduled(cron = "\${lume.events.retry-cron:0 * * * * *}")
+    @Scheduled(cron = "\${canja.events.retry-cron:0 * * * * *}")
     @SchedulerLock(name = "retry-events", lockAtLeastFor = "PT30S")
     fun run(): Int? {
         val now = clock.instant()

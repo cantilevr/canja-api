@@ -40,7 +40,7 @@ class SignOutWebTest(
                 .responseHeaders
                 .getFirst(HttpHeaders.SET_COOKIE)
                 .shouldNotBeNull()
-        cookie shouldContain Regex("^lume_session=; ")
+        cookie shouldContain Regex("^canja_session=; ")
         cookie shouldContain "Max-Age=0"
     }
 

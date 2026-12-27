@@ -249,7 +249,7 @@ class AccountTablesTest(
         }
 
         @Test
-        fun `an address is unique across lume`() {
+        fun `an address is unique across Canja`() {
             // given
             val taken = checkNotNull(builder.anAccount(address = anAddress()).address)
             val account = builder.anAccount()

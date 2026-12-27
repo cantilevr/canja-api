@@ -11,7 +11,7 @@ classDiagram
     +stop()
   }
   class StreamsSettings {
-    <<lume.streams>>
+    <<canja.streams>>
     +Duration timeout
     +Duration heartbeat
   }
@@ -47,7 +47,7 @@ classDiagram
   connections idle for 100 seconds.
 - **A stream that can't be written to is dropped.** Writing to a stream whose browser has gone fails
   with an `IOException`, or an `IllegalStateException` once it's complete. Either is the browser's
-  answer, not a failure: `Streams` removes that stream and counts it, as `lume.streams.closed` with
+  answer, not a failure: `Streams` removes that stream and counts it, as `canja.streams.closed` with
   `reason` `gone`, and logs nothing above `DEBUG`. Any other exception is a bug, logged as an
   `ERROR`, and the stream is removed.
 - **Opening a stream goes through the dispatcher,** as `account`'s `OpenStream` query, with
@@ -73,7 +73,7 @@ classDiagram
     logs them at `DEBUG`, never to Sentry.
 - **The request line** is written when the stream opens, with its 200, as `RequestBoundary` does when
   the first dispatch ends. `http.server.requests` leaves the stream's route out, since its timing
-  would be the stream's life; `lume.streams.open`, a gauge, and `lume.streams.closed`, by `reason`
+  would be the stream's life; `canja.streams.open`, a gauge, and `canja.streams.closed`, by `reason`
   (`timeout`, `gone`, `shutdown`), measure the streams instead.
 - **Authentication** is the session cookie, as for every Console request: Console and the API are
   both on `lumeserve.com`, so the `SameSite=Lax` cookie is sent, and `EventSource` sends it with

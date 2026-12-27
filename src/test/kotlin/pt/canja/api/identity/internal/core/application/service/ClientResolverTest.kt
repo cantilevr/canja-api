@@ -58,7 +58,7 @@ class ClientResolverTest(
         @Test
         fun `an unknown registered id is unknown`() {
             // given
-            val clientId = ClientIdentifier.parse("lume-client-${UUID.randomUUID()}")
+            val clientId = ClientIdentifier.parse("canja-client-${UUID.randomUUID()}")
 
             // when
             val refused = shouldThrow<Refused> { resolver.resolve(clientId) }
@@ -172,7 +172,7 @@ class ClientResolverTest(
         }
 
         @Test
-        fun `a document with a redirect URI lume doesn't take is unreadable`() {
+        fun `a document with a redirect URI Canja doesn't take is unreadable`() {
             refusesDocument { url -> aDocument(url, redirects = listOf("http://agent.example/cb")) }
         }
 
@@ -184,7 +184,7 @@ class ClientResolverTest(
         }
 
         @Test
-        fun `a document with a name lume doesn't take is unreadable`() {
+        fun `a document with a name Canja doesn't take is unreadable`() {
             refusesDocument { url -> aDocument(url, name = "x".repeat(ClientName.MAX + 1)) }
         }
 

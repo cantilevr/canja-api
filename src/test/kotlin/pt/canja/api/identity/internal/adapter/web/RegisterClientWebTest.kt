@@ -60,7 +60,7 @@ class RegisterClientWebTest(
                 ).returnResult()
                 .responseBody
         val answer = json.readTree(body)
-        answer["client_id"].asString() shouldStartWith "lume-client-"
+        answer["client_id"].asString() shouldStartWith "canja-client-"
         (answer["client_id_issued_at"].asLong() > 0) shouldBe true
         answer.has("client_secret") shouldBe false
         answer.propertyNames().toSet() shouldBe
@@ -135,7 +135,7 @@ class RegisterClientWebTest(
     }
 
     @Test
-    fun `a grant or response type lume doesn't offer is invalid_client_metadata`() {
+    fun `a grant or response type Canja doesn't offer is invalid_client_metadata`() {
         // when
         val grant = register("""{"redirect_uris": [$GOOD], "grant_types": ["implicit"]}""")
         val response = register("""{"redirect_uris": [$GOOD], "response_types": ["token"]}""")

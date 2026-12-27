@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties
 import java.net.URI
 import java.net.URISyntaxException
 
-@ConfigurationProperties("lume.oauth")
+@ConfigurationProperties("canja.oauth")
 class OAuthIssuer(
     issuer: String?,
     connectUrl: String?,
@@ -22,7 +22,7 @@ class OAuthIssuer(
         private fun checkedIssuer(setting: String?): String {
             val uri = setting?.let(::uriOf)
             require(setting != null && isAllowed(uri) && uri?.rawPath.isNullOrEmpty()) {
-                "lume.oauth.issuer must be an https origin with no path, query or fragment, " +
+                "canja.oauth.issuer must be an https origin with no path, query or fragment, " +
                     "or http on a loopback host, such as https://api.lumeserve.com"
             }
             return setting
@@ -30,8 +30,9 @@ class OAuthIssuer(
 
         private fun checkedConnectUrl(setting: String?): String {
             require(setting != null && isAllowed(uriOf(setting))) {
-                "lume.oauth.connect-url must be an absolute https URL with no query or fragment, " +
-                    "or http on a loopback host, such as https://console.lumeserve.com/connect"
+                "canja.oauth.connect-url must be an absolute https URL with no query or " +
+                    "fragment, or http on a loopback host, " +
+                    "such as https://console.lumeserve.com/connect"
             }
             return setting
         }

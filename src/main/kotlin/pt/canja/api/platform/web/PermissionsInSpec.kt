@@ -90,7 +90,7 @@ class PermissionsInSpec {
 
     private companion object {
         const val SESSION = "session"
-        const val SESSION_COOKIE = "lume_session"
+        const val SESSION_COOKIE = "canja_session"
         const val ADMIN_KEY = "adminKey"
     }
 }

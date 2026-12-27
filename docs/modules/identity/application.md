@@ -352,7 +352,7 @@ classDiagram
   document has no `oauth_client` row until a person connects it.
 - `AuthorizationStore.deny` locks the authorization (`lock`), answering `NotFound` when there's none,
   lets the domain deny it and updates it, outside any account: it writes no account's rows.
-- `OAuthIssuer`, the `lume.oauth` settings (see `web.md`), is in `application/service/`, so the use
+- `OAuthIssuer`, the `canja.oauth` settings (see `web.md`), is in `application/service/`, so the use
   cases that answer the agent read the issuer, the resource and the connect page, as the controllers
   do.
 - A document is refused with `identity.oauth_client.unreadable` when it can't be fetched or read, when

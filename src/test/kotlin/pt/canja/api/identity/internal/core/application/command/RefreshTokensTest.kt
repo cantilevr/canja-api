@@ -90,7 +90,7 @@ class RefreshTokensTest(
     }
 
     @Test
-    fun `takes a resource naming lume's MCP server`() {
+    fun `takes a resource naming Canja's MCP server`() {
         // given
         val agent = agents.aConnection(account, owner)
 
@@ -126,7 +126,8 @@ class RefreshTokensTest(
         val agent = agents.aConnection(account, owner)
 
         // when
-        val unregistered = refusal { refresh(agent, clientId = "lume-client-${UUID.randomUUID()}") }
+        val unregistered =
+            refusal { refresh(agent, clientId = "canja-client-${UUID.randomUUID()}") }
         val notAnId = refusal { refresh(agent, clientId = "not a client") }
 
         // then
@@ -282,7 +283,7 @@ class RefreshTokensTest(
                 .shouldBeNull()
         }
 
-        // The only test that goes over the limit, so lume.limit.refused moves for it alone.
+        // The only test that goes over the limit, so canja.limit.refused moves for it alone.
         @Test
         fun `over 60 in the hour on one connection is refused and counted, another passes`() {
             // given
@@ -332,7 +333,7 @@ class RefreshTokensTest(
 
     private fun refusedCount(): Double =
         meters
-            .find("lume.limit.refused")
+            .find("canja.limit.refused")
             .tag("rule", "agent-refreshes")
             .counter()
             ?.count() ?: 0.0

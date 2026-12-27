@@ -167,7 +167,7 @@ classDiagram
   fixture that every Spring context needs stays a `@TestComponent`, and the module imports it from a
   test-only auto-configuration, listed in `src/test/resources/META-INF/spring/`'s
   `AutoConfiguration.imports`, which every `@SpringBootTest` loads: `notification`'s
-  `FakeEmailSender`, since the test configuration sets `lume.email.sender` to `fake`, so no context
+  `FakeEmailSender`, since the test configuration sets `canja.email.sender` to `fake`, so no context
   has a real sender (see `notification/testing.md`).
 - Each Spring context keeps its own connection pools, and contexts start in parallel. The container
   allows 500 connections (`max_connections`, set in `TestDatabase`), tests keep at most 2 idle
@@ -258,7 +258,7 @@ classDiagram
   `signedTypeOf` and `signedTtlOf` are the type and lifetime an upload was signed with.
   It's a `@Primary` `@TestComponent` that `UseCaseTest` and `WebTest` import, so
   no test calls R2. Its URLs are made up (`https://uploads.test/<key>`, `https://files.test/<key>`).
-- `integrationTest` sets placeholder `lume.files.*` settings, so `R2FileStore` can be made in every
+- `integrationTest` sets placeholder `canja.files.*` settings, so `R2FileStore` can be made in every
   context; it calls nothing until used. `R2FileStoreTest`, the adapter's own test, runs against
   S3Mock in a container, started once per run. S3Mock doesn't check signatures and keeps a copy's
   first type, so the test reads the URL's signed headers, and the copy's request, instead.
@@ -285,13 +285,13 @@ classDiagram
 - Scheduling is on in every test context, so the tests turn off every job's schedule (each job's
   cron setting is `-`) and slow Modulith's staleness check to daily (`src/test/resources/config/application.yaml`):
   it still runs once as each context starts. `JobsOffInTestsTest` checks that every job's schedule
-  in the context reads as off, and `MetricsTest` scrapes each job's `lume_job_interval_seconds` from
+  in the context reads as off, and `MetricsTest` scrapes each job's `canja_job_interval_seconds` from
   its cron's default. A test runs a job itself, on its target, past the
   lock: two runs in one test would otherwise fall inside the lock's minimum.
 - `TestStreamClient` opens a real stream in a web test, with a session's cookie, and reads its
   messages: `next()` waits up to a second for one, and `nothingWithin(duration)` checks none came. The
   streams' tests use it: a commit sends a `change`, a rollback sends nothing, and a stream closes when `Streams` stops, in a context of its own, so stopping `Streams` doesn't stop it for every other web test; the
-  timeout's test sets `lume.streams.timeout` short.
+  timeout's test sets `canja.streams.timeout` short.
 - `ChangeHistoryTest`, against the test database: `erase` deletes the change rows of deleted rows in
   the current account, those the deleting command wrote included, and no other account's; and the
   function refuses, deleting nothing, outside an account, outside a command, for a table the trigger

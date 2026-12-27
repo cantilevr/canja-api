@@ -88,6 +88,6 @@ class AllowedOriginTest {
     class Settings
 
     private companion object {
-        const val SETTING = "lume.web.allowed-origin"
+        const val SETTING = "canja.web.allowed-origin"
     }
 }

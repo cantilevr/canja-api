@@ -81,7 +81,7 @@ class Listening(
         } finally {
             sample.stop(
                 Timer
-                    .builder("lume.event.delivery")
+                    .builder("canja.event.delivery")
                     .tag("listener", listener)
                     .tag("event", event.javaClass.simpleName)
                     .tag("outcome", delivery.outcome)

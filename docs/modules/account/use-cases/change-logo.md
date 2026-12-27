@@ -71,7 +71,7 @@ sequenceDiagram
   participant Ac as AccountAccess
   participant FS as FileStore
   participant St as AccountStore
-  participant TM as LumeTransactionManager
+  participant TM as CanjaTransactionManager
   participant Repo as AccountRepository
   participant DB as Postgres
   C->>Ctl: PUT /accounts/[accountId]/logo, with Idempotency-Key

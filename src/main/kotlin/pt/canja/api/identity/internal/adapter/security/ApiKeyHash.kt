@@ -3,7 +3,7 @@ package pt.canja.api.identity.internal.adapter.security
 import org.springframework.boot.context.properties.ConfigurationProperties
 import java.security.MessageDigest
 
-@ConfigurationProperties("lume.admin")
+@ConfigurationProperties("canja.admin")
 class ApiKeyHash(
     apiKeyHash: String?,
 ) {
@@ -11,7 +11,7 @@ class ApiKeyHash(
 
     init {
         require(apiKeyHash != null && HEX.matches(apiKeyHash)) {
-            "lume.admin.api-key-hash must be the admin key's SHA-256, as 64 lowercase hex characters"
+            "canja.admin.api-key-hash must be the admin key's SHA-256, as 64 lowercase hex characters"
         }
         value = apiKeyHash.hexToByteArray()
     }

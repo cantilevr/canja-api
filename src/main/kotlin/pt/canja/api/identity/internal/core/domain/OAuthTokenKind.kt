@@ -6,8 +6,8 @@ enum class OAuthTokenKind(
     val lifetime: Duration,
     val prefix: String,
 ) {
-    ACCESS(TokenLifetimes.ACCESS, "lume_at_"),
-    REFRESH(TokenLifetimes.REFRESH, "lume_rt_"),
+    ACCESS(TokenLifetimes.ACCESS, "canja_at_"),
+    REFRESH(TokenLifetimes.REFRESH, "canja_rt_"),
 }
 
 private object TokenLifetimes {

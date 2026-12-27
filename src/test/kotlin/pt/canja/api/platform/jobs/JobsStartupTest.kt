@@ -54,7 +54,7 @@ class JobsStartupTest {
         val refused = shouldThrow<IllegalStateException> { jobs.afterSingletonsInstantiated() }
 
         // then
-        refused.message shouldContain "\${lume.env}-sweep"
+        refused.message shouldContain "\${canja.env}-sweep"
     }
 
     class TwiceJob {
@@ -65,7 +65,7 @@ class JobsStartupTest {
 
     class PlaceholderJob {
         @Scheduled(cron = "@daily")
-        @SchedulerLock(name = "\${lume.env}-sweep")
+        @SchedulerLock(name = "\${canja.env}-sweep")
         fun sweep() = Unit
     }
 

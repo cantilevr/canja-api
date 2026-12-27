@@ -105,7 +105,7 @@ class ClaimAddressWebTest(
         }
 
         @Test
-        fun `one of lume's own words is reserved`() {
+        fun `one of Canja's own words is reserved`() {
             refusedOn("account.address.reserved", "Cellar")
         }
 

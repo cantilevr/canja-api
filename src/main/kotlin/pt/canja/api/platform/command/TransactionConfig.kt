@@ -10,7 +10,7 @@ import javax.sql.DataSource
 @EnableTransactionManagement(order = TransactionConfig.INTERCEPTOR_ORDER)
 class TransactionConfig {
     @Bean
-    fun transactionManager(dataSource: DataSource) = LumeTransactionManager(dataSource)
+    fun transactionManager(dataSource: DataSource) = CanjaTransactionManager(dataSource)
 
     companion object {
         const val INTERCEPTOR_ORDER = Ordered.LOWEST_PRECEDENCE - 1

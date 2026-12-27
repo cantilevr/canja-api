@@ -30,8 +30,8 @@ classDiagram
 | `MustacheEmailTemplates` | `adapter/templates/` | Fills the built templates from `notification`'s resources with Mustache, escaping values in the HTML only |
 
 - `ResendEmailSender` posts to `https://api.resend.com/emails` with the API key as a bearer token,
-  the email's idempotency key as `Idempotency-Key`, `lume.email.from`, the address, the subject, the
-  HTML and the text. `ResendConfig` makes it, only when `lume.email.sender` is `resend`, on a
+  the email's idempotency key as `Idempotency-Key`, `canja.email.from`, the address, the subject, the
+  HTML and the text. `ResendConfig` makes it, only when `canja.email.sender` is `resend`, on a
   `RestClient` that waits 5 seconds to connect and 10 for the answer, over HTTP/1.1, with the
   observation registry, so the call is a span in the listener's trace.
 - Every call writes its outside-call line through `OutsideCalls`: service `resend`, operation
@@ -40,8 +40,8 @@ classDiagram
   ERROR on the 10th. A 4xx won't mend by itself, but it's a bug or a broken setting either way,
   and retrying it does no harm.
 - `SmtpEmailSender` sends the email as a UTF-8 MIME message, with the text and the HTML as alternatives,
-  from `lume.email.from`, through Spring Boot's `JavaMailSender`. `SmtpConfig` makes it, only when
-  `lume.email.sender` is `smtp`; Spring Boot makes the `JavaMailSender` only when `spring.mail.host` is
+  from `canja.email.from`, through Spring Boot's `JavaMailSender`. `SmtpConfig` makes it, only when
+  `canja.email.sender` is `smtp`; Spring Boot makes the `JavaMailSender` only when `spring.mail.host` is
   set, so with `smtp` and no host the API doesn't start. It waits 5 seconds to connect and 10 for each
   read and write, as `application.yaml` sets.
 - Every send writes its outside-call line through `OutsideCalls`: service `smtp`, operation
@@ -54,8 +54,8 @@ classDiagram
 
 | Setting | Holds |
 |---|---|
-| `lume.web.sign-in-url` | The web client's sign-in page, `https://console.lumeserve.com/sign-in`. The token goes after it, in the fragment |
-| `lume.email.sender` | `resend` in production, `smtp` in the end-to-end tests: which `EmailSender` is the bean |
-| `lume.email.from` | `lume <no-reply@lumeserve.com>`. No reply-to |
-| `lume.email.resend-api-key` | From the environment, through `canja-infra`, when the sender is `resend` |
+| `canja.web.sign-in-url` | The web client's sign-in page, `https://console.lumeserve.com/sign-in`. The token goes after it, in the fragment |
+| `canja.email.sender` | `resend` in production, `smtp` in the end-to-end tests: which `EmailSender` is the bean |
+| `canja.email.from` | `lume <no-reply@lumeserve.com>`. No reply-to |
+| `canja.email.resend-api-key` | From the environment, through `canja-infra`, when the sender is `resend` |
 | `spring.mail.host`, `spring.mail.port` | Mailpit's address, when the sender is `smtp` |

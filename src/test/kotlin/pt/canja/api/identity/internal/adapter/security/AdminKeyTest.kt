@@ -20,12 +20,12 @@ class AdminKeyTest(
     @Nested
     inner class `On admin` {
         @Test
-        fun `the admin key in Lume-Api-Key makes the caller the admin actor`() {
+        fun `the admin key in Canja-Api-Key makes the caller the admin actor`() {
             // given
             val key = AdminKey.VALUE
 
             // when
-            val response = call(AdminCallController.PATH, key, header = "Lume-Api-Key")
+            val response = call(AdminCallController.PATH, key, header = "Canja-Api-Key")
 
             // then
             val seen =

@@ -13,7 +13,7 @@ cookie. A lost answer can't be retried: the link is used, and the person asks fo
 
 ## The endpoint
 
-`POST /identity/sessions`, with `token`. It answers 204, setting the `lume_session` cookie.
+`POST /identity/sessions`, with `token`. It answers 204, setting the `canja_session` cookie.
 
 ## The command
 
@@ -69,7 +69,7 @@ sequenceDiagram
   participant D as Dispatcher
   participant UC as SignIn
   participant St as SessionStore
-  participant TM as LumeTransactionManager
+  participant TM as CanjaTransactionManager
   participant Repo as Repositories
   C->>Ctl: POST /identity/sessions, with the token
   Ctl->>Ctl: Token.parse(token)
@@ -99,5 +99,5 @@ sequenceDiagram
   St-->>UC: Opened, the session's token and expiry
   UC-->>D: OpenedSession
   D-->>Ctl: OpenedSession
-  Ctl-->>C: 204, Set-Cookie lume_session
+  Ctl-->>C: 204, Set-Cookie canja_session
 ```

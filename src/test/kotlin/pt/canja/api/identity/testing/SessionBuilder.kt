@@ -23,7 +23,7 @@ class SessionBuilder(
 
     fun signIn(
         person: TestPerson,
-        userAgent: String = "lume-test",
+        userAgent: String = "canja-test",
     ): Token = store.signIn(aLiveLink(person).token, userAgent).token
 
     fun aLiveLink(

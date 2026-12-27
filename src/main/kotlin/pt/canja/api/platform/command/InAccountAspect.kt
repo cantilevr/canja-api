@@ -51,7 +51,7 @@ class InAccountAspect {
         account: TransactionAccount,
     ) {
         if (!TransactionSynchronizationManager.isActualTransactionActive()) return
-        val open = LumeTransactionManager.openAccount() ?: return
+        val open = CanjaTransactionManager.openAccount() ?: return
         check(!joins(method) || account.canJoin(open)) {
             "$method asks for $account but would join a transaction in $open"
         }

@@ -2,7 +2,7 @@ package pt.canja.api.platform.limits
 
 import org.springframework.boot.context.properties.ConfigurationProperties
 
-@ConfigurationProperties("lume.limits")
+@ConfigurationProperties("canja.limits")
 data class LimitSettings(
     val peoplePerMinute: Int = 600,
     val agentsPerMinute: Int = 300,
@@ -11,14 +11,14 @@ data class LimitSettings(
     val agentRefreshesPerHour: Int = 60,
 ) {
     init {
-        require(peoplePerMinute >= 1) { "lume.limits.people-per-minute must be at least 1" }
-        require(agentsPerMinute >= 1) { "lume.limits.agents-per-minute must be at least 1" }
-        require(anonymousPerMinute >= 1) { "lume.limits.anonymous-per-minute must be at least 1" }
+        require(peoplePerMinute >= 1) { "canja.limits.people-per-minute must be at least 1" }
+        require(agentsPerMinute >= 1) { "canja.limits.agents-per-minute must be at least 1" }
+        require(anonymousPerMinute >= 1) { "canja.limits.anonymous-per-minute must be at least 1" }
         require(clientRegistrationsPerHour >= 1) {
-            "lume.limits.client-registrations-per-hour must be at least 1"
+            "canja.limits.client-registrations-per-hour must be at least 1"
         }
         require(agentRefreshesPerHour >= 1) {
-            "lume.limits.agent-refreshes-per-hour must be at least 1"
+            "canja.limits.agent-refreshes-per-hour must be at least 1"
         }
     }
 

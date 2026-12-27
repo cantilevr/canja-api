@@ -18,7 +18,7 @@ value class ClientIdentifier private constructor(
 
     companion object {
         const val MAX = 2_000
-        private const val REGISTERED_PREFIX = "lume-client-"
+        private const val REGISTERED_PREFIX = "canja-client-"
 
         fun parse(raw: String?): ClientIdentifier {
             val value = raw.orEmpty()

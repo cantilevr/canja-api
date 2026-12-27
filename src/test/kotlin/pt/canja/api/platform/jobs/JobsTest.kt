@@ -118,13 +118,13 @@ class JobsTest(
         outcome: String,
     ): Long =
         meters
-            .find("lume.job.run")
+            .find("canja.job.run")
             .tags("job", job, "outcome", outcome)
             .timer()
             ?.count() ?: 0
 
     private fun lastSuccess(job: String): Double =
-        checkNotNull(meters.find("lume.job.last_success").tag("job", job).gauge()).value()
+        checkNotNull(meters.find("canja.job.last_success").tag("job", job).gauge()).value()
 
     private companion object {
         const val MILLIS_PER_SECOND = 1000.0

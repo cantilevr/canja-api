@@ -72,14 +72,14 @@ class AgentCorsTest(
     @Test
     fun `a preflight sending only other headers is refused`() {
         // when
-        val response = preflight(AgentCalls.MCP, "POST", "lume-api-key")
+        val response = preflight(AgentCalls.MCP, "POST", "canja-api-key")
 
         // then
         response.refusedCors()
     }
 
     @Test
-    fun `a request reads WWW-Authenticate, Retry-After and Lume-Trace-Id, without credentials`() {
+    fun `a request reads WWW-Authenticate, Retry-After and Canja-Trace-Id, without credentials`() {
         // when
         val response =
             client

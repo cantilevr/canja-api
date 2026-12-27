@@ -58,7 +58,7 @@ class CorsTest(
         }
 
         @Test
-        fun `a request sends the session cookie, and reads Lume-Trace-Id and Retry-After`() {
+        fun `a request sends the session cookie, and reads Canja-Trace-Id and Retry-After`() {
             // given
             val token = signedIn.signIn(people.aPerson())
 
@@ -103,7 +103,7 @@ class CorsTest(
         }
 
         @ParameterizedTest
-        @ValueSource(strings = ["lume-api-key", "lume-occurred-at", "authorization"])
+        @ValueSource(strings = ["canja-api-key", "canja-occurred-at", "authorization"])
         fun `a preflight sending any other header isn't allowed it`(header: String) {
             // when
             val response = preflight(PATH, CONSOLE, "POST", "content-type, $header")
@@ -120,7 +120,7 @@ class CorsTest(
         @Test
         fun `a preflight sending only other headers is refused`() {
             // when
-            val response = preflight(PATH, CONSOLE, "POST", "lume-api-key")
+            val response = preflight(PATH, CONSOLE, "POST", "canja-api-key")
 
             // then
             response.refusedCors()

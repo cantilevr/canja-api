@@ -27,7 +27,7 @@ class TraceIdFilter(
     }
 
     companion object {
-        const val HEADER = "Lume-Trace-Id"
+        const val HEADER = "Canja-Trace-Id"
     }
 }
 

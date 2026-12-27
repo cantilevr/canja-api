@@ -43,7 +43,7 @@ class OutsideCalls(
     }
 
     companion object {
-        const val NAME = "lume.outside.call"
+        const val NAME = "canja.outside.call"
     }
 }
 

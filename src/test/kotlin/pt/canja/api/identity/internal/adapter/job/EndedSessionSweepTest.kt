@@ -69,7 +69,7 @@ class EndedSessionSweepTest(
         SessionId(UuidV7.next(clock)),
         person,
         Token.generate().hash(),
-        "lume-test",
+        "canja-test",
         lastUsed - Duration.ofDays(1),
         lastUsed,
         ended,

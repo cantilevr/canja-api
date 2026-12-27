@@ -31,7 +31,7 @@ class JooqClassesTest {
 
         targets.forEach { generate(it, File(generated, it.schema.name)) }
 
-        if (System.getProperty("lume.jooq.write") == "true") write(targets, generated)
+        if (System.getProperty("canja.jooq.write") == "true") write(targets, generated)
 
         withClue("the jOOQ classes are out of date: run ./gradlew integrationTest -PwriteJooq") {
             targets.associateWith { filesIn(File(it.directory)) } shouldBe

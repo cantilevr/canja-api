@@ -15,7 +15,7 @@ classDiagram
     AGENT_REFRESHES
     +Duration window
     +String tag
-    +REFUSED$ lume.limit.refused
+    +REFUSED$ canja.limit.refused
     +RULE_TAG$ rule
   }
   class LimitKey {
@@ -47,7 +47,7 @@ classDiagram
     +of(request) String?
   }
   RateLimits ..> LimitSettings
-  LimitsConfig ..> LimitSettings : binds lume.limits
+  LimitsConfig ..> LimitSettings : binds canja.limits
   RateLimits ..> LimitKey
   LimitFilter ..> RateLimits : takes one call
   LimitFilter ..> CurrentCall : reads the actor
@@ -59,11 +59,11 @@ classDiagram
 
 | Rule | Counts | Keyed by | Limit, by default |
 |---|---|---|---|
-| `PEOPLE` | Every request of a `PersonActor`, in any account or outside one | The person | 600 a minute (`lume.limits.people-per-minute`) |
-| `AGENTS` | Every request of an `AgentActor`, every tool call | The agent's account, from its token, so an account's agents share one limit | 300 a minute (`lume.limits.agents-per-minute`) |
-| `ANONYMOUS` | Every request of the `AnonymousActor` that came through Cloudflare, but those to `/oauth/token` and `/oauth/revoke` | The client's address | 120 a minute (`lume.limits.anonymous-per-minute`) |
-| `CLIENT_REGISTRATIONS` | Each dynamic client registration, on top of `ANONYMOUS`, taken by the registration itself | The client's address | 100 an hour (`lume.limits.client-registrations-per-hour`) |
-| `AGENT_REFRESHES` | Each refresh of an agent's tokens, taken by the refresh itself once it has found the token | The token's connection | 60 an hour (`lume.limits.agent-refreshes-per-hour`) |
+| `PEOPLE` | Every request of a `PersonActor`, in any account or outside one | The person | 600 a minute (`canja.limits.people-per-minute`) |
+| `AGENTS` | Every request of an `AgentActor`, every tool call | The agent's account, from its token, so an account's agents share one limit | 300 a minute (`canja.limits.agents-per-minute`) |
+| `ANONYMOUS` | Every request of the `AnonymousActor` that came through Cloudflare, but those to `/oauth/token` and `/oauth/revoke` | The client's address | 120 a minute (`canja.limits.anonymous-per-minute`) |
+| `CLIENT_REGISTRATIONS` | Each dynamic client registration, on top of `ANONYMOUS`, taken by the registration itself | The client's address | 100 an hour (`canja.limits.client-registrations-per-hour`) |
+| `AGENT_REFRESHES` | Each refresh of an agent's tokens, taken by the refresh itself once it has found the token | The token's connection | 60 an hour (`canja.limits.agent-refreshes-per-hour`) |
 
 - Hosted agents, such as Claude's and ChatGPT's, call from a few addresses for all their users, so an
   agent's own calls are never counted by address: its tool calls count by account, its refreshes by
@@ -95,7 +95,7 @@ classDiagram
   `CLIENT_REGISTRATIONS` is taken by
   Register a client itself, through `RateLimits.take(CLIENT_REGISTRATIONS, address)`, the
   address from `ClientAddress.of`, after the request has passed `ANONYMOUS`; over it, the registration
-  is refused as every 429 on `/oauth/...` is, below, and counts its refusal in `lume.limit.refused`
+  is refused as every 429 on `/oauth/...` is, below, and counts its refusal in `canja.limit.refused`
   itself (see `modules/identity/use-cases/register-client.md`). A registration with no address, from
   inside the cluster, takes nothing, as `ANONYMOUS` doesn't.
 
@@ -111,7 +111,7 @@ classDiagram
 - Counting in memory holds while the API runs as one replica, as it does. A second replica would let
   each count apart, doubling every limit; moving the counts somewhere every replica shares comes with
   it. A restart forgets every count, which errs on letting calls through.
-- `sweep`, every minute (`lume.limits.sweep-cron`, which the tests turn off), drops the keys not used in two windows, so the counts hold only callers seen
+- `sweep`, every minute (`canja.limits.sweep-cron`, which the tests turn off), drops the keys not used in two windows, so the counts hold only callers seen
   lately, and returns how many it dropped. It is a job, `sweep-limits`, locked at least 30 seconds,
   as every job that runs each minute is.
 - The arithmetic is in whole milliseconds, so the wait it answers is exact: a call made after it fits.
@@ -130,7 +130,7 @@ classDiagram
   `request.too_many`, as every refusal's does.
 - On `/mcp` the 429 is the transport's answer to the request, before any tool runs: the agent's client
   sees it as the HTTP failure it is, and waits.
-- Each refusal counts in `lume.limit.refused`, tagged with its `rule`, the rule's name in lower kebab
+- Each refusal counts in `canja.limit.refused`, tagged with its `rule`, the rule's name in lower kebab
   case (`client-registrations`), so an alert or a dashboard sees
   who is being turned away. The key isn't a tag: an address or an account would make a series of
   each.

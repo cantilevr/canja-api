@@ -171,7 +171,7 @@ class RevokeTokenTest(
         val agent = agents.aConnection(account, owner)
 
         // when
-        revoke(agent, agent.access, "lume-client-${UUID.randomUUID()}")
+        revoke(agent, agent.access, "canja-client-${UUID.randomUUID()}")
 
         // then
         isLive(agent)

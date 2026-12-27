@@ -67,7 +67,7 @@ sequenceDiagram
   participant G as PermissionGate
   participant UC as ChangeAccountDetails
   participant St as AccountStore
-  participant TM as LumeTransactionManager
+  participant TM as CanjaTransactionManager
   participant Repo as AccountRepository
   participant LF as LogoFiles
   participant Ac as AccountAccess

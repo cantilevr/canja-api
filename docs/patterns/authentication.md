@@ -29,14 +29,14 @@ answer: it's useless without the agent's PKCE verifier, works once, and dies aft
 
 - A session is an opaque token stored in Postgres, not a JWT, so it can be ended at once.
 - A browser client carries it in an `HttpOnly`, `SameSite=Lax` cookie the API sets when you sign in. The API
-  accepts cookies only from `lume.web.allowed-origin`, `https://console.lumeserve.com` in production,
+  accepts cookies only from `canja.web.allowed-origin`, `https://console.lumeserve.com` in production,
   through CORS. The phone apps send it as
   `Authorization: Bearer`.
 - A session keeps the browser or app it was started from (its user agent, cut to 512 characters, and
   empty when the request sent none), as well as when it began.
 - Credentials that don't work (a session that ended, expired or never existed, or a wrong key) are
   refused with a 401, `auth.required`, never treated as anonymous.
-- The cookie, `lume_session`, lasts 30 days, refreshed whenever the session is recorded as used, so
+- The cookie, `canja_session`, lasts 30 days, refreshed whenever the session is recorded as used, so
   the cookie and the session expire together. A request that sent the token as `Authorization: Bearer`
   gets no cookie.
 - A session ends after 30 days without use, when its person signs out, or when the browser holding
@@ -140,7 +140,7 @@ sequenceDiagram
   C-->>A: the browser follows it
   A->>API: POST /oauth/token, the code and the verifier
   API-->>A: an access token for an hour, a refresh token for 30 days
-  A->>API: POST /mcp, Bearer lume_at_...
+  A->>API: POST /mcp, Bearer canja_at_...
 ```
 
 - Clients are public: they hold no secret, and prove each exchange with PKCE (S256 only). A client is
@@ -150,8 +150,8 @@ sequenceDiagram
 - A person connects an agent in one account, through Console, when their role there grants
   `identity:agents:connect`. Each time they allow one, a connection opens: the agent's actor is
   `AgentActor`, with the person, the account, the connection and the client.
-- Tokens are opaque, like sessions, so a connection can be ended at once: an access token, `lume_at_`
-  and 43 characters, lasts an hour; a refresh token, `lume_rt_` and 43, 30 days, and is rotated on
+- Tokens are opaque, like sessions, so a connection can be ended at once: an access token, `canja_at_`
+  and 43 characters, lasts an hour; a refresh token, `canja_rt_` and 43, 30 days, and is rotated on
   every use. A code used twice ends the connection, and so does a refresh token used again more than
 10 seconds after its rotation, since someone else holds it; within the 10 seconds it's only refused,
 for an agent that sent two refreshes at once.
@@ -177,7 +177,7 @@ read from it: an access token, or a rotated refresh token, is deleted a day afte
 
 ## The admin key
 
-- The admin client sends one API key, in `Lume-Api-Key`. The API holds only its hash, as a secret in the
+- The admin client sends one API key, in `Canja-Api-Key`. The API holds only its hash, as a secret in the
   cluster, given through `canja-infra`.
 - `/admin/...` accepts only the key, and the key opens nothing else.
 - A leaked key is replaced by generating a new one, changing the secret and redeploying.

@@ -100,7 +100,7 @@ class R2UnavailableTest {
     private fun storeAt(endpoint: URI): R2FileStore {
         val settings =
             FilesSettings(
-                bucket = "lume-files",
+                bucket = "canja-files",
                 endpoint = endpoint,
                 accessKeyId = "test",
                 secretAccessKey = "test",

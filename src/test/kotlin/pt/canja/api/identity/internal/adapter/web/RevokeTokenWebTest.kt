@@ -93,7 +93,7 @@ class RevokeTokenWebTest(
         val agent = agents.aConnection(account, owner)
 
         // when
-        val response = revoke(paramsOf(agent, "lume_at_${"A".repeat(43)}"))
+        val response = revoke(paramsOf(agent, "canja_at_${"A".repeat(43)}"))
 
         // then
         response.isEmptyOk()

@@ -156,7 +156,7 @@ classDiagram
   `McpConfig` gives each tool its schemas from them, on both revisions. `ToolSchemas` also refuses to
   start when a tool the files don't hold is registered, naming the tools and saying to run
   `./gradlew integrationTest -PwriteMcpTools`; so an image built without the file never starts, and CI's
-  `image` job, which starts it, fails. Only while `-PwriteMcpTools` writes them (`lume.tools.write`)
+  `image` job, which starts it, fails. Only while `-PwriteMcpTools` writes them (`canja.tools.write`)
   is such a tool given a bare object, `{"type": "object"}`, and no output schema, so
   `ToolSchemasTest` can start the app and write it.
 - `ToolSchemasTest` generates them with springdoc on: each type through springdoc's `ModelConverters`,
@@ -194,7 +194,7 @@ sequenceDiagram
   participant TC as ToolCalls
   participant Def as The module's tool
   participant D as Dispatcher
-  A->>Sec: POST /mcp, tools/call, with Bearer lume_at_...
+  A->>Sec: POST /mcp, tools/call, with Bearer canja_at_...
   Sec->>Sec: the token to an AgentActor, else 401 with WWW-Authenticate
   Sec->>CF: the AgentActor
   CF->>LF: CurrentCall bound

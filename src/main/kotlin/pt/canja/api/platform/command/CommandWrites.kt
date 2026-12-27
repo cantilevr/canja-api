@@ -17,7 +17,7 @@ class CommandWrites(
     fun markWritten() {
         val command = RunningCommand.current() ?: return
         val status = TransactionAspectSupport.currentTransactionStatus()
-        val account = LumeTransactionManager.openAccount() as? TransactionAccount.In
+        val account = CanjaTransactionManager.openAccount() as? TransactionAccount.In
         if (status.isNewTransaction && !status.isReadOnly && account != null) {
             log.written(account.account, command)
         }

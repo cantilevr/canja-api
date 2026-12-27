@@ -9,7 +9,7 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 
 @TestComponent
-@ConditionalOnProperty(prefix = "lume.email", name = ["sender"], havingValue = "fake")
+@ConditionalOnProperty(prefix = "canja.email", name = ["sender"], havingValue = "fake")
 class FakeEmailSender : EmailSender {
     private val all = CopyOnWriteArrayList<OutgoingEmail>()
     private val failing = ConcurrentHashMap.newKeySet<Email>()

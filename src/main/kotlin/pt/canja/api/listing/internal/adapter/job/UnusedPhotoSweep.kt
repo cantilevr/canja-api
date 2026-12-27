@@ -12,7 +12,7 @@ class UnusedPhotoSweep(
     private val dispatcher: Dispatcher,
     private val accounts: AccountDirectory,
 ) {
-    @Scheduled(cron = "\${lume.photos.sweep-unused-cron:0 30 4 * * *}", zone = "UTC")
+    @Scheduled(cron = "\${canja.photos.sweep-unused-cron:0 30 4 * * *}", zone = "UTC")
     @SchedulerLock(name = "sweep-unused-photos")
     fun run() {
         accounts.openAccounts().forEach { dispatcher.send(SweepUnusedPhotos.Command(it)) }

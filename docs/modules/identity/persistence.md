@@ -75,7 +75,7 @@ erDiagram
   CONNECTION ||--o{ OAUTH_TOKEN : "holds, by connection_id"
   OAUTH_CLIENT {
     uuid id PK
-    text client_id UK "the metadata document's URL, or lume-client- and a UUID"
+    text client_id UK "the metadata document's URL, or canja-client- and a UUID"
     text kind "metadata-document or registered"
     text name "1 to 100 characters"
     text_array redirect_uris "1 to 10"
@@ -278,7 +278,7 @@ classDiagram
   document backwards: the update runs only when the saved `fetched_at` is older than the client's,
   and otherwise the saved row, locked by the conflict, is answered as it is.
 - `findByHash(hash, kind)` reads a token of that kind only, so a refresh token's secret sent with
-  `lume_at_`, or an access token's with `lume_rt_`, finds nothing.
+  `canja_at_`, or an access token's with `canja_rt_`, finds nothing.
 - `listActive(account, now)` reads the account's connections that haven't ended and whose latest
   refresh token hasn't expired, each with its client's name, the host of its own redirect URI,
   its person's name, and its last use, the latest of its tokens' `last_used_at`, `rotated_at` and

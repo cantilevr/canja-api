@@ -36,8 +36,8 @@ classDiagram
   IdentityController ..> MeResponse
 ```
 
-- Signing in answers with the `lume_session` cookie: `HttpOnly`, `Secure`, `SameSite=Lax`, on
-  `lume.web.cookie-domain` (`.lumeserve.com` in production; host-only when unset, as locally and in the
+- Signing in answers with the `canja_session` cookie: `HttpOnly`, `Secure`, `SameSite=Lax`, on
+  `canja.web.cookie-domain` (`.lumeserve.com` in production; host-only when unset, as locally and in the
   end-to-end tests), for 30 days, with `Path=/`. Signing out clears it (`Max-Age=0`). Both replace any `Set-Cookie` the filter added for an hourly
   refresh on the same request, so the answer sets the cookie once. The controller
   reads the request's `User-Agent` for `SignIn`, empty when it has none, and keeps it out of the spec. A `token` that isn't a token's
@@ -187,8 +187,8 @@ classDiagram
   details. They're kept out of the public spec (`@Hidden`), since no generated client calls them.
   Their commands carry no `Idempotency-Key`: none names an account, so none is claimed.
 - `OAuthIssuer`, in `application/service/` since the use cases that answer the agent read it too,
-  reads `lume.oauth.issuer` (`https://api.lumeserve.com`), the issuer and the base of
-  every address the metadata names, and `lume.oauth.connect-url`
+  reads `canja.oauth.issuer` (`https://api.lumeserve.com`), the issuer and the base of
+  every address the metadata names, and `canja.oauth.connect-url`
   (`https://console.lumeserve.com/connect`). `resource` is the issuer and `/mcp`; `resourceMetadata` is the issuer and
   `RESOURCE_METADATA_PATH`, `/.well-known/oauth-protected-resource/mcp`, the protected resource's
   metadata, where `OAuthMetadataController` serves it and `BearerChallenge` points agents. The API doesn't start

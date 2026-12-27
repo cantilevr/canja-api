@@ -53,7 +53,7 @@ class ApiKeyHashTest {
                 "",
                 "3CFD82B572D4A0782A4CD5DDCA2CD035107762A3859FDF82E66125E14A01F628",
                 "3cfd82b572d4a0782a4cd5ddca2cd035107762a3859fdf82e66125e14a01f62",
-                "3cfd82b572d4a0782a4cd5ddca2cd035107762a3859fdf82e66125e14a01f6288",
+                "682e484a4b17a182e7cabab7e9d05cf19fcfedbb25780b3144dbd4ccb825e49f8",
                 AdminKey.VALUE,
             ],
         )
@@ -106,6 +106,6 @@ class ApiKeyHashTest {
     class Settings
 
     private companion object {
-        const val SETTING = "lume.admin.api-key-hash"
+        const val SETTING = "canja.admin.api-key-hash"
     }
 }
