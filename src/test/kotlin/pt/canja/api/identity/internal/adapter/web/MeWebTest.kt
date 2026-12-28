@@ -188,7 +188,7 @@ class MeWebTest(
             // then
             eventually { emails.sentTo(person.person.email) shouldHaveSize 1 }
             emails.sentTo(person.person.email).single().subject shouldBe
-                "Your link to sign in to lume"
+                "Your link to sign in to Canja"
         }
     }
 
