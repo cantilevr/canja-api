@@ -57,7 +57,7 @@ loopback reaches that one instead.
 
 - Postgres from Testcontainers, at the managed database's major version, started once per run.
   Migrations run on each Spring context's start, and only the first changes anything. They run as
-  `lume_owner`; tests connect as `lume_app`, so the policies apply.
+  `canja_owner`; tests connect as `canja_app`, so the policies apply.
 - Each test makes its own world: its own accounts and people, fresh ids, random emails. Nothing is
   deleted between tests, and tests run in parallel, classes and their methods alike
   (`junit-platform.properties`). Row-level security keeps them apart.

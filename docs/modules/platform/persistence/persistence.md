@@ -55,19 +55,23 @@ erDiagram
 | `event_publication` | Spring Modulith 2's registry, in its own shape: a row per event and listener (see `event/events.md`). No `account_id`; on the list of tables that belong to no account. An event's account is in its header, inside `serialized_event`. Beside Modulith's indexes, one on the listener and the header's `eventId`, by which `Listening` finds a delivery's attempt |
 | `shedlock` | ShedLock's locks for jobs. No `account_id`; on the same list |
 
-- The history trigger's function, and the helpers the policies use, are created by `platform`'s
-  migrations, which is why `platform` migrates first.
+- The history trigger's function, and the helpers the policies use, are created as `platform`
+  migrates, which is why it migrates first.
 
 ## The history trigger
 
 - `platform.record_change()` runs `after insert or update or delete`, for each row, on every customer
   table but `command` and `command_change`; `afterMigrate.sql` attaches it to every table with
   `account_id`, and `account`'s migration to `account.account` (see `patterns/tenancy.md`).
+- `afterMigrate.sql` creates it again at every start, with the name of the role the app connects as,
+  `${appRole}` (see `patterns/tenancy.md`). With another role's name it would record nothing, and
+  raise nothing. So a change to the function is made there, never in a migration, which
+  `afterMigrate.sql` would overwrite.
 - It goes by `session_user`, the role that logged in, not `current_user`: Postgres runs a foreign
   key's cascade as the table's owner, and a cascade is part of the statement that caused it.
-- A write in a session that didn't log in as `lume_app`, such as a migration as `lume_owner`,
+- A write in a session that didn't log in as `canja_app`, such as a migration as `canja_owner`,
   passes unlogged.
-- A write in a `lume_app` session with no `app.command_id` set fails, a cascade's included: a
+- A write in a `canja_app` session with no `app.command_id` set fails, a cascade's included: a
   customer table is written only inside a command.
 - Otherwise it inserts one `command_change` row per row touched, an update that changed nothing
   included:
@@ -86,7 +90,7 @@ erDiagram
   deleting a command takes its change rows with it. `command` is unique on `(account_id, id)` for
   it, and `command_change` is indexed on `(account_id, command_id)`, and on
   `(account_id, table_name, row_id)` for erasing a row's history.
-- `lume_app` may read and add change rows, never change or delete them: `afterMigrate.sql` revokes
+- `canja_app` may read and add change rows, never change or delete them: `afterMigrate.sql` revokes
   `UPDATE` and `DELETE` on `command_change`. Deleting a command still takes its change rows, since
   the cascade runs as the owner.
 - A change row holds the whole row, every column. A secret, such as a token's hash, is kept on a
@@ -95,7 +99,7 @@ erDiagram
 ## Erasing history
 
 A delete for retention, or to erase someone's data, must take the change rows about what it deleted
-with it (see `patterns/retention.md`). `lume_app` can't delete change rows itself, so one function
+with it (see `patterns/retention.md`). `canja_app` can't delete change rows itself, so one function
 does it, narrowly.
 
 ```mermaid
@@ -114,16 +118,16 @@ classDiagram
 ```
 
 - `platform.erase_changes(table_name text, row_ids uuid[])`, from `platform`'s migrations, is owned by
-  `lume_owner` and runs as it (`SECURITY DEFINER`), so it can delete what `lume_app` can't: the one
+  `canja_owner` and runs as it (`SECURITY DEFINER`), so it can delete what `canja_app` can't: the one
   function allowed to (see `patterns/tenancy.md`). Its `search_path` is fixed to
   `pg_catalog, platform, pg_temp`, temporary tables last, and it names every catalog table with its
   schema, so a temporary table named after one can't stand in for it. `afterMigrate.sql` grants
-  `lume_app` `EXECUTE` on it, as on every function. It refuses, raising, and deletes nothing, unless:
+  `canja_app` `EXECUTE` on it, as on every function. It refuses, raising, and deletes nothing, unless:
   - the transaction is in an account: it reads `current_account()`, which raises outside one;
   - a command is running: `app.command_id` is set, as for every write to a customer table;
   - `table_name` is schema-qualified and names a table `platform.record_change()` is attached to, read
-    from the catalog, and owned by `lume_owner`, so never `platform.command` or
-    `platform.command_change`, which don't carry the trigger. `lume_app` may attach the trigger to a
+    from the catalog, and owned by `canja_owner`, so never `platform.command` or
+    `platform.command_change`, which don't carry the trigger. `canja_app` may attach the trigger to a
     temporary table or view of its own, whose reads can run its own functions; checking such a
     relation as the owner would run them with the owner's rights, so only the owner's tables pass;
   - none of `row_ids` is still a row of that table, in any account: it runs as the owner, so no
@@ -164,9 +168,10 @@ classDiagram
 - `Migrations` runs as the app starts, before anything that uses the database: `MigrationsDetector`
   registers it with Spring Boot as a database initializer, so jOOQ and JDBC wait for it. It
   migrates `Schema.platform` first, then `Schema.ofModules()`.
-- Each schema is one Flyway run as `lume_owner` (`spring.flyway.user`), at the database address the
+- Each schema is one Flyway run as `canja_owner` (`spring.flyway.user`), at the database address the
   app uses, with its history in its own `flyway_schema_history`. Each run reads two locations: the
-  schema's migrations and the shared callback.
+  schema's migrations and the shared callback, and gets the placeholder `appRole`, the username the
+  app connects with.
 - `platform`'s migrations are in `platform/persistence/migration/`, and the shared
   `afterMigrate.sql` in `platform/persistence/callback/` (see `patterns/tenancy.md`). A module's are
   in its `internal/adapter/persistence/migration/`; `Schema.ofModules()` lists only the `Module`

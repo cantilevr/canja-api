@@ -24,13 +24,13 @@ class TestDatabase {
 }
 
 object TestPostgres {
-    const val OWNER = "lume_owner"
-    const val APP = "lume_app"
+    const val OWNER = "canja_owner"
+    const val APP = "canja_app"
     private const val MAX_CONNECTIONS = 500
 
     val container: PostgreSQLContainer by lazy {
         PostgreSQLContainer("postgres:18-alpine")
-            .withDatabaseName("lume")
+            .withDatabaseName("canja")
             .withCommand("postgres", "-c", "fsync=off", "-c", "max_connections=$MAX_CONNECTIONS")
             .withCopyFileToContainer(
                 MountableFile.forClasspathResource("database/roles.sql"),

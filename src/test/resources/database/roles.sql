@@ -1,3 +1,3 @@
-create role lume_owner login password 'lume_owner';
-create role lume_app login password 'lume_app';
-grant create on database lume to lume_owner;
+create role canja_owner login password 'canja_owner';
+create role canja_app login password 'canja_app';
+grant create on database canja to canja_owner;
