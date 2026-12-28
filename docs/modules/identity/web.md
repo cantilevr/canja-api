@@ -37,7 +37,7 @@ classDiagram
 ```
 
 - Signing in answers with the `canja_session` cookie: `HttpOnly`, `Secure`, `SameSite=Lax`, on
-  `canja.web.cookie-domain` (`.lumeserve.com` in production; host-only when unset, as locally and in the
+  `canja.web.cookie-domain` (`.canja.pt` in production; host-only when unset, as locally and in the
   end-to-end tests), for 30 days, with `Path=/`. Signing out clears it (`Max-Age=0`). Both replace any `Set-Cookie` the filter added for an hourly
   refresh on the same request, so the answer sets the cookie once. The controller
   reads the request's `User-Agent` for `SignIn`, empty when it has none, and keeps it out of the spec. A `token` that isn't a token's
@@ -187,9 +187,9 @@ classDiagram
   details. They're kept out of the public spec (`@Hidden`), since no generated client calls them.
   Their commands carry no `Idempotency-Key`: none names an account, so none is claimed.
 - `OAuthIssuer`, in `application/service/` since the use cases that answer the agent read it too,
-  reads `canja.oauth.issuer` (`https://api.lumeserve.com`), the issuer and the base of
+  reads `canja.oauth.issuer` (`https://api.canja.pt`), the issuer and the base of
   every address the metadata names, and `canja.oauth.connect-url`
-  (`https://console.lumeserve.com/connect`). `resource` is the issuer and `/mcp`; `resourceMetadata` is the issuer and
+  (`https://console.canja.pt/connect`). `resource` is the issuer and `/mcp`; `resourceMetadata` is the issuer and
   `RESOURCE_METADATA_PATH`, `/.well-known/oauth-protected-resource/mcp`, the protected resource's
   metadata, where `OAuthMetadataController` serves it and `BearerChallenge` points agents. The API doesn't start
   unless both are absolute `https` URLs with no query or fragment (or `http` on a loopback host, for
@@ -218,7 +218,7 @@ classDiagram
 
 `GET /.well-known/oauth-protected-resource/mcp` answers (RFC 9728): `resource`, the resource,
 `<issuer>/mcp`, which matches the address it describes; `authorization_servers`, `[issuer]`;
-`bearer_methods_supported`, `["header"]`; `resource_name`, `lume`. There's no document at the root,
+`bearer_methods_supported`, `["header"]`; `resource_name`, `Canja`. There's no document at the root,
 `/.well-known/oauth-protected-resource`, since `/mcp` is the API's only protected resource for
 agents, and a root document would name a resource that isn't its address. Neither metadata answer
 is a use case: both are fixed values from settings, built once when the controller is, served to

@@ -185,8 +185,8 @@ class CorsTest(
 
     private companion object {
         const val PATH = "/fixture/call"
-        const val CONSOLE = "https://console.lumeserve.test"
+        const val CONSOLE = "https://console.canja.test"
         const val ELSEWHERE = "https://elsewhere.test"
-        const val OLD_CONSOLE = "https://app.lumeserve.test"
+        const val OLD_CONSOLE = "https://app.canja.test"
     }
 }

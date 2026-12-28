@@ -29,7 +29,7 @@ answer: it's useless without the agent's PKCE verifier, works once, and dies aft
 
 - A session is an opaque token stored in Postgres, not a JWT, so it can be ended at once.
 - A browser client carries it in an `HttpOnly`, `SameSite=Lax` cookie the API sets when you sign in. The API
-  accepts cookies only from `canja.web.allowed-origin`, `https://console.lumeserve.com` in production,
+  accepts cookies only from `canja.web.allowed-origin`, `https://console.canja.pt` in production,
   through CORS. The phone apps send it as
   `Authorization: Bearer`.
 - A session keeps the browser or app it was started from (its user agent, cut to 512 characters, and
@@ -76,7 +76,7 @@ stateDiagram-v2
 ```
 
 - The link opens the web client's sign-in page with the token in its fragment,
-  `console.lumeserve.com/sign-in#token=...`; a link asked for from Console's connect page carries the
+  `console.canja.pt/sign-in#token=...`; a link asked for from Console's connect page carries the
   pending authorization's id in the query, `/sign-in?authorization=<id>#token=...`, to return to it. The web client sends the token to the API, which answers with the
   session cookie. The token never reaches a server log, and a mail scanner opening the link does not
   use it up.

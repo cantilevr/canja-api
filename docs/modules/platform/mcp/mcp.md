@@ -85,7 +85,7 @@ classDiagram
 
 ## The endpoint
 
-- `McpConfig` builds both servers, each named `lume`, with the API's version (the OpenAPI spec's,
+- `McpConfig` builds both servers, each named `Canja`, with the API's version (the OpenAPI spec's,
   `OpenApiConfig.VERSION`), offering tools only: no resources, prompts or sampling. `mcpRoutes` sends
   a `POST /mcp` carrying `Mcp-Method` to the 2026-07-28 server, and any other `POST /mcp` to the
   earlier revisions'; a `GET` or `DELETE` is answered 405 with `Allow: POST`, since neither opens a

@@ -29,7 +29,7 @@ docker run -d --name canja-check-api --network canja-check --platform "linux/$ar
   -e SPRING_DATASOURCE_USERNAME=lume_app -e SPRING_DATASOURCE_PASSWORD=lume_app \
   -e SPRING_FLYWAY_USER=lume_owner -e SPRING_FLYWAY_PASSWORD=lume_owner \
   -e CANJA_ADMIN_APIKEYHASH=0000000000000000000000000000000000000000000000000000000000000000 \
-  -e CANJA_EMAIL_SENDER=smtp -e "CANJA_EMAIL_FROM=lume <no-reply@canja.test>" \
+  -e CANJA_EMAIL_SENDER=smtp -e "CANJA_EMAIL_FROM=Canja <no-reply@canja.test>" \
   -e SPRING_MAIL_HOST=localhost -e SPRING_MAIL_PORT=1025 \
   -e CANJA_WEB_SIGNINURL=http://localhost/sign-in -e CANJA_WEB_ALLOWEDORIGIN=http://localhost \
   -e CANJA_OAUTH_ISSUER=http://localhost:8080 -e CANJA_OAUTH_CONNECTURL=http://localhost/connect \

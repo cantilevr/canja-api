@@ -174,7 +174,7 @@ class GetAccountToolTest(
 
     private companion object {
         const val DESCRIPTION =
-            "Read the lume account you're connected to: its name, its languages (the first is " +
+            "Read the Canja account you're connected to: its name, its languages (the first is " +
                 "its main one, and any text you write, such as a wine's name, may be in these " +
                 "only), the products it has on, and the permissions you hold in it. Call it first."
     }

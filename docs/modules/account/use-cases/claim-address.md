@@ -3,7 +3,7 @@
 ## What it does
 
 An owner sets the account's public address, the name in its public links, such as
-`cellar.lumeserve.com/quinta-x`. Claiming a new address frees the old one at once; links with the old
+`garrafeira.canja.pt/quinta-x`. Claiming a new address frees the old one at once; links with the old
 one stop working.
 
 ## Who

@@ -991,7 +991,7 @@
     }
   },
   "info" : {
-    "title" : "lume API",
+    "title" : "Canja API",
     "version" : "0.0.0"
   },
   "openapi" : "3.1.0",
@@ -3232,6 +3232,6 @@
     }
   },
   "servers" : [ {
-    "url" : "https://api.lumeserve.com"
+    "url" : "https://api.canja.pt"
   } ]
 }

@@ -52,8 +52,8 @@ class SmtpEmailSenderTest {
 
         // then
         val received = Mailpit.messageTo(email.to)
-        received["From"]["Name"].asString() shouldBe "lume"
-        received["From"]["Address"].asString() shouldBe "no-reply@lumeserve.com"
+        received["From"]["Name"].asString() shouldBe "Canja"
+        received["From"]["Address"].asString() shouldBe "no-reply@canja.pt"
         received["To"].single()["Address"].asString() shouldBe email.to.value
         received["Subject"].asString() shouldBe "Entrar no lume — já"
         received["Text"].asString().trim() shouldBe "Olá, Ana"
@@ -119,7 +119,7 @@ class SmtpEmailSenderTest {
         )
 
     private companion object {
-        const val FROM = "lume <no-reply@lumeserve.com>"
+        const val FROM = "Canja <no-reply@canja.pt>"
     }
 }
 

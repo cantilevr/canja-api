@@ -191,8 +191,8 @@ class StartAuthorizationWebTest(
 
     private companion object {
         const val PATH = "/oauth/authorize"
-        const val ISSUER = "https://api.lumeserve.test"
-        const val CONNECT = "https://console.lumeserve.test/connect"
+        const val ISSUER = "https://api.canja.test"
+        const val CONNECT = "https://console.canja.test/connect"
         const val CALLBACK = "https://agent.example/callback"
         const val STATE = "agent-state"
     }

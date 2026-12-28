@@ -174,12 +174,12 @@ class RedirectUriTest {
             val uri = RedirectUri.of("https://agent.example/callback")
 
             // when
-            val sent = uri.withError("access_denied", "a b", "https://api.lumeserve.test")
+            val sent = uri.withError("access_denied", "a b", "https://api.canja.test")
 
             // then
             sent shouldBe
                 "https://agent.example/callback?error=access_denied&state=a+b" +
-                "&iss=https%3A%2F%2Fapi.lumeserve.test"
+                "&iss=https%3A%2F%2Fapi.canja.test"
         }
 
         @Test
@@ -188,12 +188,12 @@ class RedirectUriTest {
             val uri = RedirectUri.of("https://agent.example/callback")
 
             // when
-            val sent = uri.withError("access_denied", null, "https://api.lumeserve.test")
+            val sent = uri.withError("access_denied", null, "https://api.canja.test")
 
             // then
             sent shouldBe
                 "https://agent.example/callback?error=access_denied" +
-                "&iss=https%3A%2F%2Fapi.lumeserve.test"
+                "&iss=https%3A%2F%2Fapi.canja.test"
         }
     }
 }

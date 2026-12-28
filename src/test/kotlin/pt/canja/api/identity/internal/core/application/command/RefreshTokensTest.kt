@@ -339,7 +339,7 @@ class RefreshTokensTest(
             ?.count() ?: 0.0
 
     private companion object {
-        const val ISSUER = "https://api.lumeserve.test"
+        const val ISSUER = "https://api.canja.test"
         const val LIMIT = 60
         val OAUTH_REUSE_GRACE: Duration = Duration.ofSeconds(10)
     }

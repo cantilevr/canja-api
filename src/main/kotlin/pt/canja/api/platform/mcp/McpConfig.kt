@@ -232,7 +232,7 @@ class McpConfig {
     }
 
     private companion object {
-        const val NAME = "lume"
+        const val NAME = "Canja"
         const val LISTED = "canja.listed"
         val LIST_TTL: Duration = Duration.ofMinutes(5)
     }

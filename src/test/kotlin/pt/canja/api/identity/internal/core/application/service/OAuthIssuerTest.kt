@@ -20,7 +20,7 @@ class OAuthIssuerTest {
     @ParameterizedTest
     @ValueSource(
         strings = [
-            "https://api.lumeserve.com",
+            "https://api.canja.pt",
             "http://localhost:8080",
             "http://127.0.0.1:8080",
             "http://[::1]:8080",
@@ -73,7 +73,7 @@ class OAuthIssuerTest {
 
     private fun valid() =
         mapOf(
-            ISSUER to "https://api.lumeserve.com",
+            ISSUER to "https://api.canja.pt",
             CONNECT_URL_SETTING to CONNECT_URL,
         )
 
@@ -92,26 +92,26 @@ class OAuthIssuerTest {
     companion object {
         const val ISSUER = "canja.oauth.issuer"
         const val CONNECT_URL_SETTING = "canja.oauth.connect-url"
-        const val CONNECT_URL = "https://console.lumeserve.com/connect"
+        const val CONNECT_URL = "https://console.canja.pt/connect"
 
         @JvmStatic
         fun refused(): List<Arguments> =
             listOf(
                 " ",
-                "api.lumeserve.com",
+                "api.canja.pt",
                 "/connect",
-                "http://api.lumeserve.com",
-                "ftp://api.lumeserve.com",
-                "https://api.lumeserve.com?x=1",
-                "https://api.lumeserve.com#x",
+                "http://api.canja.pt",
+                "ftp://api.canja.pt",
+                "https://api.canja.pt?x=1",
+                "https://api.canja.pt#x",
                 "https://",
-                "http://localhost.lumeserve.com",
+                "http://localhost.canja.pt",
             ).flatMap { value ->
                 listOf(ISSUER, CONNECT_URL_SETTING).map { arguments(it, value) }
             } +
                 listOf(
-                    "https://api.lumeserve.com/",
-                    "https://api.lumeserve.com/lume",
+                    "https://api.canja.pt/",
+                    "https://api.canja.pt/canja",
                     "http://localhost:8080/",
                 ).map { arguments(ISSUER, it) }
     }

@@ -10,7 +10,7 @@ class AllowedOrigin(
 
     init {
         require(allowedOrigin != null && ORIGIN.matches(allowedOrigin)) {
-            "canja.web.allowed-origin must be Console's one origin, such as https://console.lumeserve.com"
+            "canja.web.allowed-origin must be Console's one origin, such as https://console.canja.pt"
         }
         value = allowedOrigin
     }

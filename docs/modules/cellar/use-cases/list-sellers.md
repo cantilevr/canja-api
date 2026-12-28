@@ -2,7 +2,7 @@
 
 ## What it does
 
-canja-cellar's sitemap index, `cellar.lumeserve.com/sitemap.xml`, points search engines at every
+canja-cellar's sitemap index, `garrafeira.canja.pt/sitemap.xml`, points search engines at every
 seller's own sitemap. This answers what it needs: the public address of every account with Cellar on
 and at least one published wine. Those sellers' pages are public already; an account still filling
 in its catalogue, with nothing published, isn't listed.

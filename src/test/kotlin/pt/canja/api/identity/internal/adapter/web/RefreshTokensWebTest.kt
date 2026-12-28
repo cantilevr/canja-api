@@ -252,7 +252,7 @@ class RefreshTokensWebTest(
 
     private companion object {
         const val TOKEN = "/oauth/token"
-        const val ISSUER = "https://api.lumeserve.test"
+        const val ISSUER = "https://api.canja.test"
         const val CF_CONNECTING_IP = "CF-Connecting-IP"
         const val ADDRESS = "203.0.113.7"
         const val LIMITED = "203.0.113.8"

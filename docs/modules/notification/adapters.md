@@ -54,8 +54,8 @@ classDiagram
 
 | Setting | Holds |
 |---|---|
-| `canja.web.sign-in-url` | The web client's sign-in page, `https://console.lumeserve.com/sign-in`. The token goes after it, in the fragment |
+| `canja.web.sign-in-url` | The web client's sign-in page, `https://console.canja.pt/sign-in`. The token goes after it, in the fragment |
 | `canja.email.sender` | `resend` in production, `smtp` in the end-to-end tests: which `EmailSender` is the bean |
-| `canja.email.from` | `lume <no-reply@lumeserve.com>`. No reply-to |
+| `canja.email.from` | `Canja <no-reply@canja.pt>`. No reply-to |
 | `canja.email.resend-api-key` | From the environment, through `canja-infra`, when the sender is `resend` |
 | `spring.mail.host`, `spring.mail.port` | Mailpit's address, when the sender is `smtp` |
