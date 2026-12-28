@@ -11,14 +11,14 @@ from).
 | `spring.flyway.user`, `spring.flyway.password` | `lume_owner`, what Flyway migrates as | Terraform's Secret |
 | `canja.admin.api-key-hash` | The admin key's SHA-256, in lowercase hex (see `modules/identity/security.md`) | SOPS |
 | `canja.email.sender` | `resend` or `smtp` (see `modules/notification/adapters.md`) | `resend` |
-| `canja.email.from` | The sender | `lume <no-reply@lumeserve.com>` |
+| `canja.email.from` | The sender | `Canja <no-reply@canja.pt>` |
 | `canja.email.resend-api-key` | Resend's API key | SOPS |
 | `spring.mail.host`, `spring.mail.port` | The SMTP server, when the sender is `smtp` | Not set |
-| `canja.web.sign-in-url` | Console's sign-in page | `https://console.lumeserve.com/sign-in` |
-| `canja.web.allowed-origin` | The one origin CORS lets send the session cookie | `https://console.lumeserve.com` |
-| `canja.web.cookie-domain` | The session cookie's domain; unset, the cookie is host-only | `.lumeserve.com` |
-| `canja.oauth.issuer` | The OAuth issuer agents connect to, the API's own address, with no path; the MCP resource is it with `/mcp` (see `modules/identity/security.md`) | `https://api.lumeserve.com` |
-| `canja.oauth.connect-url` | Console's page where a person allows an agent | `https://console.lumeserve.com/connect` |
+| `canja.web.sign-in-url` | Console's sign-in page | `https://console.canja.pt/sign-in` |
+| `canja.web.allowed-origin` | The one origin CORS lets send the session cookie | `https://console.canja.pt` |
+| `canja.web.cookie-domain` | The session cookie's domain; unset, the cookie is host-only | `.canja.pt` |
+| `canja.oauth.issuer` | The OAuth issuer agents connect to, the API's own address, with no path; the MCP resource is it with `/mcp` (see `modules/identity/security.md`) | `https://api.canja.pt` |
+| `canja.oauth.connect-url` | Console's page where a person allows an agent | `https://console.canja.pt/connect` |
 | `canja.limits.people-per-minute` | A person's requests a minute, across every account, at least 1; unset, 600 (see `modules/platform/limits/limits.md`) | Not set |
 | `canja.limits.agents-per-minute` | An account's agents' calls a minute, together, at least 1; unset, 300 (see `modules/platform/limits/limits.md`) | Not set |
 | `canja.limits.anonymous-per-minute` | An anonymous caller's requests a minute, per address, at least 1; unset, 120 | Not set |
@@ -28,7 +28,7 @@ from).
 | `canja.files.private-bucket` | The private files bucket, with no public address: a seller's import files | `lume-files-private` |
 | `canja.files.endpoint` | R2's S3 address, `https://<account id>.eu.r2.cloudflarestorage.com`, the bucket being in the EU jurisdiction | Terraform's output |
 | `canja.files.access-key-id`, `canja.files.secret-access-key` | The buckets' R2 keys | Terraform's Secret |
-| `canja.files.public-base-url` | Where public files are read | `https://files.lumeserve.com` |
+| `canja.files.public-base-url` | Where public files are read | `https://files.canja.pt` |
 | `sentry.dsn`, `sentry.environment` | Where errors go, and the environment's name | Terraform's Secret; `production` |
 | `sentry.release` | The image's git commit | `SENTRY_RELEASE`, set in the image |
 | `management.opentelemetry.tracing.export.otlp.endpoint` | Where traces go; unset, they go nowhere | Alloy, in the cluster, from CANJA-77 |

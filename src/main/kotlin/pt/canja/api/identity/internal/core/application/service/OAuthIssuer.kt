@@ -23,7 +23,7 @@ class OAuthIssuer(
             val uri = setting?.let(::uriOf)
             require(setting != null && isAllowed(uri) && uri?.rawPath.isNullOrEmpty()) {
                 "canja.oauth.issuer must be an https origin with no path, query or fragment, " +
-                    "or http on a loopback host, such as https://api.lumeserve.com"
+                    "or http on a loopback host, such as https://api.canja.pt"
             }
             return setting
         }
@@ -32,7 +32,7 @@ class OAuthIssuer(
             require(setting != null && isAllowed(uriOf(setting))) {
                 "canja.oauth.connect-url must be an absolute https URL with no query or " +
                     "fragment, or http on a loopback host, " +
-                    "such as https://console.lumeserve.com/connect"
+                    "such as https://console.canja.pt/connect"
             }
             return setting
         }

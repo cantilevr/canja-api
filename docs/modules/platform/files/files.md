@@ -122,7 +122,7 @@ classDiagram
   `private/pending/accounts/<accountId>/<uuid>`, then `private/accounts/<accountId>/<module>/<uuid>.<ext>`.
   `pendingPrefix` and `prefix` give the two prefixes, for checking a key's owner and for `list`.
 - `publicUrl(key)` is the configured base address, `canja.files.public-base-url`, plus the key. The base
-  is `https://files.lumeserve.com`, the public bucket's custom domain in Cloudflare.
+  is `https://files.canja.pt`, the public bucket's custom domain in Cloudflare.
   Moving the files changes this one setting; stored keys never change.
 - `R2FileStore` talks to R2 through the AWS SDK v2, at R2's S3 address (`canja.files.endpoint`), with
   region `auto`, path-style addresses, and checksums only where an operation requires one. Its

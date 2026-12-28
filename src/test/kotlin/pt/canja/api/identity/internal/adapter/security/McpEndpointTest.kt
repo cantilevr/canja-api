@@ -239,7 +239,7 @@ class McpEndpointTest(
 
             // then
             answer["protocolVersion"] shouldBe "2025-11-25"
-            answer["serverInfo"] shouldBe mapOf("name" to "lume", "version" to "0.0.0")
+            answer["serverInfo"] shouldBe mapOf("name" to "Canja", "version" to "0.0.0")
             answer["capabilities"] shouldBe mapOf("tools" to mapOf("listChanged" to false))
         }
 

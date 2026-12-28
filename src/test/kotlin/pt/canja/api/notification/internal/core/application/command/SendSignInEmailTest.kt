@@ -207,6 +207,6 @@ class SendSignInEmailTest(
         MessageDigest.getInstance("SHA-256").digest(Base64.getUrlDecoder().decode(token))
 
     private companion object {
-        const val SIGN_IN = "https://console.lumeserve.test/sign-in"
+        const val SIGN_IN = "https://console.canja.test/sign-in"
     }
 }

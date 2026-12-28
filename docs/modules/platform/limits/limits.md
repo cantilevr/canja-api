@@ -87,7 +87,7 @@ classDiagram
   policy narrows to `canja-cellar` (and the probes on the management port): it isn't limited by
   address. `canja-cellar` calls as the anonymous actor for every buyer at once, so counting it by its
   own address would throttle every seller's page together; buyers are limited at Cloudflare's edge
-  on `cellar.lumeserve.com` instead.
+  on `garrafeira.canja.pt` instead.
 - An anonymous request with a header that isn't an address is limited under the header's text, so
   a bad header can't escape the limit.
 - `LimitFilter` takes `PEOPLE`, `AGENTS` and `ANONYMOUS` only. `AGENT_REFRESHES` is taken by Refresh

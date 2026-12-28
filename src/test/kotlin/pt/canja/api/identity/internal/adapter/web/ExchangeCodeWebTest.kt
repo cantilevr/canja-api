@@ -296,7 +296,7 @@ class ExchangeCodeWebTest(
 
     private companion object {
         const val TOKEN = "/oauth/token"
-        const val ISSUER = "https://api.lumeserve.test"
+        const val ISSUER = "https://api.canja.test"
         const val CALLBACK = "https://agent.example/callback"
     }
 }

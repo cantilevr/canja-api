@@ -13,7 +13,7 @@ springdoc generates the spec from the controllers, and the typed clients are gen
   springdoc serves them at `/v3/api-docs/public` and `/v3/api-docs/admin` only in the tests;
   production doesn't serve them. The customisers below are springdoc's global ones, so they run for
   both groups.
-- Its `info` and `servers` are fixed, `lume API` and `https://api.lumeserve.com`, so the file doesn't
+- Its `info` and `servers` are fixed, `Canja API` and `https://api.canja.pt`, so the file doesn't
   change with the port a test runs on.
 
 | Shape | In the spec |

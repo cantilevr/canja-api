@@ -22,8 +22,8 @@ class OpenApiConfig {
     @Bean
     fun openApi(): OpenAPI =
         OpenAPI()
-            .info(Info().title("lume API").version(VERSION))
-            .servers(listOf(Server().url("https://api.lumeserve.com")))
+            .info(Info().title("Canja API").version(VERSION))
+            .servers(listOf(Server().url("https://api.canja.pt")))
             .components(
                 Components()
                     .addSchemas("FieldError", fieldError())

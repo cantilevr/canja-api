@@ -17,7 +17,7 @@ data class ProtectedResourceMetadata(
                 resource = issuer.resource,
                 authorizationServers = listOf(issuer.issuer),
                 bearerMethodsSupported = listOf("header"),
-                resourceName = "lume",
+                resourceName = "Canja",
             )
     }
 }

@@ -295,7 +295,7 @@ class AgentChainTest(
 
     private companion object {
         const val FIXTURE_CALL = "/fixture/call"
-        const val ISSUER = "https://api.lumeserve.test"
+        const val ISSUER = "https://api.canja.test"
         val WIDGET = mapOf("label" to "a widget")
     }
 }

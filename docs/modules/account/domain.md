@@ -71,7 +71,7 @@ Each change answers whether anything changed, so the service saves only when it 
   the repository writes. A product turned off and on again is in neither.
 - `Products.keys` is every product's key, in `Module`'s order.
 - **`PublicAddress`** is the account's address on its public links, such as Cellar's
-  `cellar.lumeserve.com/<address>`, and later Menu's. One per account, used by every product.
+  `garrafeira.canja.pt/<address>`, and later Menu's. One per account, used by every product.
   `PublicAddress.of` trims and lowercases, then accepts 3 to 40 characters of lowercase letters,
   digits and single hyphens, not starting or ending with one: anything else, blank included, is
   `account.address.invalid`. Canja's own words are refused with `account.address.reserved`: every

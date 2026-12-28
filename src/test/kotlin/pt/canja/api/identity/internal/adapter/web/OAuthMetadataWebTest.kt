@@ -63,7 +63,7 @@ class OAuthMetadataWebTest(
                   "resource": "$ISSUER/mcp",
                   "authorization_servers": ["$ISSUER"],
                   "bearer_methods_supported": ["header"],
-                  "resource_name": "lume"
+                  "resource_name": "Canja"
                 }
                 """,
                 JsonCompareMode.STRICT,
@@ -80,6 +80,6 @@ class OAuthMetadataWebTest(
     }
 
     private companion object {
-        const val ISSUER = "https://api.lumeserve.test"
+        const val ISSUER = "https://api.canja.test"
     }
 }

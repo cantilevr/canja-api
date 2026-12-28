@@ -1,13 +1,13 @@
 canja:
   email:
     sender: fake
-    from: lume <no-reply@lumeserve.com>
+    from: Canja <no-reply@canja.pt>
   web:
-    sign-in-url: https://console.lumeserve.test/sign-in
-    allowed-origin: https://console.lumeserve.test
+    sign-in-url: https://console.canja.test/sign-in
+    allowed-origin: https://console.canja.test
   oauth:
-    issuer: https://api.lumeserve.test
-    connect-url: https://console.lumeserve.test/connect
+    issuer: https://api.canja.test
+    connect-url: https://console.canja.test/connect
     sweep-cron: "-"
   commands:
     delete-old-cron: "-"

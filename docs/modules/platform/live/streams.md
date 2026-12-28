@@ -76,8 +76,8 @@ classDiagram
   would be the stream's life; `canja.streams.open`, a gauge, and `canja.streams.closed`, by `reason`
   (`timeout`, `gone`, `shutdown`), measure the streams instead.
 - **Authentication** is the session cookie, as for every Console request: Console and the API are
-  both on `lumeserve.com`, so the `SameSite=Lax` cookie is sent, and `EventSource` sends it with
-  `withCredentials`, which CORS allows from `console.lumeserve.com`. Phone apps will send `Bearer`,
+  both on `canja.pt`, so the `SameSite=Lax` cookie is sent, and `EventSource` sends it with
+  `withCredentials`, which CORS allows from `console.canja.pt`. Phone apps will send `Bearer`,
   through a native SSE client, with the Floor release.
 
 ## On the wire

@@ -331,7 +331,7 @@ class AllowAuthorizationTest(
     private fun encode(text: String) = URLEncoder.encode(text, UTF_8)
 
     private companion object {
-        const val ISSUER = "https://api.lumeserve.test"
+        const val ISSUER = "https://api.canja.test"
         const val CALLBACK = "https://agent.example/callback"
     }
 }

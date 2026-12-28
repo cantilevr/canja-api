@@ -601,7 +601,7 @@ sequenceDiagram
   participant SR as SellerReader
   participant A as AccountApi
   participant WR as WineReader
-  Buyer->>L: cellar.lumeserve.com/quinta-x/[wineId]
+  Buyer->>L: garrafeira.canja.pt/quinta-x/[wineId]
   L->>Q: GET /cellar/sellers/quinta-x/wines/[wineId], as the anonymous actor
   Q->>SR: resolve(quinta-x)
   SR->>A: byAddress(quinta-x), outside any account, then get(account)

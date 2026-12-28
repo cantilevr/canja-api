@@ -43,7 +43,7 @@ class AllowedOriginTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = ["https://console.lumeserve.com", "http://localhost:5173"])
+    @ValueSource(strings = ["https://console.canja.pt", "http://localhost:5173"])
     fun `one origin is taken`(setting: String) {
         // when
         val origin = AllowedOrigin(setting)
@@ -56,11 +56,11 @@ class AllowedOriginTest {
     @ValueSource(
         strings = [
             "*",
-            "console.lumeserve.com",
-            "https://console.lumeserve.com/",
-            "https://console.lumeserve.com/sign-in",
-            "https://console.lumeserve.com,https://other.lumeserve.com",
-            "ftp://console.lumeserve.com",
+            "console.canja.pt",
+            "https://console.canja.pt/",
+            "https://console.canja.pt/sign-in",
+            "https://console.canja.pt,https://other.canja.pt",
+            "ftp://console.canja.pt",
         ],
     )
     fun `the API doesn't start with anything but one origin`(setting: String) {
@@ -81,7 +81,7 @@ class AllowedOriginTest {
         val cause = NestedExceptionUtils.getMostSpecificCause(startupFailure.shouldNotBeNull())
         cause.shouldBeInstanceOf<IllegalArgumentException>()
         cause.message shouldContain SETTING
-        cause.message shouldContain "https://console.lumeserve.com"
+        cause.message shouldContain "https://console.canja.pt"
     }
 
     @EnableConfigurationProperties(AllowedOrigin::class)

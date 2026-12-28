@@ -260,7 +260,7 @@ classDiagram
 - The public endpoints are in the `public` spec, so canja-cellar uses `@cantilevr/canja-api-client`,
   like Console. canja-cellar renders its pages on its own server and calls the API from there, which
   also gives WhatsApp's link previews a page to read; browsers never call the API from
-  `cellar.lumeserve.com`, so CORS stays as it is.
+  `garrafeira.canja.pt`, so CORS stays as it is.
 - `CellarValueSchemas` declares the module's schemas from the domain's rules, with the sheet's and
   import's file schemas, and `CellarValueSchemasTest` checks their codes against the rules the domain
   refuses with (see `platform/web/openapi.md`):

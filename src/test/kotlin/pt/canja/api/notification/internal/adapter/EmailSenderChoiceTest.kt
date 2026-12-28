@@ -35,8 +35,8 @@ class EmailSenderChoiceTest {
             .withBean(ObservationRegistry::class.java, { ObservationRegistry.NOOP })
             .withInitializer(ConfigDataApplicationContextInitializer())
             .withPropertyValues(
-                "canja.email.from=lume <no-reply@lumeserve.com>",
-                "canja.web.sign-in-url=https://console.lumeserve.test/sign-in",
+                "canja.email.from=Canja <no-reply@canja.pt>",
+                "canja.web.sign-in-url=https://console.canja.test/sign-in",
             )
 
     @Test

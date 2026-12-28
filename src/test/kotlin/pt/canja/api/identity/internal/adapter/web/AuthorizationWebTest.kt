@@ -251,6 +251,6 @@ class AuthorizationWebTest(
     private companion object {
         const val AUTHORIZATION = "/identity/authorizations/{id}"
         const val AGENTS = "/accounts/{accountId}/identity/agents"
-        const val ISSUER = "https://api.lumeserve.test"
+        const val ISSUER = "https://api.canja.test"
     }
 }

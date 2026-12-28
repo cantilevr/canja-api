@@ -163,6 +163,6 @@ class ResendEmailSenderTest {
         )
 
     private companion object {
-        const val FROM = "lume <no-reply@lumeserve.com>"
+        const val FROM = "Canja <no-reply@canja.pt>"
     }
 }

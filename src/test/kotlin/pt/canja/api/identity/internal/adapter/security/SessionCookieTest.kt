@@ -9,15 +9,15 @@ class SessionCookieTest {
     @Test
     fun `is set on the configured domain`() {
         // given
-        val cookie = SessionCookie(".lumeserve.com")
+        val cookie = SessionCookie(".canja.pt")
 
         // when
         val opened = cookie.opened(Token.generate())
         val cleared = cookie.cleared()
 
         // then
-        opened shouldContain "Domain=.lumeserve.com"
-        cleared shouldContain "Domain=.lumeserve.com"
+        opened shouldContain "Domain=.canja.pt"
+        cleared shouldContain "Domain=.canja.pt"
     }
 
     @Test
