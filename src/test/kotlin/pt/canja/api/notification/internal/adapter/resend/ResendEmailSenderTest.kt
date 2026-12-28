@@ -72,7 +72,7 @@ class ResendEmailSenderTest {
                         {
                           "from": "$FROM",
                           "to": ["ana@example.com"],
-                          "subject": "Entrar no lume",
+                          "subject": "Entrar na Canja",
                           "html": "<p>html</p>",
                           "text": "text"
                         }
@@ -155,7 +155,7 @@ class ResendEmailSenderTest {
     private fun anEmail() =
         OutgoingEmail(
             Email.of("ana@example.com"),
-            "Entrar no lume",
+            "Entrar na Canja",
             "<p>html</p>",
             "text",
             MagicLinkId(UUID.randomUUID()),

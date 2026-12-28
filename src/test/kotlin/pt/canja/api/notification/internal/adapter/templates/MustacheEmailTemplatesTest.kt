@@ -29,8 +29,8 @@ class MustacheEmailTemplatesTest {
             // then
             email.subject shouldBe
                 mapOf(
-                    Language.PT to "O seu link para entrar no lume",
-                    Language.EN to "Your link to sign in to lume",
+                    Language.PT to "O seu link para entrar na Canja",
+                    Language.EN to "Your link to sign in to Canja",
                 ).getValue(language)
             listOf(email.html, email.text).forEach {
                 it shouldContain "Ana"
@@ -49,8 +49,8 @@ class MustacheEmailTemplatesTest {
             // then
             email.subject shouldBe
                 mapOf(
-                    Language.PT to "Tem um convite para Casa Ferreira no lume",
-                    Language.EN to "You're invited to Casa Ferreira on lume",
+                    Language.PT to "Tem um convite para Casa Ferreira na Canja",
+                    Language.EN to "You're invited to Casa Ferreira on Canja",
                 ).getValue(language)
             listOf(email.html, email.text).forEach {
                 it shouldContain "Ana"
@@ -70,11 +70,11 @@ class MustacheEmailTemplatesTest {
             // then
             Regex("""lang="([^"]*)"""").findAll(pt.html).map { it.groupValues[1] }.toSet() shouldBe
                 setOf("pt-PT")
-            pt.text shouldContain "Entrar no lume"
+            pt.text shouldContain "Entrar na Canja"
             pt.text shouldContain "Olá Ana, use este botão para entrar."
             Regex("""lang="([^"]*)"""").findAll(en.html).map { it.groupValues[1] }.toSet() shouldBe
                 setOf("en-GB")
-            en.text shouldContain "Sign in to lume"
+            en.text shouldContain "Sign in to Canja"
             en.text shouldContain "Hi Ana, use this button to sign in."
         }
 
@@ -102,7 +102,7 @@ class MustacheEmailTemplatesTest {
             email.html shouldContain "Ferreira &amp; &lt;Filhos&gt;"
             email.html shouldNotContain "<Filhos>"
             email.text shouldContain "Ferreira & <Filhos>"
-            email.subject shouldBe "You're invited to Ferreira & <Filhos> on lume"
+            email.subject shouldBe "You're invited to Ferreira & <Filhos> on Canja"
         }
 
         @Test

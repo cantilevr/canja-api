@@ -55,7 +55,7 @@ class SmtpEmailSenderTest {
         received["From"]["Name"].asString() shouldBe "Canja"
         received["From"]["Address"].asString() shouldBe "no-reply@canja.pt"
         received["To"].single()["Address"].asString() shouldBe email.to.value
-        received["Subject"].asString() shouldBe "Entrar no lume — já"
+        received["Subject"].asString() shouldBe "Entrar na Canja — já"
         received["Text"].asString().trim() shouldBe "Olá, Ana"
         received["HTML"].asString().trim() shouldBe "<p>Olá, Ana</p>"
     }
@@ -111,7 +111,7 @@ class SmtpEmailSenderTest {
     private fun anEmail() =
         OutgoingEmail(
             Email.of("ana-${UUID.randomUUID()}@example.com"),
-            "Entrar no lume — já",
+            "Entrar na Canja — já",
             "<p>Olá, Ana</p>",
             "Olá, Ana",
             MagicLinkId(UUID.randomUUID()),

@@ -62,7 +62,7 @@ export function Layout({ language, copy }: { language: Language; copy: Copy }) {
               margin: "0 0 24px",
             }}
           >
-            lume
+            Canja
           </Text>
           <Heading
             as="h1"

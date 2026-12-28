@@ -61,7 +61,7 @@ class SendSignInEmailTest(
 
         // then
         val email = emails.sentTo(person.person.email).single()
-        email.subject shouldBe "O seu link para entrar no lume"
+        email.subject shouldBe "O seu link para entrar na Canja"
         email.text shouldContain "Olá ${person.person.name.value}"
         email.link shouldBe link
         tokenIn(email).also { email.linksTo(it) }.hashMatches(link)
@@ -81,7 +81,7 @@ class SendSignInEmailTest(
 
         // then
         val email = emails.sentTo(person.person.email).single()
-        email.subject shouldBe "Your link to sign in to lume"
+        email.subject shouldBe "Your link to sign in to Canja"
         email.text shouldContain "Hi ${person.person.name.value}"
         tokenIn(email).hashMatches(link)
     }
@@ -120,8 +120,8 @@ class SendSignInEmailTest(
 
         // then
         val email = emails.sentTo(person.person.email).single()
-        email.subject shouldBe "You're invited to Tasca do Rui on lume"
-        email.text shouldContain "you can now manage Tasca do Rui on lume"
+        email.subject shouldBe "You're invited to Tasca do Rui on Canja"
+        email.text shouldContain "you can now manage Tasca do Rui on Canja"
         tokenIn(email).hashMatches(link)
     }
 
