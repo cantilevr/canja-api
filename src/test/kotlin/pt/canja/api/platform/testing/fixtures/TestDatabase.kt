@@ -38,12 +38,20 @@ object TestPostgres {
             ).also { it.start() }
     }
 
-    val app: JdbcConnectionDetails =
+    val app: JdbcConnectionDetails by lazy { connection(container.databaseName, APP) }
+
+    fun connection(
+        database: String,
+        role: String,
+    ): JdbcConnectionDetails =
         object : JdbcConnectionDetails {
-            override fun getUsername() = APP
+            override fun getUsername() = role
 
-            override fun getPassword() = APP
+            override fun getPassword() = role
 
-            override fun getJdbcUrl(): String = container.jdbcUrl
+            override fun getJdbcUrl() = urlOf(database)
         }
+
+    fun urlOf(database: String): String =
+        container.jdbcUrl.replace("/${container.databaseName}", "/$database")
 }

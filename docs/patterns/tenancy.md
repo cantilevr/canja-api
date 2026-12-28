@@ -47,13 +47,12 @@ holds every query to it.
 | `canja_app` | What every request and job runs as | Applied |
 
 - The roles' names come from the settings, `spring.datasource.username` and `spring.flyway.user` (see
-  `configuration.md`). These docs call them `canja_app` and `canja_owner`, as the tests do;
-  production's are `lume_app` and `lume_owner` until CANJA-432.
-- No migration names a role. `afterMigrate.sql` does, through the Flyway placeholder `${appRole}`,
+  `configuration.md`). These docs call them `canja_app` and `canja_owner`, as the tests do.
+- A migration never names a role. `afterMigrate.sql` does, through the Flyway placeholder `${appRole}`,
   whose value is `spring.datasource.username`: it runs at every start, so a database restored under
-  other roles gets its grants, and its history trigger, for the roles it has now. Two migrations,
-  `platform`'s `V4` and `V6`, name `lume_app` from before; `afterMigrate.sql` replaces what they
-  made.
+  other roles gets its grants, and its history trigger, for the roles it has now. `platform`'s
+  `V4` and `V6`, applied before this rule, name `lume_app`; `afterMigrate.sql` replaces the function
+  they made.
 - `platform`'s `afterMigrate.sql` grants `canja_app`, in each schema, `USAGE` on the schema; `SELECT`, `INSERT`,
   `UPDATE` and `DELETE` on its tables; `USAGE` on its sequences; and `EXECUTE` on its functions.
   Nothing else from our grants: it can't change a table's shape, and it can't read the schema's

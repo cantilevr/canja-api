@@ -107,12 +107,12 @@ object CopiedPostgres {
             PGUSER=$OWNER psql -v ON_ERROR_STOP=1 -d $COPY -f /tmp/$ORIGINAL.sql
             """,
         )
-        connection(COPY, APP)
+        TestPostgres.connection(COPY, APP)
     }
 
     fun migrationsIn(database: String): List<String> =
         DriverManager
-            .getConnection(urlOf(database), container.username, container.password)
+            .getConnection(TestPostgres.urlOf(database), container.username, container.password)
             .use { connection ->
                 val db = DSL.using(connection, SQLDialect.POSTGRES)
                 schemas().flatMap { schema ->
@@ -127,7 +127,7 @@ object CopiedPostgres {
     private fun migrateOriginal() {
         val migrations =
             Migrations(
-                connection(ORIGINAL, TestPostgres.APP),
+                TestPostgres.connection(ORIGINAL, TestPostgres.APP),
                 TestPostgres.OWNER,
                 TestPostgres.OWNER,
             )
@@ -143,19 +143,4 @@ object CopiedPostgres {
             container.execInContainer("sh", "-ec", "$user\n${script.trimIndent()}")
         check(result.exitCode == 0) { result.stderr }
     }
-
-    private fun connection(
-        database: String,
-        user: String,
-    ): JdbcConnectionDetails =
-        object : JdbcConnectionDetails {
-            override fun getUsername() = user
-
-            override fun getPassword() = user
-
-            override fun getJdbcUrl() = urlOf(database)
-        }
-
-    private fun urlOf(database: String) =
-        container.jdbcUrl.replace("/${container.databaseName}", "/$database")
 }
