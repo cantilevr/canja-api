@@ -21,13 +21,13 @@ trap cleanup EXIT
 
 docker network create canja-check > /dev/null
 docker run -d --name canja-check-postgres --network canja-check \
-  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=lume \
+  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=canja \
   -v "$roles:/docker-entrypoint-initdb.d/roles.sql:ro" \
   postgres:18-alpine > /dev/null
 docker run -d --name canja-check-api --network canja-check --platform "linux/$architecture" -p 8081:8081 \
-  -e SPRING_DATASOURCE_URL=jdbc:postgresql://canja-check-postgres:5432/lume \
-  -e SPRING_DATASOURCE_USERNAME=lume_app -e SPRING_DATASOURCE_PASSWORD=lume_app \
-  -e SPRING_FLYWAY_USER=lume_owner -e SPRING_FLYWAY_PASSWORD=lume_owner \
+  -e SPRING_DATASOURCE_URL=jdbc:postgresql://canja-check-postgres:5432/canja \
+  -e SPRING_DATASOURCE_USERNAME=canja_app -e SPRING_DATASOURCE_PASSWORD=canja_app \
+  -e SPRING_FLYWAY_USER=canja_owner -e SPRING_FLYWAY_PASSWORD=canja_owner \
   -e CANJA_ADMIN_APIKEYHASH=0000000000000000000000000000000000000000000000000000000000000000 \
   -e CANJA_EMAIL_SENDER=smtp -e "CANJA_EMAIL_FROM=Canja <no-reply@canja.test>" \
   -e SPRING_MAIL_HOST=localhost -e SPRING_MAIL_PORT=1025 \

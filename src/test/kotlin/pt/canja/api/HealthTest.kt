@@ -101,5 +101,5 @@ class HealthTest {
 @TestConfiguration(proxyBeanMethods = false)
 class UnreachableDatabase {
     @Bean
-    fun dataSource(): DataSource = DriverManagerDataSource("jdbc:postgresql://localhost:1/lume")
+    fun dataSource(): DataSource = DriverManagerDataSource("jdbc:postgresql://localhost:1/canja")
 }

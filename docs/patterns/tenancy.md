@@ -43,10 +43,17 @@ holds every query to it.
 
 | Role | Is | Policies |
 |---|---|---|
-| `lume_owner` | Owns the schemas and tables. Flyway runs as it, with its own credentials, when the API starts | Skipped, as for any owner. No request runs as it |
-| `lume_app` | What every request and job runs as | Applied |
+| `canja_owner` | Owns the schemas and tables. Flyway runs as it, with its own credentials, when the API starts | Skipped, as for any owner. No request runs as it |
+| `canja_app` | What every request and job runs as | Applied |
 
-- `platform`'s `afterMigrate.sql` grants `lume_app`, in each schema, `USAGE` on the schema; `SELECT`, `INSERT`,
+- The roles' names come from the settings, `spring.datasource.username` and `spring.flyway.user` (see
+  `configuration.md`). These docs call them `canja_app` and `canja_owner`, as the tests do.
+- A migration never names a role. `afterMigrate.sql` does, through the Flyway placeholder `${appRole}`,
+  whose value is `spring.datasource.username`: it runs at every start, so a database restored under
+  other roles gets its grants, and its history trigger, for the roles it has now. `platform`'s
+  `V4` and `V6`, applied before this rule, name `lume_app`; `afterMigrate.sql` replaces the function
+  they made.
+- `platform`'s `afterMigrate.sql` grants `canja_app`, in each schema, `USAGE` on the schema; `SELECT`, `INSERT`,
   `UPDATE` and `DELETE` on its tables; `USAGE` on its sequences; and `EXECUTE` on its functions.
   Nothing else from our grants: it can't change a table's shape, and it can't read the schema's
   Flyway history. It can't change or delete `platform.command_change`, the history (see

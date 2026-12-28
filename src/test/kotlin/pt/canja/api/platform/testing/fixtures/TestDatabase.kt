@@ -24,13 +24,13 @@ class TestDatabase {
 }
 
 object TestPostgres {
-    const val OWNER = "lume_owner"
-    const val APP = "lume_app"
+    const val OWNER = "canja_owner"
+    const val APP = "canja_app"
     private const val MAX_CONNECTIONS = 500
 
     val container: PostgreSQLContainer by lazy {
         PostgreSQLContainer("postgres:18-alpine")
-            .withDatabaseName("lume")
+            .withDatabaseName("canja")
             .withCommand("postgres", "-c", "fsync=off", "-c", "max_connections=$MAX_CONNECTIONS")
             .withCopyFileToContainer(
                 MountableFile.forClasspathResource("database/roles.sql"),
@@ -38,12 +38,20 @@ object TestPostgres {
             ).also { it.start() }
     }
 
-    val app: JdbcConnectionDetails =
+    val app: JdbcConnectionDetails by lazy { connection(container.databaseName, APP) }
+
+    fun connection(
+        database: String,
+        role: String,
+    ): JdbcConnectionDetails =
         object : JdbcConnectionDetails {
-            override fun getUsername() = APP
+            override fun getUsername() = role
 
-            override fun getPassword() = APP
+            override fun getPassword() = role
 
-            override fun getJdbcUrl(): String = container.jdbcUrl
+            override fun getJdbcUrl() = urlOf(database)
         }
+
+    fun urlOf(database: String): String =
+        container.jdbcUrl.replace("/${container.databaseName}", "/$database")
 }

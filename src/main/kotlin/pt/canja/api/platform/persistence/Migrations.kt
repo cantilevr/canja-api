@@ -23,6 +23,7 @@ class Migrations(
             .dataSource(connection.jdbcUrl, user, password)
             .schemas(schema.name)
             .locations("classpath:${schema.location}", "classpath:$CALLBACKS")
+            .placeholders(mapOf("appRole" to connection.username))
             .load()
             .migrate()
     }

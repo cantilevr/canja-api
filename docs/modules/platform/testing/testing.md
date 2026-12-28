@@ -17,6 +17,8 @@ classDiagram
     <<object>>
     +container PostgreSQLContainer
     +app JdbcConnectionDetails
+    +connection(database, role) JdbcConnectionDetails
+    +urlOf(database) String
   }
   TestDatabase ..> TestPostgres
   class IntegrationTest {
@@ -155,9 +157,9 @@ classDiagram
   test imports it. A fixture controller scanned into every test would put its routes in the
   generated `openapi.json`.
 - `TestDatabase` starts one Postgres container per run, at the managed database's major version.
-  An init script creates `lume_owner` and `lume_app` as Terraform does in production. It hands
-  Spring the container as `lume_app`, through a `JdbcConnectionDetails`, and Flyway's settings as
-  `lume_owner`. Not `@ServiceConnection`: that connects as the container's own user, a superuser,
+  An init script creates `canja_owner` and `canja_app` as Terraform does in production. It hands
+  Spring the container as `canja_app`, through a `JdbcConnectionDetails`, and Flyway's settings as
+  `canja_owner`. Not `@ServiceConnection`: that connects as the container's own user, a superuser,
   which skips every policy. Migrations run on each Spring context's start, and only the first
   changes anything.
 - `DSLContext.planOf` answers Postgres's plan for the last query it's given, with table scans and
@@ -298,5 +300,8 @@ classDiagram
   isn't attached to or a name without its schema, for `platform.command` and
   `platform.command_change`, and for an id whose row still exists, in any account; temporary tables
   named `pg_trigger`, `pg_class` and `pg_namespace` don't fool its check; it refuses, without
-  reading it, a temporary table of `lume_app`'s carrying the trigger, whose policy calls a function
+  reading it, a temporary table of `canja_app`'s carrying the trigger, whose policy calls a function
   of its own; and `erase` refuses without a transaction to join.
+- `CopiedDatabaseTest` starts the app on a database migrated under the tests' roles, then dumped and
+  restored, without owners or grants, under roles with other names: a write is recorded, an account
+  sees only its own rows, and no migration runs again.
