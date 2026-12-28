@@ -139,7 +139,7 @@ class CorsTest(
     @Nested
     inner class `From any other origin` {
         @ParameterizedTest
-        @ValueSource(strings = [ELSEWHERE, OLD_CONSOLE])
+        @ValueSource(strings = [ELSEWHERE, SIBLING])
         fun `a preflight is refused`(origin: String) {
             // when
             val response = preflight(PATH, origin, "POST")
@@ -149,7 +149,7 @@ class CorsTest(
         }
 
         @ParameterizedTest
-        @ValueSource(strings = [ELSEWHERE, OLD_CONSOLE])
+        @ValueSource(strings = [ELSEWHERE, SIBLING])
         fun `a request is refused`(origin: String) {
             // when
             val response =
@@ -187,6 +187,6 @@ class CorsTest(
         const val PATH = "/fixture/call"
         const val CONSOLE = "https://console.canja.test"
         const val ELSEWHERE = "https://elsewhere.test"
-        const val OLD_CONSOLE = "https://app.canja.test"
+        const val SIBLING = "https://app.canja.test"
     }
 }
