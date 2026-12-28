@@ -6,9 +6,9 @@ from).
 
 | Setting | Holds | Production |
 |---|---|---|
-| `spring.datasource.url` | The database's JDBC address | The managed database, `lume` until CANJA-432 |
-| `spring.datasource.username`, `spring.datasource.password` | The role requests and jobs run as, `canja_app` in the tests; the migrations grant to it and record its writes by this name (see `patterns/tenancy.md`) | `lume_app` until CANJA-432, Terraform's Secret |
-| `spring.flyway.user`, `spring.flyway.password` | The role Flyway migrates as, `canja_owner` in the tests | `lume_owner` until CANJA-432, Terraform's Secret |
+| `spring.datasource.url` | The database's JDBC address | The managed database, `canja` |
+| `spring.datasource.username`, `spring.datasource.password` | The role requests and jobs run as, `canja_app` in the tests; the migrations grant to it and record its writes by this name (see `patterns/tenancy.md`) | `canja_app`, Terraform's Secret |
+| `spring.flyway.user`, `spring.flyway.password` | The role Flyway migrates as, `canja_owner` in the tests | `canja_owner`, Terraform's Secret |
 | `canja.admin.api-key-hash` | The admin key's SHA-256, in lowercase hex (see `modules/identity/security.md`) | SOPS |
 | `canja.email.sender` | `resend` or `smtp` (see `modules/notification/adapters.md`) | `resend` |
 | `canja.email.from` | The sender | `Canja <no-reply@canja.pt>` |
