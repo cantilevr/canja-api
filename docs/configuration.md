@@ -24,8 +24,8 @@ from).
 | `canja.limits.anonymous-per-minute` | An anonymous caller's requests a minute, per address, at least 1; unset, 120 | Not set |
 | `canja.limits.client-registrations-per-hour` | OAuth clients registered an hour, per address; unset, 100 | Not set |
 | `canja.limits.agent-refreshes-per-hour` | Token refreshes an hour, per connection; unset, 60 | Not set |
-| `canja.files.bucket` | The public files bucket | `lume-files` |
-| `canja.files.private-bucket` | The private files bucket, with no public address: a seller's import files | `lume-files-private` |
+| `canja.files.bucket` | The public files bucket | `canja-files` |
+| `canja.files.private-bucket` | The private files bucket, with no public address: a seller's import files | `canja-files-private` |
 | `canja.files.endpoint` | R2's S3 address, `https://<account id>.eu.r2.cloudflarestorage.com`, the bucket being in the EU jurisdiction | Terraform's output |
 | `canja.files.access-key-id`, `canja.files.secret-access-key` | The buckets' R2 keys | Terraform's Secret |
 | `canja.files.public-base-url` | Where public files are read | `https://files.canja.pt` |
