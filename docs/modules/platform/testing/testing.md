@@ -17,6 +17,8 @@ classDiagram
     <<object>>
     +container PostgreSQLContainer
     +app JdbcConnectionDetails
+    +connection(database, role) JdbcConnectionDetails
+    +urlOf(database) String
   }
   TestDatabase ..> TestPostgres
   class IntegrationTest {
